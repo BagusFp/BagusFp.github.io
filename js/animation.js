@@ -1,11 +1,4 @@
 /**
- * animation.js - Animation and Transition Utilities
+ * animation.js — stub (no unsolicited animations per design rules)
  */
-
-export function initAnimation() {
-  console.log('Animation module initialized');
-  
-  // Future implementation:
-  // - Handles text cross-fading for section changes (header, bottom HUD)
-  // - Transitions for sidebar entry/exit
-}
+export function initAnimation() {}

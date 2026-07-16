@@ -1,83 +1,10 @@
-/* ==========================================================================
-   REUSABLE UI COMPONENTS
-   ========================================================================== */
+/* components.css — skill bar CSS custom property wiring */
 
-/* 1. Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-family);
-  font-size: var(--size-ui-label);
-  font-weight: 600;
-  line-height: var(--lh-ui-label);
-  letter-spacing: var(--tracking-ui-label);
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  border-radius: 2px;
-  min-height: 44px; /* Minimum touch target height */
-  min-width: 44px;  /* Minimum touch target width */
-  padding: 10px var(--space-6);
-  transition: opacity var(--duration-fast) var(--ease-ui), 
-              border-color var(--duration-fast) var(--ease-ui),
-              background-color var(--duration-fast) var(--ease-ui);
-  user-select: none;
-}
-
-.btn-primary {
-  background-color: var(--color-accent);
-  color: var(--color-text-primary);
-  border: none;
-}
-
-.btn-primary:hover {
-  opacity: 0.85;
-}
-
-.btn-primary:active {
-  opacity: 0.70;
-}
-
-.btn-ghost {
-  background-color: transparent;
-  border: 1px solid var(--color-divider-strong);
-  color: var(--color-text-primary);
-}
-
-.btn-ghost:hover {
-  border-color: var(--color-text-secondary);
-}
-
-.btn-ghost:active {
-  opacity: 0.70;
-}
-
-/* 2. Cards */
-.card {
-  background-color: var(--color-surface);
-  border: var(--divider-base);
-  padding: var(--space-6);
-  border-radius: 2px;
-  transition: border-color var(--duration-fast) var(--ease-ui);
-}
-
-.card:hover {
-  border-color: var(--color-divider-strong);
-}
-
-/* 3. Tags / Badges */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--color-surface-raised);
-  border: var(--divider-base);
-  color: var(--color-text-secondary);
-  font-size: var(--size-caption);
-  line-height: var(--lh-caption);
-  letter-spacing: var(--tracking-caption);
-  text-transform: uppercase;
-  padding: 3px var(--space-2);
-  border-radius: 2px;
-}
+/* Wire data-level attribute to CSS custom property for skill bars */
+.skill-item__level[data-level="95"]::after { width: 95% }
+.skill-item__level[data-level="90"]::after { width: 90% }
+.skill-item__level[data-level="85"]::after { width: 85% }
+.skill-item__level[data-level="80"]::after { width: 80% }
+.skill-item__level[data-level="75"]::after { width: 75% }
+.skill-item__level[data-level="70"]::after { width: 70% }
+.skill-item__level[data-level="65"]::after { width: 65% }

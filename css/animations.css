@@ -1,72 +1,13 @@
-/* ==========================================================================
-   TRANSITIONS & KEYFRAMES (animations.css)
-   ========================================================================== */
+/* animations.css — keyframes only */
 
-/* 1. Global Reduced Motion Overrides */
+/* Text cross-fade used by scroll.js */
+@keyframes textFadeIn  { from { opacity:0 } to { opacity:1 } }
+@keyframes textFadeOut { from { opacity:1 } to { opacity:0 } }
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-delay: -1ms !important;
+  *, *::before, *::after {
     animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    background-attachment: initial !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-  }
-}
-
-/* 2. Keyframes for Allowed UI Interactions (Prepared for Future Use) */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideOutRight {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-
-/* 3. Text Cross-Fade Keyframes (Section Header & HUD Updates) */
-@keyframes textFadeOut {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes textFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+    transition-duration: 1ms !important;
   }
 }

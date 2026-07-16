@@ -1,11 +1,20 @@
 /**
- * gallery.js - Carousel and Slider Controls
+ * gallery.js — Projects section tab switching
  */
+export function initProjects() {
+  const navBtns = document.querySelectorAll('.project-nav__item');
+  const cards   = document.querySelectorAll('.project-card');
 
-export function initGallery() {
-  console.log('Gallery module initialized');
-  
-  // Future implementation:
-  // - Handles tab switches (e.g. Latest, Event, News, Notice tabs)
-  // - Handles slider progress controls and active slide transitions
+  if (!navBtns.length) return;
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = btn.dataset.project;
+      navBtns.forEach(b => b.classList.remove('project-nav__item--active'));
+      cards.forEach(c => c.classList.remove('project-card--active'));
+      btn.classList.add('project-nav__item--active');
+      const target = document.querySelector(`.project-card[data-project="${idx}"]`);
+      if (target) target.classList.add('project-card--active');
+    });
+  });
 }

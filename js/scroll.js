@@ -1,193 +1,103 @@
 /**
- * scroll.js - Scroll Snapping, IntersectionObserver Tracking, and Keyboard Navigation
+ * scroll.js — Section tracking, header/HUD visibility, keyboard navigation
  */
 
-// Data mapping for active section display in the header
-const SECTION_DATA = [
-  { id: 'section-1' }, // Home (Header/HUD hidden)
-  {
-    id: 'section-2',
-    event: 'EVENT_02',
-    title: 'ABOUT',
-    subtitle: 'PERSONNEL DOSSIER',
-    counter: '02 / 07'
-  },
-  {
-    id: 'section-3',
-    event: 'EVENT_03',
-    title: 'SKILLS',
-    subtitle: 'CAPABILITY MATRIX',
-    counter: '03 / 07'
-  },
-  {
-    id: 'section-4',
-    event: 'EVENT_04',
-    title: 'PROJECTS',
-    subtitle: 'OPERATIONAL ARCHIVE',
-    counter: '04 / 07'
-  },
-  {
-    id: 'section-5',
-    event: 'EVENT_05',
-    title: 'CERTIFICATES',
-    subtitle: 'VERIFIED CREDENTIALS',
-    counter: '05 / 07'
-  },
-  {
-    id: 'section-6',
-    event: 'EVENT_06',
-    title: 'EXPERIENCE',
-    subtitle: 'DEPLOYMENT TIMELINE',
-    counter: '06 / 07'
-  },
-  {
-    id: 'section-7',
-    event: 'EVENT_07',
-    title: 'CONTACT',
-    subtitle: 'COMMS ESTABLISHMENT',
-    counter: '07 / 07'
-  }
+const SECTIONS = [
+  { event: '',         title: '',          sub: '',          page: '01 / 07', hud: 'HOME' },
+  { event: 'EVENT 02', title: 'ABOUT',     sub: 'BIOGRAPHY', page: '02 / 07', hud: 'ABOUT' },
+  { event: 'EVENT 03', title: 'SKILLS',    sub: 'TECH STACK', page: '03 / 07', hud: 'SKILLS' },
+  { event: 'EVENT 04', title: 'PROJECTS',  sub: 'ARCHIVE',   page: '04 / 07', hud: 'PROJECTS' },
+  { event: 'EVENT 05', title: 'CERTS',     sub: 'CREDENTIALS', page: '05 / 07', hud: 'CERTIFICATES' },
+  { event: 'EVENT 06', title: 'EXPERIENCE',sub: 'HISTORY',   page: '06 / 07', hud: 'EXPERIENCE' },
+  { event: 'EVENT 07', title: 'CONTACT',   sub: 'COMMS',     page: '07 / 07', hud: 'CONTACT' },
 ];
 
-/**
- * Triggers a cross-fade transition on a text element only if the value has changed.
- */
-function updateTextWithFade(element, newText) {
-  if (!element) return;
-  if (element.textContent === newText) return;
-
-  // Trigger fade out
-  element.style.animation = 'textFadeOut 120ms ease-out forwards';
-
-  // Wait for fade out to complete, swap text, then fade in
+function fadeText(el, newText) {
+  if (!el || el.textContent === newText) return;
+  el.style.animation = 'none';
+  el.style.opacity = '0';
   setTimeout(() => {
-    element.textContent = newText;
-    element.style.animation = 'textFadeIn 120ms ease-in forwards';
-  }, 120);
+    el.textContent = newText;
+    el.style.opacity = '1';
+  }, 80);
 }
 
 export function initScroll() {
-  const sections = document.querySelectorAll('.section-viewport');
-  const sidebarItems = document.querySelectorAll('.sidebar-item');
-  
-  const header = document.getElementById('global-header');
-  const hud = document.getElementById('global-hud');
-  
-  const headerEvent = document.getElementById('header-event');
-  const headerTitle = document.getElementById('header-title');
-  const headerSubtitle = document.getElementById('header-subtitle');
-  const headerCounter = document.getElementById('header-counter');
-  
-  let currentActiveIndex = 0;
+  const scrollRoot = document.getElementById('scroll-root');
+  const sections   = document.querySelectorAll('.section');
+  const sideItems  = document.querySelectorAll('.sidebar__item');
+  const header     = document.getElementById('g-header');
+  const hud        = document.getElementById('g-hud');
+  const hEvent     = document.getElementById('h-event');
+  const hTitle     = document.getElementById('h-title');
+  const hSub       = document.getElementById('h-sub');
+  const hPage      = document.getElementById('h-page');
+  const hudLabel   = document.getElementById('hud-label');
 
-  if (sections.length === 0) return;
+  if (!scrollRoot || !sections.length) return;
 
-  // 1. IntersectionObserver to track active section index (center-spy method)
-  const observerOptions = {
-    root: null,
-    rootMargin: "-49% 0px -49% 0px", // Detects sections passing through the vertical center line
-    threshold: 0
-  };
+  let current = 0;
 
-  const observerCallback = (entries) => {
+  function activate(index) {
+    if (index === current && index !== 0) return;
+    current = index;
+
+    // Sidebar active state
+    sideItems.forEach((item, i) => {
+      item.classList.toggle('sidebar__item--active', i === index);
+    });
+
+    // Section active class
+    sections.forEach((sec, i) => sec.classList.toggle('is-active', i === index));
+
+    const data = SECTIONS[index];
+    if (index === 0) {
+      header?.classList.remove('is-visible');
+      hud?.classList.remove('is-visible');
+    } else {
+      header?.classList.add('is-visible');
+      hud?.classList.add('is-visible');
+      if (hEvent) hEvent.textContent = data.event;
+      fadeText(hTitle, data.title);
+      fadeText(hSub,   data.sub);
+      fadeText(hPage,  data.page);
+      fadeText(hudLabel, data.hud);
+    }
+  }
+
+  // IntersectionObserver — center-spy
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        const activeLink = document.querySelector(`.sidebar-item[href="#${id}"]`);
-        
-        if (activeLink) {
-          // Update active states on sidebar items
-          sidebarItems.forEach(item => item.classList.remove('active'));
-          activeLink.classList.add('active');
-          
-          // Update active class on viewport section elements
-          sections.forEach(sec => sec.classList.remove('active'));
-          entry.target.classList.add('active');
-          
-          const index = parseInt(activeLink.getAttribute('data-section'), 10);
-          if (!isNaN(index)) {
-            currentActiveIndex = index;
-            
-            // Header and HUD visibility rules
-            if (index === 0) {
-              // HOME: Hide Header and Bottom HUD
-              if (header) header.classList.remove('visible');
-              if (hud) hud.classList.remove('visible');
-            } else {
-              // ABOUT+: Show Header and Bottom HUD (Slides in)
-              if (header) header.classList.add('visible');
-              if (hud) hud.classList.add('visible');
-              
-              // Get data for the active section and animate text transitions
-              const data = SECTION_DATA[index];
-              if (data) {
-                updateTextWithFade(headerEvent, data.event);
-                updateTextWithFade(headerTitle, data.title);
-                updateTextWithFade(headerSubtitle, data.subtitle);
-                updateTextWithFade(headerCounter, data.counter);
-              }
-            }
-          }
-        }
+        const idx = parseInt(entry.target.dataset.section, 10);
+        if (!isNaN(idx)) activate(idx);
       }
     });
-  };
+  }, { root: scrollRoot, rootMargin: '-49% 0px -49% 0px', threshold: 0 });
 
-  const observer = new IntersectionObserver(observerCallback, observerOptions);
-  sections.forEach(section => observer.observe(section));
+  sections.forEach(sec => observer.observe(sec));
 
-  // 2. Smooth Scrolling on Sidebar Navigation Clicks
-  sidebarItems.forEach(item => {
-    item.addEventListener('click', (e) => {
+  // Sidebar nav click — smooth scroll
+  sideItems.forEach(item => {
+    item.addEventListener('click', e => {
       e.preventDefault();
-      const targetId = item.getAttribute('href');
-      const targetSection = document.querySelector(targetId);
-      
-      if (targetSection) {
-        targetSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      const target = document.querySelector(item.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
     });
   });
 
-  // 3. Keyboard Navigation (ArrowUp/ArrowDown/PageUp/PageDown/Home/End)
-  document.addEventListener('keydown', (e) => {
-    // Skip hijacking keys if user is focused on interactive inputs
-    const activeTagName = document.activeElement.tagName;
-    if (activeTagName === 'INPUT' || activeTagName === 'TEXTAREA' || document.activeElement.isContentEditable) {
-      return;
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      e.preventDefault();
+      if (current < sections.length - 1) sections[current + 1].scrollIntoView({ behavior: 'smooth' });
     }
-
-    let targetIndex = -1;
-
-    switch (e.key) {
-      case 'ArrowDown':
-      case 'PageDown':
-        if (currentActiveIndex < sections.length - 1) {
-          targetIndex = currentActiveIndex + 1;
-        }
-        e.preventDefault();
-        break;
-      case 'ArrowUp':
-      case 'PageUp':
-        if (currentActiveIndex > 0) {
-          targetIndex = currentActiveIndex - 1;
-        }
-        e.preventDefault();
-        break;
-      case 'Home':
-        targetIndex = 0;
-        e.preventDefault();
-        break;
-      case 'End':
-        targetIndex = sections.length - 1;
-        e.preventDefault();
-        break;
-      default:
-        break;
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      if (current > 0) sections[current - 1].scrollIntoView({ behavior: 'smooth' });
     }
-
-    if (targetIndex !== -1 && targetIndex !== currentActiveIndex) {
-      sections[targetIndex].scrollIntoView({ behavior: 'smooth' });
-    }
+    if (e.key === 'Home') { e.preventDefault(); sections[0].scrollIntoView({ behavior: 'smooth' }); }
+    if (e.key === 'End')  { e.preventDefault(); sections[sections.length - 1].scrollIntoView({ behavior: 'smooth' }); }
   });
 }

@@ -3,15 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Premium Developer Portfolio</title>
-  <meta name="description" content="A premium, futuristic developer portfolio inspired by high-end gaming interface discipline.">
-  
-  <!-- Font Preconnect & Google Font Import -->
+  <title>Developer Portfolio</title>
+  <meta name="description" content="A premium developer portfolio — full-stack engineer with a focus on performance, systems design, and interface discipline.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- CSS Architecture Imports -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
@@ -19,183 +15,482 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-  
-  <!-- Global Premium Background -->
-  <div class="global-background">
-    <div class="bg-divider bg-divider-left"></div>
-    <div class="bg-divider bg-divider-right"></div>
+
+  <!-- ═══ GLOBAL BACKGROUND ═══ -->
+  <div class="g-bg" aria-hidden="true">
+    <div class="g-bg__grid"></div>
+    <div class="g-bg__noise"></div>
+    <div class="g-bg__glow g-bg__glow--tl"></div>
+    <div class="g-bg__glow g-bg__glow--br"></div>
   </div>
 
-  <!-- Global Scaffold Container -->
-  <div id="scaffold" class="scaffold">
-    
-    <!-- Sidebar Toggle Button (Hamburger) -->
-    <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span class="toggle-line"></span>
-      <span class="toggle-line"></span>
-      <span class="toggle-line"></span>
-    </button>
-
-    <!-- Global Section Header (40px) -->
-    <header id="global-header" class="global-header">
-      <div class="header-content">
-        <div class="header-left">
-          <span id="header-event" class="header-event">EVENT_02</span>
-          <span class="header-slash">//</span>
-          <span id="header-title" class="header-title">ABOUT</span>
-          <span id="header-subtitle" class="header-subtitle">PERSONNEL DOSSIER</span>
-        </div>
-        <div class="header-right">
-          <span id="header-counter" class="header-counter">02 / 07</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Overlay Sidebar Navigation (240px wide) -->
-    <aside id="sidebar-nav" class="sidebar-nav" aria-label="Main navigation" aria-hidden="true">
-      <nav class="sidebar-menu">
-        <a href="#section-1" class="sidebar-item active" data-section="0">
-          <span class="sidebar-num">01</span> HOME
-        </a>
-        <a href="#section-2" class="sidebar-item" data-section="1">
-          <span class="sidebar-num">02</span> ABOUT
-        </a>
-        <a href="#section-3" class="sidebar-item" data-section="2">
-          <span class="sidebar-num">03</span> SKILLS
-        </a>
-        <a href="#section-4" class="sidebar-item" data-section="3">
-          <span class="sidebar-num">04</span> PROJECTS
-        </a>
-        <a href="#section-5" class="sidebar-item" data-section="4">
-          <span class="sidebar-num">05</span> CERTIFICATES
-        </a>
-        <a href="#section-6" class="sidebar-item" data-section="5">
-          <span class="sidebar-num">06</span> TIMELINE
-        </a>
-        <a href="#section-7" class="sidebar-item" data-section="6">
-          <span class="sidebar-num">07</span> CONTACT
-        </a>
-      </nav>
-    </aside>
-
-    <!-- Sidebar Backdrop Overlay -->
-    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
-
-    <!-- Main Content Area: Offset by sidebar width on desktop -->
-    <main id="main-content" class="main-content">
-      
-      <!-- Viewport Sections -->
-      <section id="section-1" class="section-viewport">
-        <div class="content-container">
-          <div class="section-num-badge">01 / 07</div>
-          <h1 class="section-header-title">OPERATOR PORTFOLIO</h1>
-          <p class="section-desc">A premium, futuristic developer interface inspired by high-end gaming HUD discipline. Scroll snap is active.</p>
-        </div>
-      </section>
-
-      <section id="section-2" class="section-viewport">
-        <div class="content-container">
-          <div class="section-num-badge">02 / 07</div>
-          <h2 class="section-header-title">PERSONNEL DOSSIER</h2>
-          <p class="section-desc">Information retrieval operations are active. This interface coordinates deployment history and core engineering capabilities.</p>
-        </div>
-      </section>
-
-      <section id="section-3" class="section-viewport">
-        <div class="content-container">
-          <div class="section-num-badge">03 / 07</div>
-          <h2 class="section-header-title">CAPABILITY MATRIX</h2>
-          <p class="section-desc">Standardizing performance metrics across core technological stacks. Systems optimization protocols are running.</p>
-        </div>
-      </section>
-
-      <section id="section-4" class="section-viewport">
-        <div class="content-container">
-          <div class="section-num-badge">04 / 07</div>
-          <h2 class="section-header-title">OPERATIONAL ARCHIVE</h2>
-          <p class="section-desc">System logs indicate multiple deployment archives are compiled and ready for retrieval.</p>
-        </div>
-      </section>
-
-      <section id="section-5" class="section-viewport">
-        <div class="content-container">
-          <div class="section-num-badge">05 / 07</div>
-          <h2 class="section-header-title">VERIFIED CREDENTIALS</h2>
-          <div class="certs-grid grid-2">
-            <div class="card cert-card">
-              <span class="tag cert-tag">CERTIFICATION</span>
-              <h4 class="cert-title">Google Cloud Professional Architect</h4>
-              <p class="cert-meta">Google Cloud &bull; Issued Sep 2025</p>
-              <a href="#" class="btn btn-ghost cert-link">VERIFY SECURE LINK</a>
-            </div>
-            <div class="card cert-card">
-              <span class="tag cert-tag">CERTIFICATION</span>
-              <h4 class="cert-title">AWS Certified Solutions Architect</h4>
-              <p class="cert-meta">Amazon Web Services &bull; Issued Jun 2025</p>
-              <a href="#" class="btn btn-ghost cert-link">VERIFY SECURE LINK</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="section-6" class="section-viewport">
-        <div class="content-container">
-          <div class="section-num-badge">06 / 07</div>
-          <h2 class="section-header-title">DEPLOYMENT TIMELINE</h2>
-          <div class="timeline">
-            <div class="timeline-item">
-              <span class="timeline-date">2024 - PRESENT</span>
-              <h4 class="timeline-title">Lead Software Engineer</h4>
-              <div class="timeline-company">Omnicorp Operations</div>
-              <p class="timeline-desc">Architecting distributed, low-latency microservices using Go and Kubernetes. Standardizing performance guidelines across development groups.</p>
-            </div>
-            <div class="timeline-item">
-              <span class="timeline-date">2022 - 2024</span>
-              <h4 class="timeline-title">Systems Developer</h4>
-              <div class="timeline-company">Sector 9 Labs</div>
-              <p class="timeline-desc">Implemented high-performance backend pipelines and optimized data indexing operations, reducing response latencies by 30%.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="section-7" class="section-viewport">
-        <div class="content-container">
-          <div class="section-num-badge">07 / 07</div>
-          <h2 class="section-header-title">COMMS ESTABLISHMENT</h2>
-          <div class="contact-card card">
-            <p class="contact-intro">Initiate secure connection channels. Comms networks are monitored and encrypted.</p>
-            <div class="contact-links grid-2">
-              <a href="mailto:operator@domain.com" class="btn btn-primary contact-btn">EMAIL // DIRECT_LINE</a>
-              <a href="#" class="btn btn-ghost contact-btn">GITHUB // SOURCE_NET</a>
-              <a href="#" class="btn btn-ghost contact-btn">LINKEDIN // PROFILE_DATA</a>
-              <a href="#" class="btn btn-ghost contact-btn">DISCORD // COMMS_NODE</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Global Bottom HUD (36px) -->
-    <footer id="global-hud" class="global-hud">
-      <div class="hud-content">
-        <div class="hud-left">
-          <span class="hud-dot"></span>
-          <span class="hud-text">SYS_STATUS: ACTIVE</span>
-        </div>
-        <div class="hud-center">
-          <span class="hud-text">COORDINATE MONITORING SYSTEM</span>
-        </div>
-        <div class="hud-right">
-          <span class="hud-text">LOC: ONLINE // SEC_TRACK</span>
-        </div>
-      </div>
-    </footer>
-
+  <!-- ═══ GLOBAL VIEWPORT FRAME ═══ -->
+  <div class="g-frame" aria-hidden="true">
+    <div class="g-frame__corner g-frame__corner--tl"></div>
+    <div class="g-frame__corner g-frame__corner--tr"></div>
+    <div class="g-frame__corner g-frame__corner--bl"></div>
+    <div class="g-frame__corner g-frame__corner--br"></div>
   </div>
 
-  <!-- JS Architecture Import -->
+  <!-- ═══ GLOBAL HEADER — hidden on HOME ═══ -->
+  <header id="g-header" class="g-header" aria-label="Section indicator" aria-live="polite">
+    <div class="g-header__top">
+      <div class="g-header__line g-header__line--left"></div>
+      <span id="h-event" class="g-header__event">EVENT 02</span>
+    </div>
+    <div class="g-header__middle">
+      <h1 id="h-title" class="g-header__title">ABOUT</h1>
+      <span id="h-sub" class="g-header__sub">BIOGRAPHY</span>
+    </div>
+    <div class="g-header__bottom">
+      <div class="g-header__line g-header__line--right"></div>
+      <span id="h-page" class="g-header__page">02 / 07</span>
+    </div>
+  </header>
+
+  <!-- ═══ SIDEBAR TOGGLE ═══ -->
+  <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar-nav">
+    <span class="nav-toggle__bar"></span>
+    <span class="nav-toggle__bar"></span>
+    <span class="nav-toggle__bar"></span>
+  </button>
+
+  <!-- ═══ SIDEBAR NAVIGATION ═══ -->
+  <aside id="sidebar-nav" class="sidebar" role="navigation" aria-label="Main navigation" aria-hidden="true">
+    <div class="sidebar__header">
+      <span class="sidebar__label">NAVIGATION</span>
+      <button class="sidebar__close" aria-label="Close navigation" id="nav-close">✕</button>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="#s1" class="sidebar__item sidebar__item--active" data-section="0">
+        <span class="sidebar__num">01</span>
+        <span class="sidebar__name">HOME</span>
+      </a>
+      <a href="#s2" class="sidebar__item" data-section="1">
+        <span class="sidebar__num">02</span>
+        <span class="sidebar__name">ABOUT</span>
+      </a>
+      <a href="#s3" class="sidebar__item" data-section="2">
+        <span class="sidebar__num">03</span>
+        <span class="sidebar__name">SKILLS</span>
+      </a>
+      <a href="#s4" class="sidebar__item" data-section="3">
+        <span class="sidebar__num">04</span>
+        <span class="sidebar__name">PROJECTS</span>
+      </a>
+      <a href="#s5" class="sidebar__item" data-section="4">
+        <span class="sidebar__num">05</span>
+        <span class="sidebar__name">CERTIFICATES</span>
+      </a>
+      <a href="#s6" class="sidebar__item" data-section="5">
+        <span class="sidebar__num">06</span>
+        <span class="sidebar__name">EXPERIENCE</span>
+      </a>
+      <a href="#s7" class="sidebar__item" data-section="6">
+        <span class="sidebar__num">07</span>
+        <span class="sidebar__name">CONTACT</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ═══ BACKDROP ═══ -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ═══ SCROLL CONTAINER ═══ -->
+  <div id="scroll-root" class="scroll-root">
+
+    <!-- ══════════════════════════════════
+         01 — HOME
+         Large hero. No header. No HUD.
+    ═══════════════════════════════════ -->
+    <section id="s1" class="section section--home" data-section="0" aria-label="Home">
+      <div class="home__inner">
+        <div class="home__meta">
+          <span class="home__index">01 / 07</span>
+          <span class="home__rule"></span>
+          <span class="home__tag">FULL-STACK ENGINEER</span>
+        </div>
+        <h1 class="home__name">YOUR<br>NAME</h1>
+        <p class="home__desc">Systems design. Interface discipline.<br>Performance engineering.</p>
+        <div class="home__cta">
+          <a href="#s2" class="btn btn--primary">VIEW DOSSIER</a>
+          <a href="#s4" class="btn btn--ghost">SEE PROJECTS</a>
+        </div>
+      </div>
+      <div class="home__corner home__corner--tr" aria-hidden="true">
+        <span class="corner-line corner-line--h"></span>
+        <span class="corner-line corner-line--v"></span>
+      </div>
+      <div class="home__corner home__corner--bl" aria-hidden="true">
+        <span class="corner-line corner-line--h"></span>
+        <span class="corner-line corner-line--v"></span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         02 — ABOUT
+         Two-column: image + biography
+    ═══════════════════════════════════ -->
+    <section id="s2" class="section section--about" data-section="1" aria-label="About">
+      <div class="about__layout">
+        <div class="about__visual">
+          <div class="about__frame">
+            <div class="about__photo-placeholder" aria-label="Profile photo">
+              <span class="photo-ph__grid" aria-hidden="true"></span>
+              <span class="photo-ph__label">OPERATOR</span>
+            </div>
+            <div class="about__status-panel">
+              <div class="status-row">
+                <span class="status-key">STATUS</span>
+                <span class="status-val status-val--active">AVAILABLE</span>
+              </div>
+              <div class="status-row">
+                <span class="status-key">LOCATION</span>
+                <span class="status-val">Jakarta, ID</span>
+              </div>
+              <div class="status-row">
+                <span class="status-key">MODE</span>
+                <span class="status-val">REMOTE / HYBRID</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about__content">
+          <p class="about__kicker">PERSONNEL DOSSIER</p>
+          <h2 class="about__name">Your Name</h2>
+          <p class="about__bio">Full-stack engineer specializing in backend systems, distributed architecture, and interface engineering. Committed to building high-performance software that communicates through discipline — not decoration.</p>
+          <p class="about__bio">Over five years of deployment experience across healthcare, fintech, and enterprise domains. Proven track record of reducing system latency, engineering scalable APIs, and delivering interfaces that read like precision instruments.</p>
+          <div class="about__divider"></div>
+          <div class="about__facts">
+            <div class="fact">
+              <span class="fact__num">5+</span>
+              <span class="fact__label">Years Active</span>
+            </div>
+            <div class="fact">
+              <span class="fact__num">12+</span>
+              <span class="fact__label">Projects Deployed</span>
+            </div>
+            <div class="fact">
+              <span class="fact__num">3</span>
+              <span class="fact__label">Domains</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         03 — SKILLS
+         Dashboard layout: categories + bars
+    ═══════════════════════════════════ -->
+    <section id="s3" class="section section--skills" data-section="2" aria-label="Skills">
+      <div class="skills__layout">
+        <div class="skills__header">
+          <p class="section-kicker">CAPABILITY MATRIX</p>
+          <h2 class="section-title">Technical Stack</h2>
+        </div>
+        <div class="skills__grid">
+          <div class="skill-category">
+            <h3 class="skill-category__name">BACKEND</h3>
+            <div class="skill-list">
+              <div class="skill-item"><span class="skill-item__name">PHP / Laravel</span><span class="skill-item__level" data-level="90"></span></div>
+              <div class="skill-item"><span class="skill-item__name">Node.js</span><span class="skill-item__level" data-level="80"></span></div>
+              <div class="skill-item"><span class="skill-item__name">Go</span><span class="skill-item__level" data-level="65"></span></div>
+              <div class="skill-item"><span class="skill-item__name">PostgreSQL / MySQL</span><span class="skill-item__level" data-level="85"></span></div>
+              <div class="skill-item"><span class="skill-item__name">Redis</span><span class="skill-item__level" data-level="70"></span></div>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3 class="skill-category__name">FRONTEND</h3>
+            <div class="skill-list">
+              <div class="skill-item"><span class="skill-item__name">HTML / CSS</span><span class="skill-item__level" data-level="95"></span></div>
+              <div class="skill-item"><span class="skill-item__name">JavaScript</span><span class="skill-item__level" data-level="85"></span></div>
+              <div class="skill-item"><span class="skill-item__name">React</span><span class="skill-item__level" data-level="75"></span></div>
+              <div class="skill-item"><span class="skill-item__name">Vue.js</span><span class="skill-item__level" data-level="70"></span></div>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3 class="skill-category__name">SYSTEMS</h3>
+            <div class="skill-list">
+              <div class="skill-item"><span class="skill-item__name">Docker / K8s</span><span class="skill-item__level" data-level="75"></span></div>
+              <div class="skill-item"><span class="skill-item__name">Linux</span><span class="skill-item__level" data-level="80"></span></div>
+              <div class="skill-item"><span class="skill-item__name">Git / CI/CD</span><span class="skill-item__level" data-level="85"></span></div>
+              <div class="skill-item"><span class="skill-item__name">REST / GraphQL</span><span class="skill-item__level" data-level="90"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         04 — PROJECTS
+         Featured large + project index list
+    ═══════════════════════════════════ -->
+    <section id="s4" class="section section--projects" data-section="3" aria-label="Projects">
+      <div class="projects__layout">
+        <div class="projects__sidebar">
+          <p class="section-kicker">OPERATIONAL ARCHIVE</p>
+          <h2 class="section-title">Projects</h2>
+          <nav class="project-nav" aria-label="Project list">
+            <button class="project-nav__item project-nav__item--active" data-project="0">
+              <span class="pnav__num">01</span>
+              <span class="pnav__name">SIMRS Hospital System</span>
+            </button>
+            <button class="project-nav__item" data-project="1">
+              <span class="pnav__num">02</span>
+              <span class="pnav__name">E-Commerce Platform</span>
+            </button>
+            <button class="project-nav__item" data-project="2">
+              <span class="pnav__num">03</span>
+              <span class="pnav__name">API Gateway Service</span>
+            </button>
+          </nav>
+        </div>
+        <div class="projects__preview">
+          <div class="project-card project-card--active" data-project="0">
+            <div class="project-card__window">
+              <div class="project-card__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="project-card__url">simrs.internal / dashboard</span>
+            </div>
+            <div class="project-card__screen" aria-label="SIMRS project preview">
+              <div class="screen-grid" aria-hidden="true"></div>
+              <span class="screen-label">HOSPITAL INFORMATION SYSTEM</span>
+            </div>
+            <div class="project-card__info">
+              <h3 class="project-card__title">SIMRS — Hospital Management System</h3>
+              <p class="project-card__desc">Enterprise healthcare platform handling patient registration, laboratory, pharmacy, and medical record workflows across multiple departments.</p>
+              <div class="project-card__tags">
+                <span class="tag">Laravel</span>
+                <span class="tag">Vue.js</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--ghost">VIEW CODE</a>
+              </div>
+            </div>
+          </div>
+          <div class="project-card" data-project="1">
+            <div class="project-card__window">
+              <div class="project-card__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="project-card__url">shop.internal / catalog</span>
+            </div>
+            <div class="project-card__screen" aria-label="E-Commerce project preview">
+              <div class="screen-grid" aria-hidden="true"></div>
+              <span class="screen-label">E-COMMERCE PLATFORM</span>
+            </div>
+            <div class="project-card__info">
+              <h3 class="project-card__title">E-Commerce Platform</h3>
+              <p class="project-card__desc">Full-stack commerce system with inventory management, order processing, and real-time analytics dashboard.</p>
+              <div class="project-card__tags">
+                <span class="tag">Node.js</span>
+                <span class="tag">React</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Redis</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--ghost">VIEW CODE</a>
+              </div>
+            </div>
+          </div>
+          <div class="project-card" data-project="2">
+            <div class="project-card__window">
+              <div class="project-card__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="project-card__url">api.internal / gateway</span>
+            </div>
+            <div class="project-card__screen" aria-label="API Gateway project preview">
+              <div class="screen-grid" aria-hidden="true"></div>
+              <span class="screen-label">API GATEWAY SERVICE</span>
+            </div>
+            <div class="project-card__info">
+              <h3 class="project-card__title">API Gateway Service</h3>
+              <p class="project-card__desc">High-throughput API gateway with rate limiting, authentication, and request routing across microservices.</p>
+              <div class="project-card__tags">
+                <span class="tag">Go</span>
+                <span class="tag">Docker</span>
+                <span class="tag">Redis</span>
+                <span class="tag">Nginx</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="#" class="btn btn--ghost">VIEW CODE</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         05 — CERTIFICATES
+         Gallery composition
+    ═══════════════════════════════════ -->
+    <section id="s5" class="section section--certs" data-section="4" aria-label="Certificates">
+      <div class="certs__layout">
+        <div class="certs__header">
+          <p class="section-kicker">VERIFIED CREDENTIALS</p>
+          <h2 class="section-title">Certificates</h2>
+          <p class="section-body">Issued credentials from recognized technology certification bodies.</p>
+        </div>
+        <div class="certs__gallery">
+          <article class="cert-item">
+            <div class="cert-item__badge">GCP</div>
+            <div class="cert-item__body">
+              <h3 class="cert-item__title">Professional Cloud Architect</h3>
+              <p class="cert-item__issuer">Google Cloud Platform</p>
+              <p class="cert-item__date">Sep 2025</p>
+            </div>
+            <a href="#" class="cert-item__link" aria-label="Verify Google Cloud certificate">VERIFY ↗</a>
+          </article>
+          <article class="cert-item">
+            <div class="cert-item__badge">AWS</div>
+            <div class="cert-item__body">
+              <h3 class="cert-item__title">Solutions Architect Associate</h3>
+              <p class="cert-item__issuer">Amazon Web Services</p>
+              <p class="cert-item__date">Jun 2025</p>
+            </div>
+            <a href="#" class="cert-item__link" aria-label="Verify AWS certificate">VERIFY ↗</a>
+          </article>
+          <article class="cert-item">
+            <div class="cert-item__badge">LIN</div>
+            <div class="cert-item__body">
+              <h3 class="cert-item__title">Backend Engineering Path</h3>
+              <p class="cert-item__issuer">LinkedIn Learning</p>
+              <p class="cert-item__date">Mar 2025</p>
+            </div>
+            <a href="#" class="cert-item__link" aria-label="Verify LinkedIn certificate">VERIFY ↗</a>
+          </article>
+          <article class="cert-item">
+            <div class="cert-item__badge">DIC</div>
+            <div class="cert-item__body">
+              <h3 class="cert-item__title">Belajar Membuat Aplikasi Back-End</h3>
+              <p class="cert-item__issuer">Dicoding Indonesia</p>
+              <p class="cert-item__date">Jan 2025</p>
+            </div>
+            <a href="#" class="cert-item__link" aria-label="Verify Dicoding certificate">VERIFY ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         06 — EXPERIENCE
+         Timeline composition
+    ═══════════════════════════════════ -->
+    <section id="s6" class="section section--exp" data-section="5" aria-label="Experience">
+      <div class="exp__layout">
+        <div class="exp__header">
+          <p class="section-kicker">DEPLOYMENT HISTORY</p>
+          <h2 class="section-title">Experience</h2>
+        </div>
+        <ol class="timeline" aria-label="Work history">
+          <li class="timeline__item">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__body">
+              <div class="timeline__meta">
+                <span class="timeline__date">2024 — PRESENT</span>
+                <span class="timeline__type">FULL-TIME</span>
+              </div>
+              <h3 class="timeline__role">Full-Stack Engineer</h3>
+              <p class="timeline__company">Startup / Healthcare Domain</p>
+              <p class="timeline__desc">Architecting the SIMRS hospital management system. Led integration of laboratory, pharmacy, and patient records modules. Reduced API response times by 40% through query optimization and caching layers.</p>
+              <div class="timeline__tags">
+                <span class="tag">Laravel</span>
+                <span class="tag">Vue.js</span>
+                <span class="tag">PostgreSQL</span>
+              </div>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__body">
+              <div class="timeline__meta">
+                <span class="timeline__date">2022 — 2024</span>
+                <span class="timeline__type">CONTRACT</span>
+              </div>
+              <h3 class="timeline__role">Backend Developer</h3>
+              <p class="timeline__company">Freelance / Multiple Clients</p>
+              <p class="timeline__desc">Designed and deployed REST APIs for e-commerce and logistics platforms. Implemented payment gateway integrations and third-party service connectors.</p>
+              <div class="timeline__tags">
+                <span class="tag">Node.js</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Docker</span>
+              </div>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__body">
+              <div class="timeline__meta">
+                <span class="timeline__date">2020 — 2022</span>
+                <span class="timeline__type">INTERNSHIP</span>
+              </div>
+              <h3 class="timeline__role">Junior Developer</h3>
+              <p class="timeline__company">Regional Tech Company</p>
+              <p class="timeline__desc">Supported frontend development and API integration. Built internal tooling and contributed to system monitoring dashboards.</p>
+              <div class="timeline__tags">
+                <span class="tag">PHP</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">MySQL</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         07 — CONTACT
+         Communication interface
+    ═══════════════════════════════════ -->
+    <section id="s7" class="section section--contact" data-section="6" aria-label="Contact">
+      <div class="contact__layout">
+        <div class="contact__header">
+          <p class="section-kicker">COMMS INTERFACE</p>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-body">Available for full-time roles, contract work, and technical consulting. Response time under 24 hours.</p>
+        </div>
+        <div class="contact__channels">
+          <a href="mailto:your@email.com" class="contact-channel">
+            <span class="contact-channel__id">01</span>
+            <span class="contact-channel__label">EMAIL</span>
+            <span class="contact-channel__value">your@email.com</span>
+            <span class="contact-channel__arrow">↗</span>
+          </a>
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="contact-channel">
+            <span class="contact-channel__id">02</span>
+            <span class="contact-channel__label">GITHUB</span>
+            <span class="contact-channel__value">github.com/yourusername</span>
+            <span class="contact-channel__arrow">↗</span>
+          </a>
+          <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener" class="contact-channel">
+            <span class="contact-channel__id">03</span>
+            <span class="contact-channel__label">LINKEDIN</span>
+            <span class="contact-channel__value">linkedin.com/in/yourusername</span>
+            <span class="contact-channel__arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end scroll-root -->
+
+  <!-- ═══ GLOBAL BOTTOM HUD — hidden on HOME ═══ -->
+  <footer id="g-hud" class="g-hud" aria-hidden="true">
+    <div class="g-hud__inner">
+      <span class="g-hud__system">SYS_STATUS: ACTIVE</span>
+      <div class="g-hud__line g-hud__line--left"></div>
+      <div class="g-hud__decorator"></div>
+      <div class="g-hud__line g-hud__line--right"></div>
+      <span id="hud-label" class="g-hud__label">ABOUT</span>
+    </div>
+  </footer>
+
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
