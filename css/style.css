@@ -85,7 +85,7 @@ a:hover {
    REUSABLE LAYOUT CONTAINERS
    ========================================================================== */
 
-/* Main Scaffold wrapper */
+/* Fullscreen scaffold containing all layouts */
 .scaffold {
   position: relative;
   width: 100%;
@@ -94,7 +94,73 @@ a:hover {
   flex-direction: column;
 }
 
-/* Centers layout to a maximum width */
+/* 1. Reserved Top Header Space (40px) */
+.reserved-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background-color: var(--color-bg);
+  border-bottom: var(--divider-strong);
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  padding-left: calc(240px + var(--space-4)); /* Align with main content */
+}
+
+/* 2. Reserved Sidebar Space (240px) */
+.reserved-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100%;
+  background-color: var(--color-surface);
+  border-right: var(--divider-base);
+  z-index: var(--z-sidebar);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+/* 3. Reserved Bottom HUD Space (36px) */
+.reserved-hud {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  background-color: var(--color-bg);
+  border-top: var(--divider-strong);
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--space-6);
+}
+
+/* Passive layout labels for visual reference */
+.reserved-label {
+  font-family: var(--font-family);
+  font-size: var(--size-caption);
+  color: var(--color-text-muted);
+  letter-spacing: var(--tracking-caption);
+  text-transform: uppercase;
+  font-weight: 600;
+  user-select: none;
+}
+
+/* 4. Main Content Container
+   Offsets by the persistent 240px sidebar width on desktop */
+.main-content {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  min-height: 100vh;
+}
+
+/* Centers content to a maximum width */
 .layout-container {
   width: 100%;
   max-width: var(--layout-max-width);
@@ -112,7 +178,8 @@ a:hover {
   margin-right: auto;
 }
 
-/* Standard full viewport height section container */
+/* 5. Viewport Sections (100vh)
+   Padded top (40px) and bottom (36px) to avoid fixed headers and HUD overlap */
 .section-viewport {
   width: 100%;
   min-height: 100vh;
@@ -120,14 +187,36 @@ a:hover {
   flex-direction: column;
   justify-content: center;
   position: relative;
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-16);
+  padding-top: calc(40px + var(--space-10));
+  padding-bottom: calc(36px + var(--space-10));
+  padding-left: var(--space-10);
+  padding-right: var(--space-10);
   border-bottom: var(--divider-strong);
 }
 
 /* Helper to remove border on the last section */
 .section-viewport:last-of-type {
   border-bottom: none;
+}
+
+/* Visual placeholder container for section content */
+.layout-placeholder {
+  border: 1px dashed var(--color-divider-strong);
+  background-color: var(--color-surface);
+  padding: var(--space-10) var(--space-8);
+  border-radius: 4px;
+}
+
+.layout-placeholder h3 {
+  font-size: var(--size-title);
+  margin-bottom: var(--space-4);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-title);
+}
+
+.layout-placeholder p {
+  font-size: var(--size-body);
+  color: var(--color-text-secondary);
 }
 
 /* Flex Grid helpers */

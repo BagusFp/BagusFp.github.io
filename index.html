@@ -23,36 +23,53 @@
   <!-- Global Scaffold Container -->
   <div id="scaffold" class="scaffold">
     
-    <!-- 
-      HEADER PLACEHOLDER (Do NOT implement yet)
-      Expected layout: [SECTION NAME] -------- [00 / 07]
-    -->
+    <!-- Reserved Top Header Space (40px) -->
+    <header class="reserved-header">
+      <div class="reserved-label">RESERVED HEADER SPACE</div>
+    </header>
 
-    <!-- 
-      SIDEBAR NAVIGATION PLACEHOLDER (Do NOT implement yet)
-      Triggered on demand, width: 240px, overlays content.
-    -->
+    <!-- Reserved Sidebar Space (240px) -->
+    <aside class="reserved-sidebar">
+      <div class="reserved-label">RESERVED SIDEBAR SPACE</div>
+    </aside>
 
-    <!-- Main Content Area containing reusable viewport containers -->
-    <main id="main-content" class="layout-container">
+    <!-- Main Content Area: Offset by sidebar width on desktop -->
+    <main id="main-content" class="main-content">
       
-      <!-- 
-        SECTIONS PLACEHOLDER (Do NOT implement yet)
-        Future sections will occupy min-height: 100vh using the standard layout containers:
-        
-        <section id="hero" class="section-viewport">
-          <div class="content-container">
-            ...
+      <!-- Viewport Sections -->
+      <section id="section-1" class="section-viewport">
+        <div class="content-container">
+          <div class="layout-placeholder">
+            <h3>Section 01</h3>
+            <p>This space is reserved for Section 01 content. It is centered vertically and horizontally within the viewport bounds.</p>
           </div>
-        </section>
-      -->
+        </div>
+      </section>
+
+      <section id="section-2" class="section-viewport">
+        <div class="content-container">
+          <div class="layout-placeholder">
+            <h3>Section 02</h3>
+            <p>This space is reserved for Section 02 content. Space above and below is offset to prevent overlap with the fixed header and HUD.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-3" class="section-viewport">
+        <div class="content-container">
+          <div class="layout-placeholder">
+            <h3>Section 03</h3>
+            <p>This space is reserved for Section 03 content. Paragraph width is constrained to 65ch maximum to ensure premium typographic readability.</p>
+          </div>
+        </div>
+      </section>
 
     </main>
 
-    <!-- 
-      BOTTOM HUD PLACEHOLDER (Do NOT implement yet)
-      Passive read-only indicators.
-    -->
+    <!-- Reserved Bottom HUD Space (36px) -->
+    <footer class="reserved-hud">
+      <div class="reserved-label">RESERVED BOTTOM HUD SPACE</div>
+    </footer>
 
   </div>
 
