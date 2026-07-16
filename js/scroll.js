@@ -82,10 +82,11 @@ export function initScroll() {
 
   if (sections.length === 0) return;
 
-  // 1. IntersectionObserver to track active section index
+  // 1. IntersectionObserver to track active section index (center-spy method)
   const observerOptions = {
-    root: null, // viewport
-    threshold: 0.51 // trigger when section dominates the viewport
+    root: null,
+    rootMargin: "-49% 0px -49% 0px", // Detects sections passing through the vertical center line
+    threshold: 0
   };
 
   const observerCallback = (entries) => {

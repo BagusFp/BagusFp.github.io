@@ -188,7 +188,7 @@ a:hover {
   border: none;
   cursor: pointer;
   z-index: calc(var(--z-overlay) + 10);
-  display: flex;
+  display: none; /* Hidden on desktop */
   flex-direction: column;
   justify-content: space-around;
   padding: 0;
@@ -231,13 +231,7 @@ a:hover {
   flex-direction: column;
   justify-content: center;
   padding: var(--space-8) var(--space-6);
-  transform: translateX(-100%);
-  transition: transform var(--duration-slow) var(--ease-exit);
-}
-
-.sidebar-nav.open {
-  transform: translateX(0);
-  transition: transform var(--duration-slow) var(--ease-enter);
+  transform: translateX(0); /* Always visible on desktop */
 }
 
 .sidebar-menu {
@@ -295,12 +289,8 @@ a:hover {
   z-index: var(--z-overlay);
   opacity: 0;
   pointer-events: none;
+  display: none; /* Hidden on desktop */
   transition: opacity var(--duration-normal) var(--ease-ui);
-}
-
-.sidebar-backdrop.open {
-  opacity: 1;
-  pointer-events: auto;
 }
 
 /* 3. Global Bottom HUD (Fixed Bottom, Height 36px) */
@@ -422,24 +412,13 @@ a:hover {
   border-bottom: none;
 }
 
-/* Visual placeholder container for section content */
-.layout-placeholder {
-  border: 1px dashed var(--color-divider-strong);
-  background-color: var(--color-surface);
-  padding: var(--space-10) var(--space-8);
-  border-radius: 4px;
-}
-
-.layout-placeholder h3 {
-  font-size: var(--size-title);
-  margin-bottom: var(--space-4);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-title);
-}
-
-.layout-placeholder p {
+/* Typography for section descriptive text blocks */
+.section-desc {
   font-size: var(--size-body);
   color: var(--color-text-secondary);
+  line-height: var(--lh-body);
+  max-width: 65ch;
+  margin-bottom: var(--space-6);
 }
 
 /* Flex Grid helpers */
@@ -515,7 +494,7 @@ a:hover {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   opacity: 0.015; /* Barely visible noise to avoid distracting the eye */
   mix-blend-mode: overlay;
 }

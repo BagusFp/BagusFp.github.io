@@ -2,22 +2,156 @@
    RESPONSIVE BREAKPOINTS (responsive.css)
    ========================================================================== */
 
-/* 1. Mobile (bp-mobile: 640px) */
-@media (min-width: 640px) {
-  /* Mobile-first base styles overrides */
+/* 1. Tablet Viewport (768px to 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --size-display: 40px;
+    --size-title: 20px;
+    --size-body: 13px;
+  }
+
+  /* Compact left sidebar (80px wide) */
+  .sidebar-nav {
+    width: 80px;
+    padding: var(--space-8) var(--space-2);
+    align-items: center;
+  }
+
+  /* Hide raw text labels, display only numerical values */
+  .sidebar-item {
+    font-size: 0 !important;
+    justify-content: center;
+    padding-left: 0;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    padding-bottom: var(--space-2);
+    width: 100%;
+    text-align: center;
+  }
+
+  .sidebar-num {
+    font-size: var(--size-subtitle) !important;
+    margin: 0;
+  }
+
+  .sidebar-item.active {
+    border-bottom-color: var(--color-accent);
+    padding-left: 0; /* Reset desktop active padding shift */
+  }
+
+  .sidebar-item:hover {
+    padding-left: 0;
+  }
+
+  /* Adjust main content offset for 80px sidebar */
+  .main-content {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+  }
+
+  /* Adjust header and HUD spacing */
+  .global-header, .global-hud {
+    padding-left: calc(80px + var(--space-6));
+  }
+
+  .section-viewport {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+
+  /* Hide right background divider to fit viewport */
+  .bg-divider-right {
+    display: none;
+  }
 }
 
-/* 2. Tablet (bp-tablet: 768px) */
-@media (min-width: 768px) {
-  /* Tablet overrides */
-}
+/* 2. Mobile Viewport (max-width: 767px) */
+@media (max-width: 767px) {
+  :root {
+    --size-display: 32px;
+    --size-title: 18px;
+    --size-body: 13px;
+  }
 
-/* 3. Desktop (bp-desktop: 1024px) */
-@media (min-width: 1024px) {
-  /* Desktop overrides */
-}
+  /* Disable strict snapping on mobile for smooth thumb scrolling */
+  html {
+    scroll-snap-type: none;
+  }
 
-/* 4. Wide Desktop (bp-wide: 1280px) */
-@media (min-width: 1280px) {
-  /* Wide desktop overrides */
+  .section-viewport {
+    scroll-snap-align: none;
+    padding-top: calc(40px + var(--space-6));
+    padding-bottom: calc(36px + var(--space-6));
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    min-height: auto; /* Allow natural page length wrapping */
+    height: auto;
+  }
+
+  /* Enable Sidebar Toggle Button */
+  .sidebar-toggle {
+    display: flex;
+  }
+
+  /* Enable Sidebar Backdrop */
+  .sidebar-backdrop {
+    display: block;
+  }
+
+  /* Fullscreen overlay menu for mobile */
+  .sidebar-nav {
+    width: 100vw;
+    background: rgba(11, 11, 11, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: var(--z-sidebar);
+    transform: translateX(-100%);
+    transition: transform var(--duration-slow) var(--ease-exit);
+  }
+
+  .sidebar-nav.open {
+    transform: translateX(0);
+    transition: transform var(--duration-slow) var(--ease-enter);
+  }
+
+  /* Reset main content offsets */
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  /* Align global header and HUD */
+  .global-header {
+    padding-left: var(--space-12); /* Align past hamburger toggle */
+  }
+
+  .global-hud {
+    padding-left: var(--space-4);
+  }
+
+  /* Simplify Header elements on mobile viewports to prevent truncation overlaps */
+  .header-event, .header-slash, .header-subtitle {
+    display: none;
+  }
+
+  /* Simplify HUD elements on mobile */
+  .hud-center {
+    display: none;
+  }
+
+  /* Simplify background rendering - remove decorative dividers */
+  .bg-divider {
+    display: none;
+  }
+
+  /* Adapt certs grid column layout for mobile */
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  /* Optimize touch target sizing */
+  .btn, .sidebar-item {
+    min-height: 48px;
+  }
 }
