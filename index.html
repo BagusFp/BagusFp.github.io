@@ -36,9 +36,19 @@
       <span class="toggle-line"></span>
     </button>
 
-    <!-- Reserved Top Header Space (40px) -->
-    <header class="reserved-header">
-      <div class="reserved-label">RESERVED HEADER SPACE</div>
+    <!-- Global Section Header (40px) -->
+    <header id="global-header" class="global-header">
+      <div class="header-content">
+        <div class="header-left">
+          <span id="header-event" class="header-event">EVENT_02</span>
+          <span class="header-slash">//</span>
+          <span id="header-title" class="header-title">ABOUT</span>
+          <span id="header-subtitle" class="header-subtitle">PERSONNEL DOSSIER</span>
+        </div>
+        <div class="header-right">
+          <span id="header-counter" class="header-counter">02 / 07</span>
+        </div>
+      </div>
     </header>
 
     <!-- Overlay Sidebar Navigation (240px wide) -->
@@ -118,9 +128,20 @@
       <section id="section-5" class="section-viewport">
         <div class="content-container">
           <div class="section-num-badge">05 / 07</div>
-          <div class="layout-placeholder">
-            <h3>Certificates</h3>
-            <p>Certificates placeholder section viewport. Clean typographic hierarchy.</p>
+          <h2 class="section-header-title">VERIFIED CREDENTIALS</h2>
+          <div class="certs-grid grid-2">
+            <div class="card cert-card">
+              <span class="tag cert-tag">CERTIFICATION</span>
+              <h4 class="cert-title">Google Cloud Professional Architect</h4>
+              <p class="cert-meta">Google Cloud &bull; Issued Sep 2025</p>
+              <a href="#" class="btn btn-ghost cert-link">VERIFY SECURE LINK</a>
+            </div>
+            <div class="card cert-card">
+              <span class="tag cert-tag">CERTIFICATION</span>
+              <h4 class="cert-title">AWS Certified Solutions Architect</h4>
+              <p class="cert-meta">Amazon Web Services &bull; Issued Jun 2025</p>
+              <a href="#" class="btn btn-ghost cert-link">VERIFY SECURE LINK</a>
+            </div>
           </div>
         </div>
       </section>
@@ -128,9 +149,20 @@
       <section id="section-6" class="section-viewport">
         <div class="content-container">
           <div class="section-num-badge">06 / 07</div>
-          <div class="layout-placeholder">
-            <h3>Timeline</h3>
-            <p>Timeline placeholder section viewport. Spacing conforms to the base 4px system.</p>
+          <h2 class="section-header-title">DEPLOYMENT TIMELINE</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-date">2024 - PRESENT</span>
+              <h4 class="timeline-title">Lead Software Engineer</h4>
+              <div class="timeline-company">Omnicorp Operations</div>
+              <p class="timeline-desc">Architecting distributed, low-latency microservices using Go and Kubernetes. Standardizing performance guidelines across development groups.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-date">2022 - 2024</span>
+              <h4 class="timeline-title">Systems Developer</h4>
+              <div class="timeline-company">Sector 9 Labs</div>
+              <p class="timeline-desc">Implemented high-performance backend pipelines and optimized data indexing operations, reducing response latencies by 30%.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -138,18 +170,35 @@
       <section id="section-7" class="section-viewport">
         <div class="content-container">
           <div class="section-num-badge">07 / 07</div>
-          <div class="layout-placeholder">
-            <h3>Contact</h3>
-            <p>Contact placeholder section viewport. The last section in the viewport stack.</p>
+          <h2 class="section-header-title">COMMS ESTABLISHMENT</h2>
+          <div class="contact-card card">
+            <p class="contact-intro">Initiate secure connection channels. Comms networks are monitored and encrypted.</p>
+            <div class="contact-links grid-2">
+              <a href="mailto:operator@domain.com" class="btn btn-primary contact-btn">EMAIL // DIRECT_LINE</a>
+              <a href="#" class="btn btn-ghost contact-btn">GITHUB // SOURCE_NET</a>
+              <a href="#" class="btn btn-ghost contact-btn">LINKEDIN // PROFILE_DATA</a>
+              <a href="#" class="btn btn-ghost contact-btn">DISCORD // COMMS_NODE</a>
+            </div>
           </div>
         </div>
       </section>
 
     </main>
 
-    <!-- Reserved Bottom HUD Space (36px) -->
-    <footer class="reserved-hud">
-      <div class="reserved-label">RESERVED BOTTOM HUD SPACE</div>
+    <!-- Global Bottom HUD (36px) -->
+    <footer id="global-hud" class="global-hud">
+      <div class="hud-content">
+        <div class="hud-left">
+          <span class="hud-dot"></span>
+          <span class="hud-text">SYS_STATUS: ACTIVE</span>
+        </div>
+        <div class="hud-center">
+          <span class="hud-text">COORDINATE MONITORING SYSTEM</span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-text">LOC: ONLINE // SEC_TRACK</span>
+        </div>
+      </div>
     </footer>
 
   </div>

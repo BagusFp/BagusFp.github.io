@@ -95,8 +95,8 @@ a:hover {
   flex-direction: column;
 }
 
-/* 1. Reserved Top Header Space (40px) */
-.reserved-header {
+/* 1. Global Section Header (Fixed Top, Height 40px) */
+.global-header {
   position: fixed;
   top: 0;
   left: 0;
@@ -107,7 +107,73 @@ a:hover {
   z-index: var(--z-header);
   display: flex;
   align-items: center;
-  padding-left: calc(240px + var(--space-4)); /* Align with main content */
+  padding-left: calc(240px + var(--space-10));
+  padding-right: var(--space-10);
+  transform: translateY(-100%);
+  transition: transform var(--duration-normal) var(--ease-ui);
+}
+
+.global-header.visible {
+  transform: translateY(0);
+}
+
+.header-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-family);
+  user-select: none;
+}
+
+.header-event {
+  font-size: var(--size-caption);
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: var(--tracking-caption);
+}
+
+.header-slash {
+  color: var(--color-divider-strong);
+  font-weight: 400;
+}
+
+.header-title {
+  font-size: var(--size-caption);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: var(--tracking-caption);
+  text-transform: uppercase;
+}
+
+.header-subtitle {
+  font-size: var(--size-caption);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  letter-spacing: var(--tracking-caption);
+  text-transform: uppercase;
+  margin-left: var(--space-4);
+  opacity: 0.8;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.header-counter {
+  font-family: var(--font-family);
+  font-size: var(--size-caption);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: var(--tracking-caption);
 }
 
 /* 2. Sidebar Navigation overlay & toggle */
@@ -231,8 +297,8 @@ a:hover {
   pointer-events: auto;
 }
 
-/* 3. Reserved Bottom HUD Space (36px) */
-.reserved-hud {
+/* 3. Global Bottom HUD (Fixed Bottom, Height 36px) */
+.global-hud {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -243,19 +309,44 @@ a:hover {
   z-index: var(--z-hud);
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding-right: var(--space-6);
+  padding-left: calc(240px + var(--space-10));
+  padding-right: var(--space-10);
+  transform: translateY(100%);
+  transition: transform var(--duration-normal) var(--ease-ui);
 }
 
-/* Passive layout labels for visual reference */
-.reserved-label {
+.global-hud.visible {
+  transform: translateY(0);
+}
+
+.hud-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.hud-left, .hud-center, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+.hud-text {
   font-family: var(--font-family);
   font-size: var(--size-caption);
+  font-weight: 600;
   color: var(--color-text-muted);
   letter-spacing: var(--tracking-caption);
   text-transform: uppercase;
-  font-weight: 600;
-  user-select: none;
 }
 
 /* 4. Main Content Container
@@ -439,4 +530,139 @@ a:hover {
   .bg-divider-right {
     display: none;
   }
+}
+
+/* ==========================================================================
+   SECTION CONTENT STYLES
+   ========================================================================== */
+
+/* Typography for section headings */
+.section-header-title {
+  font-size: var(--size-title);
+  color: var(--color-text-primary);
+  letter-spacing: var(--tracking-title);
+  text-transform: uppercase;
+  margin-bottom: var(--space-8);
+  font-weight: 700;
+}
+
+/* Certificates */
+.certs-grid {
+  margin-top: var(--space-6);
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.cert-tag {
+  font-weight: 700;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.cert-title {
+  font-size: var(--size-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-top: var(--space-2);
+}
+
+.cert-meta {
+  font-size: var(--size-caption);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.cert-link {
+  margin-top: auto;
+  align-self: stretch;
+}
+
+/* Timeline / Experience */
+.timeline {
+  position: relative;
+  border-left: 1px solid var(--color-divider-strong);
+  padding-left: var(--space-6);
+  margin-left: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-6) - 5px); /* Align directly on border line */
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  background-color: var(--color-accent);
+  border: 2px solid var(--color-bg);
+  border-radius: 50%;
+}
+
+.timeline-date {
+  font-family: var(--font-family);
+  font-size: var(--size-caption);
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: var(--tracking-caption);
+}
+
+.timeline-title {
+  font-size: var(--size-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-top: var(--space-1);
+}
+
+.timeline-company {
+  font-family: var(--font-family);
+  font-size: var(--size-caption);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.timeline-desc {
+  font-size: var(--size-body);
+  color: var(--color-text-secondary);
+  max-width: 65ch;
+  line-height: var(--lh-body);
+}
+
+/* Contact */
+.contact-card {
+  max-width: var(--content-max-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8) !important;
+}
+
+.contact-intro {
+  font-size: var(--size-body);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-body);
+  max-width: 60ch;
+}
+
+.contact-links {
+  width: 100%;
+}
+
+.contact-btn {
+  text-align: left;
+  justify-content: flex-start;
 }
