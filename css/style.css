@@ -14,6 +14,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 40px; /* Offset for global fixed header height */
   height: 100%;
+  scroll-snap-type: y mandatory;
 }
 
 body {
@@ -109,20 +110,125 @@ a:hover {
   padding-left: calc(240px + var(--space-4)); /* Align with main content */
 }
 
-/* 2. Reserved Sidebar Space (240px) */
-.reserved-sidebar {
+/* 2. Sidebar Navigation overlay & toggle */
+.sidebar-toggle {
+  position: fixed;
+  top: 10px; /* Centered inside the 40px header space */
+  left: var(--space-4);
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: calc(var(--z-overlay) + 10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 0;
+  outline: none;
+}
+
+.sidebar-toggle .toggle-line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--color-text-primary);
+  transition: transform var(--duration-fast) var(--ease-ui), opacity var(--duration-fast) var(--ease-ui);
+}
+
+/* Transform toggle lines to an 'X' when active */
+.sidebar-toggle.active .toggle-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.sidebar-toggle.active .toggle-line:nth-child(2) {
+  opacity: 0;
+}
+
+.sidebar-toggle.active .toggle-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.sidebar-nav {
   position: fixed;
   top: 0;
   left: 0;
   width: 240px;
   height: 100%;
-  background-color: var(--color-surface);
+  background: rgba(21, 21, 21, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-right: var(--divider-base);
   z-index: var(--z-sidebar);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--space-6);
+  padding: var(--space-8) var(--space-6);
+  transform: translateX(-100%);
+  transition: transform var(--duration-slow) var(--ease-ui);
+}
+
+.sidebar-nav.open {
+  transform: translateX(0);
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-family);
+  font-size: var(--size-ui-label);
+  font-weight: 600;
+  line-height: var(--lh-ui-label);
+  letter-spacing: var(--tracking-ui-label);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  opacity: 0.45;
+  padding: var(--space-2) 0;
+  border-left: 2px solid transparent;
+  padding-left: var(--space-3);
+  transition: opacity var(--duration-fast) var(--ease-ui), border-color var(--duration-fast) var(--ease-ui);
+}
+
+.sidebar-item:hover {
+  opacity: 1.0;
+}
+
+.sidebar-item.active {
+  opacity: 1.0;
+  border-left-color: var(--color-accent);
+}
+
+.sidebar-num {
+  font-size: var(--size-caption);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+/* Sidebar Backdrop */
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: var(--z-overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-ui);
+}
+
+.sidebar-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* 3. Reserved Bottom HUD Space (36px) */
@@ -192,6 +298,19 @@ a:hover {
   padding-left: var(--space-10);
   padding-right: var(--space-10);
   border-bottom: var(--divider-strong);
+  scroll-snap-align: start;
+}
+
+/* Section Numbering Badge */
+.section-num-badge {
+  font-family: var(--font-family);
+  font-size: var(--size-caption);
+  color: var(--color-accent);
+  letter-spacing: var(--tracking-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+  user-select: none;
 }
 
 /* Helper to remove border on the last section */
@@ -230,4 +349,94 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-6);
+}
+
+/* ==========================================================================
+   GLOBAL PREMIUM BACKGROUND
+   ========================================================================== */
+
+.global-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg);
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Base Gradients, Grid & Dots Stack */
+.global-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    /* Ambient Accent Glow (Red) - Very light (0.03 opacity equivalent) */
+    radial-gradient(circle at 85% 15%, rgba(209, 50, 57, 0.03) 0%, transparent 60%),
+    /* Ambient Neutral Glow - Very light */
+    radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.008) 0%, transparent 40%),
+    /* Dark Vignette: Center is slightly lighter, corners are deep #0B0B0B */
+    radial-gradient(circle at 50% 50%, #111111 0%, var(--color-bg) 100%),
+    /* Subtle Grid lines (80px x 80px) */
+    linear-gradient(rgba(255, 255, 255, 0.006) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.006) 1px, transparent 1px),
+    /* Subtle Dot Pattern (20px x 20px) */
+    radial-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    80px 80px,
+    80px 80px,
+    20px 20px;
+  background-position: 
+    0 0,
+    0 0,
+    0 0,
+    center center,
+    center center,
+    center center;
+}
+
+/* Noise overlay layer for analog texture */
+.global-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.015; /* Barely visible noise to avoid distracting the eye */
+  mix-blend-mode: overlay;
+}
+
+/* Decorative Divider Lines */
+.bg-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-divider);
+  opacity: 0.5;
+}
+
+.bg-divider-left {
+  left: 240px; /* Align with the sidebar divider */
+}
+
+.bg-divider-right {
+  left: calc(240px + var(--layout-max-width)); /* Align with layout boundary */
+}
+
+/* Responsive visibility of right divider line to prevent horizontal overflows */
+@media (max-width: 1480px) {
+  .bg-divider-right {
+    display: none;
+  }
 }

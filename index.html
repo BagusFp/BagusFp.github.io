@@ -20,18 +20,56 @@
 </head>
 <body>
   
+  <!-- Global Premium Background -->
+  <div class="global-background">
+    <div class="bg-divider bg-divider-left"></div>
+    <div class="bg-divider bg-divider-right"></div>
+  </div>
+
   <!-- Global Scaffold Container -->
   <div id="scaffold" class="scaffold">
     
+    <!-- Sidebar Toggle Button (Hamburger) -->
+    <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span class="toggle-line"></span>
+      <span class="toggle-line"></span>
+      <span class="toggle-line"></span>
+    </button>
+
     <!-- Reserved Top Header Space (40px) -->
     <header class="reserved-header">
       <div class="reserved-label">RESERVED HEADER SPACE</div>
     </header>
 
-    <!-- Reserved Sidebar Space (240px) -->
-    <aside class="reserved-sidebar">
-      <div class="reserved-label">RESERVED SIDEBAR SPACE</div>
+    <!-- Overlay Sidebar Navigation (240px wide) -->
+    <aside id="sidebar-nav" class="sidebar-nav" aria-label="Main navigation" aria-hidden="true">
+      <nav class="sidebar-menu">
+        <a href="#section-1" class="sidebar-item active" data-section="0">
+          <span class="sidebar-num">01</span> HOME
+        </a>
+        <a href="#section-2" class="sidebar-item" data-section="1">
+          <span class="sidebar-num">02</span> ABOUT
+        </a>
+        <a href="#section-3" class="sidebar-item" data-section="2">
+          <span class="sidebar-num">03</span> SKILLS
+        </a>
+        <a href="#section-4" class="sidebar-item" data-section="3">
+          <span class="sidebar-num">04</span> PROJECTS
+        </a>
+        <a href="#section-5" class="sidebar-item" data-section="4">
+          <span class="sidebar-num">05</span> CERTIFICATES
+        </a>
+        <a href="#section-6" class="sidebar-item" data-section="5">
+          <span class="sidebar-num">06</span> TIMELINE
+        </a>
+        <a href="#section-7" class="sidebar-item" data-section="6">
+          <span class="sidebar-num">07</span> CONTACT
+        </a>
+      </nav>
     </aside>
+
+    <!-- Sidebar Backdrop Overlay -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
 
     <!-- Main Content Area: Offset by sidebar width on desktop -->
     <main id="main-content" class="main-content">
@@ -39,27 +77,70 @@
       <!-- Viewport Sections -->
       <section id="section-1" class="section-viewport">
         <div class="content-container">
+          <div class="section-num-badge">01 / 07</div>
           <div class="layout-placeholder">
-            <h3>Section 01</h3>
-            <p>This space is reserved for Section 01 content. It is centered vertically and horizontally within the viewport bounds.</p>
+            <h3>Home</h3>
+            <p>Welcome. This is the entry section of the portfolio. Section snapping is active.</p>
           </div>
         </div>
       </section>
 
       <section id="section-2" class="section-viewport">
         <div class="content-container">
+          <div class="section-num-badge">02 / 07</div>
           <div class="layout-placeholder">
-            <h3>Section 02</h3>
-            <p>This space is reserved for Section 02 content. Space above and below is offset to prevent overlap with the fixed header and HUD.</p>
+            <h3>About</h3>
+            <p>About me placeholder section viewport. Space above and below is offset to prevent overlay collision.</p>
           </div>
         </div>
       </section>
 
       <section id="section-3" class="section-viewport">
         <div class="content-container">
+          <div class="section-num-badge">03 / 07</div>
           <div class="layout-placeholder">
-            <h3>Section 03</h3>
-            <p>This space is reserved for Section 03 content. Paragraph width is constrained to 65ch maximum to ensure premium typographic readability.</p>
+            <h3>Skills</h3>
+            <p>Skills placeholder section viewport. Centered vertically and horizontally.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-4" class="section-viewport">
+        <div class="content-container">
+          <div class="section-num-badge">04 / 07</div>
+          <div class="layout-placeholder">
+            <h3>Projects</h3>
+            <p>Projects placeholder section viewport. Content is fully visible on arrival.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-5" class="section-viewport">
+        <div class="content-container">
+          <div class="section-num-badge">05 / 07</div>
+          <div class="layout-placeholder">
+            <h3>Certificates</h3>
+            <p>Certificates placeholder section viewport. Clean typographic hierarchy.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-6" class="section-viewport">
+        <div class="content-container">
+          <div class="section-num-badge">06 / 07</div>
+          <div class="layout-placeholder">
+            <h3>Timeline</h3>
+            <p>Timeline placeholder section viewport. Spacing conforms to the base 4px system.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-7" class="section-viewport">
+        <div class="content-container">
+          <div class="section-num-badge">07 / 07</div>
+          <div class="layout-placeholder">
+            <h3>Contact</h3>
+            <p>Contact placeholder section viewport. The last section in the viewport stack.</p>
           </div>
         </div>
       </section>
