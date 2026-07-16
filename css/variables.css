@@ -67,9 +67,9 @@
   --duration-normal: 200ms;
   --duration-slow: 280ms;
 
-  --ease-ui: ease;
-  --ease-enter: ease-out;
-  --ease-exit: ease-in;
+  --ease-ui: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-enter: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-exit: cubic-bezier(0.55, 0.055, 0.675, 0.19);
 
   /* 6. Layout Bounds */
   --content-max-width: 900px;

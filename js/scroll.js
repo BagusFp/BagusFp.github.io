@@ -99,6 +99,10 @@ export function initScroll() {
           sidebarItems.forEach(item => item.classList.remove('active'));
           activeLink.classList.add('active');
           
+          // Update active class on viewport section elements
+          sections.forEach(sec => sec.classList.remove('active'));
+          entry.target.classList.add('active');
+          
           const index = parseInt(activeLink.getAttribute('data-section'), 10);
           if (!isNaN(index)) {
             currentActiveIndex = index;
