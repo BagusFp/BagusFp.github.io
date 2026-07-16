@@ -77,3 +77,17 @@ Do not imitate visual effects from the reference website. Imitate its discipline
 Do not add scroll-triggered animations. Content must be visible on arrival.
 
 Do not add looping, pulsing, or unsolicited motion of any kind.
+
+## Golden Rule
+
+Never redesign an existing interaction unless explicitly requested.
+
+Never remove an existing feature to implement a new one.
+
+Improve incrementally.
+
+Preserve the current architecture.
+
+Modify only the requested feature.
+
+The project must evolve through small refinements instead of large redesigns.

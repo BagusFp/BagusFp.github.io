@@ -1,0 +1,23 @@
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (responsive.css)
+   ========================================================================== */
+
+/* 1. Mobile (bp-mobile: 640px) */
+@media (min-width: 640px) {
+  /* Mobile-first base styles overrides */
+}
+
+/* 2. Tablet (bp-tablet: 768px) */
+@media (min-width: 768px) {
+  /* Tablet overrides */
+}
+
+/* 3. Desktop (bp-desktop: 1024px) */
+@media (min-width: 1024px) {
+  /* Desktop overrides */
+}
+
+/* 4. Wide Desktop (bp-wide: 1280px) */
+@media (min-width: 1280px) {
+  /* Wide desktop overrides */
+}

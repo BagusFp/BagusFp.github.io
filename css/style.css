@@ -1,0 +1,144 @@
+/* ==========================================================================
+   GLOBAL RESET
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 40px; /* Offset for global fixed header height */
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   BASE TYPOGRAPHY STYLES
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: var(--size-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--size-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tracking-title);
+}
+
+h3 {
+  font-size: var(--size-section-title);
+  line-height: var(--lh-section-title);
+  letter-spacing: var(--tracking-section-title);
+}
+
+p {
+  color: var(--color-text-secondary);
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  max-width: 65ch; /* Never full-width body text */
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  background-color: transparent;
+  transition: opacity var(--duration-fast) var(--ease-ui);
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+/* Accessibility Focus State */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   REUSABLE LAYOUT CONTAINERS
+   ========================================================================== */
+
+/* Main Scaffold wrapper */
+.scaffold {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Centers layout to a maximum width */
+.layout-container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-10);
+  padding-right: var(--space-10);
+}
+
+/* Centers readable text/content columns */
+.content-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Standard full viewport height section container */
+.section-viewport {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+  border-bottom: var(--divider-strong);
+}
+
+/* Helper to remove border on the last section */
+.section-viewport:last-of-type {
+  border-bottom: none;
+}
+
+/* Flex Grid helpers */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-8);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
