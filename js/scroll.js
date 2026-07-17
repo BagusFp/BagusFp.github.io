@@ -14,10 +14,11 @@ const SECTIONS = [
 
 function fadeText(el, newText) {
   if (!el || el.textContent === newText) return;
-  el.style.animation = 'none';
+  el.style.transition = 'opacity 80ms ease';
   el.style.opacity = '0';
   setTimeout(() => {
     el.textContent = newText;
+    el.style.transition = 'opacity 120ms ease';
     el.style.opacity = '1';
   }, 80);
 }
@@ -61,7 +62,7 @@ export function initScroll() {
       fadeText(hTitle, data.title);
       fadeText(hSub,   data.sub);
       fadeText(hPage,  data.page);
-      fadeText(hudLabel, data.hud);
+      if (hudLabel) hudLabel.textContent = data.hud;
     }
   }
 

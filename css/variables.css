@@ -89,4 +89,17 @@
   --z-header: 20;
   --z-sidebar: 30;
   --z-overlay: 40;
+
+  /* 9. Layout Spacing & Navigation Dimensions */
+  --header-height: 70px;
+  --header-offset-top: 20px;
+  --hud-height: 34px;
+  --hud-offset-bottom: 20px;
+  --sidebar-closed-width: 64px;
+  --sidebar-expanded-width: 220px;
+  --sidebar-offset-left: 20px;
+
+  --section-pad-top: calc(var(--header-offset-top) + var(--header-height) + var(--space-6));
+  --section-pad-bottom: calc(var(--hud-offset-bottom) + var(--hud-height) + var(--space-6));
+  --section-pad-x: var(--space-16);
 }
