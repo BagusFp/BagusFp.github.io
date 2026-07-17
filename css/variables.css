@@ -92,7 +92,7 @@
 
   /* 9. Layout Spacing & Navigation Dimensions */
   --header-height: 70px;
-  --header-offset-top: 10px;
+  --header-offset-top: 30px;
   --hud-height: 34px;
   --hud-offset-bottom: 35px;
   --sidebar-closed-width: 64px;
