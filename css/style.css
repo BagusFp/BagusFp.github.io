@@ -262,33 +262,54 @@ ol,ul{list-style:none}
 
 @media (min-width: 1024px) {
   .sidebar {
-    left: var(--sidebar-offset-left);
-    top: calc(50vh + 68px);
-    transform: translateY(-50%);
+    position:fixed;
+    left:40px;
+
+    top:120px;
+    bottom:120px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    transform: none;
     width: var(--sidebar-closed-width);
     max-height: calc(100vh - 184px);
     opacity: 1;
     pointer-events: auto;
-    background: rgba(21, 21, 21, 0.85);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--color-divider);
-    border-radius: 4px;
-    padding: var(--space-4) 0;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    border-left: 1px solid var(--color-divider) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 55px 0 0 0 !important;
     transition: width 280ms var(--ease-ui);
     overflow: hidden;
   }
   .sidebar.is-open {
     width: var(--sidebar-expanded-width);
-    transform: translateY(-50%);
+    transform: none;
+  }
+  .sidebar__nav {
+    gap: var(--space-4);
   }
   .sidebar__item {
-    padding-left: 24px;
+    padding-left: 20px;
     gap: var(--space-4);
     height: 44px;
     border-left: 3px solid transparent;
+    background: transparent !important;
   }
   .sidebar__item--active {
-    border-left-color: var(--color-accent);
+    border-left-color: var(--color-accent) !important;
+    background: transparent !important;
+  }
+  .sidebar__item--active .sidebar__name {
+    color: var(--color-text-primary) !important;
+    border-bottom: 1.5px solid var(--color-accent);
+    padding-bottom: 2px;
+    display: inline-block;
   }
   .sidebar__name {
     opacity: 0;
@@ -299,7 +320,7 @@ ol,ul{list-style:none}
     opacity: 1;
   }
   .nav-toggle {
-    top: 170px;
+    top: calc(45vh - 180px);
     left: 40px;
   }
   .g-header {
@@ -314,7 +335,7 @@ ol,ul{list-style:none}
     position: absolute;
     top: calc(var(--header-offset-top) + var(--header-height));
     bottom: calc(var(--hud-offset-bottom) + var(--hud-height));
-    left: 140px;
+    left: 110px;
     right: 0;
     width: auto;
     height: auto;

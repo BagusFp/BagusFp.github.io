@@ -16,9 +16,11 @@ export function initModal() {
 
   if (isOpen) {
     sidebar.classList.add('is-open');
-    toggle.classList.add('is-active');
+    toggle.classList.remove('is-active');
     toggle.setAttribute('aria-expanded', 'true');
     sidebar.setAttribute('aria-hidden', 'false');
+  } else {
+    toggle.classList.add('is-active');
   }
 
   const open = () => {
@@ -28,7 +30,7 @@ export function initModal() {
       backdrop?.classList.add('is-open');
       focusHandler = trapFocus(sidebar, toggle);
     }
-    toggle.classList.add('is-active');
+    toggle.classList.remove('is-active');
     toggle.setAttribute('aria-expanded', 'true');
     sidebar.setAttribute('aria-hidden', 'false');
   };
@@ -37,7 +39,7 @@ export function initModal() {
     isOpen = false;
     sidebar.classList.remove('is-open');
     backdrop?.classList.remove('is-open');
-    toggle.classList.remove('is-active');
+    toggle.classList.add('is-active');
     toggle.setAttribute('aria-expanded', 'false');
     sidebar.setAttribute('aria-hidden', 'true');
     if (focusHandler) {
