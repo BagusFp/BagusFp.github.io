@@ -104,18 +104,46 @@
          Large hero. No header. No HUD.
     ═══════════════════════════════════ -->
     <section id="s1" class="section section--home" data-section="0" aria-label="Home">
-      <div class="home__inner">
-        <div class="home__meta">
-          <span class="home__index">01 / 07</span>
-          <span class="home__rule"></span>
-          <span class="home__tag">FULL-STACK ENGINEER</span>
+      <div class="home__bg-word" aria-hidden="true">DOSSIER</div>
+      <div class="home__layout">
+        <div class="home__inner">
+          <div class="home__meta">
+            <span class="home__index">01 / 07</span>
+            <span class="home__rule"></span>
+            <span class="home__tag">FULL-STACK ENGINEER</span>
+          </div>
+          <h1 class="home__name">YOUR<br>NAME</h1>
+          <p class="home__desc">Building reliable systems.<br>Designing meaningful interfaces.<br>Creating software with purpose.</p>
+          
+          <div class="home__status">
+            <div class="home__status-item">
+              <span class="home__status-label">SYSTEM STATUS</span>
+              <span class="home__status-value home__status-value--active">ONLINE</span>
+            </div>
+            <div class="home__status-item">
+              <span class="home__status-label">ROLE</span>
+              <span class="home__status-value">FULL STACK DEVELOPER</span>
+            </div>
+            <div class="home__status-item">
+              <span class="home__status-label">LOCATION</span>
+              <span class="home__status-value">INDONESIA</span>
+            </div>
+            <div class="home__status-item">
+              <span class="home__status-label">AVAILABILITY</span>
+              <span class="home__status-value">OPEN FOR INTERNSHIP</span>
+            </div>
+          </div>
+
+          <div class="home__cta">
+            <a href="#s2" class="btn btn--primary">VIEW DOSSIER</a>
+            <a href="#s4" class="btn btn--ghost">VIEW PROJECTS</a>
+          </div>
         </div>
-        <h1 class="home__name">YOUR<br>NAME</h1>
-        <p class="home__desc">Systems design. Interface discipline.<br>Performance engineering.</p>
-        <div class="home__cta">
-          <a href="#s2" class="btn btn--primary">VIEW DOSSIER</a>
-          <a href="#s4" class="btn btn--ghost">SEE PROJECTS</a>
-        </div>
+      </div>
+      <div class="home__scroll-indicator" aria-hidden="true">
+        <span class="home__scroll-label">SCROLL</span>
+        <span class="home__scroll-arrow">↓</span>
+        <span class="home__scroll-desc">ENTER DOSSIER</span>
       </div>
       <div class="home__corner home__corner--tr" aria-hidden="true">
         <span class="corner-line corner-line--h"></span>
@@ -228,101 +256,90 @@
     ═══════════════════════════════════ -->
     <section id="s4" class="section section--projects" data-section="3" aria-label="Projects">
       <div class="projects__layout">
-        <div class="projects__sidebar">
-          <p class="section-kicker">OPERATIONAL ARCHIVE</p>
-          <h2 class="section-title">Projects</h2>
-          <nav class="project-nav" aria-label="Project list">
-            <button class="project-nav__item project-nav__item--active" data-project="0">
-              <span class="pnav__num">01</span>
-              <span class="pnav__name">SIMRS Hospital System</span>
+        
+        <!-- Preview Area -->
+        <div class="projects__showcase">
+          <div class="browser-window">
+            <div class="browser-window__header">
+              <div class="browser-window__dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="browser-window__address">
+                <span class="browser-window__protocol">https://</span>
+                <span id="p-url-display" class="browser-window__url">mytify-app.vercel.app</span>
+              </div>
+            </div>
+            <div class="browser-window__content">
+              <iframe id="p-iframe" class="browser-window__iframe hidden" src="" title="Project Live Preview" loading="lazy"></iframe>
+              <div id="p-fallback" class="browser-window__fallback">
+                <div class="screen-grid" aria-hidden="true"></div>
+                <div class="fallback-content">
+                  <div class="fallback-decor">SYSTEM: ONLINE</div>
+                  <span class="fallback-title" id="p-fallback-title">MYTIFY PLAYBACK TERMINAL</span>
+                  <span class="fallback-desc">Secure sandbox interface ready for deployment.</span>
+                  <div id="p-status-indicator" class="fallback-status">READY FOR CONNECTION</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Information Panel -->
+        <div class="projects__info-panel">
+          <div class="info-panel__header">
+            <span class="info-panel__kicker">MISSION REPORT</span>
+            <span id="p-mission-num" class="info-panel__number">MSN-001</span>
+          </div>
+          <div class="info-panel__body">
+            <h3 id="p-title" class="info-panel__title">MYTIFY</h3>
+            <p id="p-category" class="info-panel__category">Music Streaming Platform</p>
+            <div class="info-panel__rule"></div>
+            <p id="p-desc" class="info-panel__desc">High-fidelity audio streaming client designed for low-latency playback and minimal memory footprints. Features dynamic queueing algorithms, custom audio visualizer node, and seamless offline sync protocols.</p>
+            
+            <div class="info-panel__specs">
+              <div class="spec-row">
+                <span class="spec-label">STATUS</span>
+                <span class="spec-value spec-value--active">COMPLETED</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">STABILITY</span>
+                <span class="spec-value">99.8%</span>
+              </div>
+            </div>
+            
+            <div class="info-panel__tech">
+              <span class="tech-title">INTEGRATED MODULES</span>
+              <div id="p-tags" class="tech-tags">
+                <span class="tag">React.js</span>
+                <span class="tag">Redux Toolkit</span>
+                <span class="tag">Web Audio API</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Express</span>
+                <span class="tag">MongoDB</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-panel__actions">
+            <a id="p-link-live" href="https://mytify-app.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">LIVE DEMO</a>
+            <a id="p-link-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">GITHUB</a>
+          </div>
+        </div>
+
+        <!-- Project Selector (Footer row) -->
+        <div class="projects__selector-bar">
+          <nav class="project-selector-nav" aria-label="Project mission selector">
+            <button class="selector-item selector-item--active" data-project="0">
+              <span class="selector-num">01</span>
+              <span class="selector-name">MYTIFY</span>
             </button>
-            <button class="project-nav__item" data-project="1">
-              <span class="pnav__num">02</span>
-              <span class="pnav__name">E-Commerce Platform</span>
-            </button>
-            <button class="project-nav__item" data-project="2">
-              <span class="pnav__num">03</span>
-              <span class="pnav__name">API Gateway Service</span>
+            <button class="selector-item" data-project="1">
+              <span class="selector-num">02</span>
+              <span class="selector-name">ANTIRAVITY</span>
             </button>
           </nav>
         </div>
-        <div class="projects__preview">
-          <div class="project-card project-card--active" data-project="0">
-            <div class="project-card__window">
-              <div class="project-card__dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="project-card__url">simrs.internal / dashboard</span>
-            </div>
-            <div class="project-card__screen" aria-label="SIMRS project preview">
-              <div class="screen-grid" aria-hidden="true"></div>
-              <span class="screen-label">HOSPITAL INFORMATION SYSTEM</span>
-            </div>
-            <div class="project-card__info">
-              <h3 class="project-card__title">SIMRS — Hospital Management System</h3>
-              <p class="project-card__desc">Enterprise healthcare platform handling patient registration, laboratory, pharmacy, and medical record workflows across multiple departments.</p>
-              <div class="project-card__tags">
-                <span class="tag">Laravel</span>
-                <span class="tag">Vue.js</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">Docker</span>
-              </div>
-              <div class="project-card__actions">
-                <a href="#" class="btn btn--ghost">VIEW CODE</a>
-              </div>
-            </div>
-          </div>
-          <div class="project-card" data-project="1">
-            <div class="project-card__window">
-              <div class="project-card__dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="project-card__url">shop.internal / catalog</span>
-            </div>
-            <div class="project-card__screen" aria-label="E-Commerce project preview">
-              <div class="screen-grid" aria-hidden="true"></div>
-              <span class="screen-label">E-COMMERCE PLATFORM</span>
-            </div>
-            <div class="project-card__info">
-              <h3 class="project-card__title">E-Commerce Platform</h3>
-              <p class="project-card__desc">Full-stack commerce system with inventory management, order processing, and real-time analytics dashboard.</p>
-              <div class="project-card__tags">
-                <span class="tag">Node.js</span>
-                <span class="tag">React</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Redis</span>
-              </div>
-              <div class="project-card__actions">
-                <a href="#" class="btn btn--ghost">VIEW CODE</a>
-              </div>
-            </div>
-          </div>
-          <div class="project-card" data-project="2">
-            <div class="project-card__window">
-              <div class="project-card__dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="project-card__url">api.internal / gateway</span>
-            </div>
-            <div class="project-card__screen" aria-label="API Gateway project preview">
-              <div class="screen-grid" aria-hidden="true"></div>
-              <span class="screen-label">API GATEWAY SERVICE</span>
-            </div>
-            <div class="project-card__info">
-              <h3 class="project-card__title">API Gateway Service</h3>
-              <p class="project-card__desc">High-throughput API gateway with rate limiting, authentication, and request routing across microservices.</p>
-              <div class="project-card__tags">
-                <span class="tag">Go</span>
-                <span class="tag">Docker</span>
-                <span class="tag">Redis</span>
-                <span class="tag">Nginx</span>
-              </div>
-              <div class="project-card__actions">
-                <a href="#" class="btn btn--ghost">VIEW CODE</a>
-              </div>
-            </div>
-          </div>
-        </div>
+
       </div>
     </section>
 
