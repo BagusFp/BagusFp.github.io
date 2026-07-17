@@ -10,17 +10,27 @@ export function initModal() {
 
   if (!toggle || !sidebar) return;
 
-  let isOpen = false;
+  const isDesktop = () => window.innerWidth >= 1024;
+  let isOpen = isDesktop();
   let focusHandler = null;
+
+  if (isOpen) {
+    sidebar.classList.add('is-open');
+    toggle.classList.add('is-active');
+    toggle.setAttribute('aria-expanded', 'true');
+    sidebar.setAttribute('aria-hidden', 'false');
+  }
 
   const open = () => {
     isOpen = true;
     sidebar.classList.add('is-open');
-    backdrop?.classList.add('is-open');
+    if (!isDesktop()) {
+      backdrop?.classList.add('is-open');
+      focusHandler = trapFocus(sidebar, toggle);
+    }
     toggle.classList.add('is-active');
     toggle.setAttribute('aria-expanded', 'true');
     sidebar.setAttribute('aria-hidden', 'false');
-    focusHandler = trapFocus(sidebar, toggle);
   };
 
   const close = () => {
@@ -42,12 +52,12 @@ export function initModal() {
   backdrop?.addEventListener('click', close);
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && isOpen) close();
+    if (e.key === 'Escape' && isOpen && !isDesktop()) close();
   });
 
   // Close on nav item click
   sidebar.querySelectorAll('.sidebar__item').forEach(item => {
-    item.addEventListener('click', () => { if (isOpen) close(); });
+    item.addEventListener('click', () => { if (isOpen && !isDesktop()) close(); });
   });
 }
 
