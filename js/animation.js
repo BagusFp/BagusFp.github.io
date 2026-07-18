@@ -147,79 +147,71 @@ function initParallax() {
 }
 
 function initAboutPhotoParallax() {
-  const container = document.getElementById('about-photo-container');
+  const section = document.getElementById('s2');
   const image = document.getElementById('about-photo-img');
-  const glow = document.getElementById('about-photo-glow');
-  const fg = document.getElementById('about-photo-fg');
   
-  if (!container || !image || !glow || !fg) return;
+  if (!section || !image) return;
   
-  let targetPhotoX = 0;
-  let targetPhotoY = 0;
-  let targetGlowX = 0;
-  let targetGlowY = 0;
-  let targetFgX = 0;
-  let targetFgY = 0;
+  let targetRotateX = 0;
+  let targetRotateY = 0;
+  let targetTranslateX = 0;
+  let targetTranslateY = 0;
+  let targetScale = 1.0;
   
-  let currentPhotoX = 0;
-  let currentPhotoY = 0;
-  let currentGlowX = 0;
-  let currentGlowY = 0;
-  let currentFgX = 0;
-  let currentFgY = 0;
+  let currentRotateX = 0;
+  let currentRotateY = 0;
+  let currentTranslateX = 0;
+  let currentTranslateY = 0;
+  let currentScale = 1.0;
   
-  let inactivityTimeout;
+  let isActive = false;
   
-  window.addEventListener('mousemove', (e) => {
-    // Normalize coordinates relative to window center [-0.5, 0.5]
-    const normX = (e.clientX / window.innerWidth) - 0.5;
-    const normY = (e.clientY / window.innerHeight) - 0.5;
+  const onMouseMove = (e) => {
+    if (!isActive) return;
     
-    // Background layer (glow) shifts the least: ±10px / ±8px
-    targetGlowX = -normX * 10;
-    targetGlowY = -normY * 8;
+    // Normalize coordinates relative to window viewport [-1, 1]
+    const normX = (e.clientX / window.innerWidth) * 2 - 1;
+    const normY = (e.clientY / window.innerHeight) * 2 - 1;
     
-    // Character layer (middle) shifts moderately: ±25px / ±18px
-    targetPhotoX = -normX * 25;
-    targetPhotoY = -normY * 18;
-    
-    // Foreground effects layer (dots/crosshairs) shifts the most: ±45px / ±32px
-    targetFgX = -normX * 45;
-    targetFgY = -normY * 32;
-    
-    clearTimeout(inactivityTimeout);
-    inactivityTimeout = setTimeout(() => {
-      targetPhotoX = 0;
-      targetPhotoY = 0;
-      targetGlowX = 0;
-      targetGlowY = 0;
-      targetFgX = 0;
-      targetFgY = 0;
-    }, 1500);
-  });
+    // Map normalized coordinates to 2.5D rotation and translation limits
+    targetRotateX = -normY * 4;   // Max ±4°
+    targetRotateY = normX * 6;    // Max ±6°
+    targetTranslateX = normX * 12; // Max ±12px
+    targetTranslateY = normY * 8;  // Max ±8px
+    targetScale = 1.05;            // Scale active
+  };
   
-  document.addEventListener('mouseleave', () => {
-    clearTimeout(inactivityTimeout);
-    targetPhotoX = 0;
-    targetPhotoY = 0;
-    targetGlowX = 0;
-    targetGlowY = 0;
-    targetFgX = 0;
-    targetFgY = 0;
-  });
+  // Set up intersection observer to detect when About section is in viewport
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        isActive = true;
+        window.addEventListener('mousemove', onMouseMove);
+      } else {
+        isActive = false;
+        window.removeEventListener('mousemove', onMouseMove);
+        // Smoothly reset back to neutral values
+        targetRotateX = 0;
+        targetRotateY = 0;
+        targetTranslateX = 0;
+        targetTranslateY = 0;
+        targetScale = 1.0;
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  observer.observe(section);
   
   function animate() {
-    currentPhotoX += (targetPhotoX - currentPhotoX) * 0.05;
-    currentPhotoY += (targetPhotoY - currentPhotoY) * 0.05;
-    currentGlowX += (targetGlowX - currentGlowX) * 0.05;
-    currentGlowY += (targetGlowY - currentGlowY) * 0.05;
-    currentFgX += (targetFgX - currentFgX) * 0.05;
-    currentFgY += (targetFgY - currentFgY) * 0.05;
+    // Smooth linear interpolation (easing factor 0.08)
+    currentRotateX += (targetRotateX - currentRotateX) * 0.08;
+    currentRotateY += (targetRotateY - currentRotateY) * 0.08;
+    currentTranslateX += (targetTranslateX - currentTranslateX) * 0.08;
+    currentTranslateY += (targetTranslateY - currentTranslateY) * 0.08;
+    currentScale += (targetScale - currentScale) * 0.08;
     
-    // Apply GPU-accelerated translate3d to create multi-layer depth-based mouse parallax
-    glow.style.transform = `translate3d(${currentGlowX}px, ${currentGlowY}px, 0)`;
-    image.style.transform = `translate3d(${currentPhotoX}px, ${currentPhotoY}px, 0)`;
-    fg.style.transform = `translate3d(${currentFgX}px, ${currentFgY}px, 0)`;
+    // Combine 3D perspective transforms into a single declaration
+    image.style.transform = `perspective(1200px) rotateX(${currentRotateX}deg) rotateY(${currentRotateY}deg) translate3d(${currentTranslateX}px, ${currentTranslateY}px, 0) scale(${currentScale})`;
     
     requestAnimationFrame(animate);
   }
