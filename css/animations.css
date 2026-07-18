@@ -4,6 +4,94 @@
 @keyframes textFadeIn  { from { opacity:0 } to { opacity:1 } }
 @keyframes textFadeOut { from { opacity:1 } to { opacity:0 } }
 
+/* Ambient background glows */
+@keyframes radialGlow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(30px, -15px) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes radialGlowBr {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(-30px, 15px) scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Scan line travel */
+@keyframes scanlineTravel {
+  0% {
+    top: -5%;
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.08;
+  }
+  75% {
+    top: 105%;
+    opacity: 0.08;
+  }
+  80%, 100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+/* Background word slow drift */
+@keyframes titleDrift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(8px, -4px);
+  }
+}
+
+/* Smooth breathing animations for HUD elements */
+@keyframes hudBreathe {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes hudBreatheStrong {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Pulse classes */
+.home__status-value--active,
+.status-val--active,
+.spec-value--active,
+.timeline__marker,
+.g-hud__decorator,
+.fallback-status,
+.hud-status-indicator--active {
+  animation: hudBreatheStrong 3.5s ease-in-out infinite;
+}
+
+.g-hud__system,
+.fallback-decor,
+.hud-label {
+  animation: hudBreathe 4s ease-in-out infinite;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

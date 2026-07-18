@@ -23,6 +23,42 @@ function fadeText(el, newText) {
   }, 80);
 }
 
+function scrambleText(element, finalString, duration = 1000) {
+  if (!element) return;
+  const chars = '!@#$%^&*()_+~`|}{[]:;?><,./-';
+  const start = performance.now();
+  const targetText = finalString.replace(/<br\s*\/?>/gi, '\n');
+  
+  function update(time) {
+    const elapsed = time - start;
+    const progress = Math.min(elapsed / duration, 1);
+    
+    let result = '';
+    for (let i = 0; i < targetText.length; i++) {
+      if (targetText[i] === '\n') {
+        result += '<br>';
+      } else if (targetText[i] === ' ') {
+        result += ' ';
+      } else if (progress === 1) {
+        result += targetText[i];
+      } else {
+        const charProgress = i / targetText.length;
+        if (progress > charProgress) {
+          result += targetText[i];
+        } else {
+          result += chars[Math.floor(Math.random() * chars.length)];
+        }
+      }
+    }
+    
+    element.innerHTML = result;
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+  requestAnimationFrame(update);
+}
+
 export function initScroll() {
   const scrollRoot = document.getElementById('scroll-root');
   const sections   = document.querySelectorAll('.section');
@@ -36,6 +72,26 @@ export function initScroll() {
   const hudLabel   = document.getElementById('hud-label');
 
   if (!scrollRoot || !sections.length) return;
+
+  // Prevent scrolling up when at the very top (Home section)
+  scrollRoot.addEventListener('wheel', (e) => {
+    if (scrollRoot.scrollTop <= 0 && e.deltaY < 0) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  let touchStartY = 0;
+  scrollRoot.addEventListener('touchstart', (e) => {
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  scrollRoot.addEventListener('touchmove', (e) => {
+    const touchY = e.touches[0].clientY;
+    const deltaY = touchStartY - touchY;
+    if (scrollRoot.scrollTop <= 0 && deltaY < 0) {
+      e.preventDefault();
+    }
+  }, { passive: false });
 
   let current = 0;
 
@@ -55,6 +111,15 @@ export function initScroll() {
     if (index === 0) {
       header?.classList.remove('is-visible');
       hud?.classList.remove('is-visible');
+      
+      // Trigger Scramble Text on Home Name
+      const homeName = document.querySelector('.home__name');
+      if (homeName) {
+        if (!homeName.dataset.original) {
+          homeName.dataset.original = homeName.innerHTML;
+        }
+        scrambleText(homeName, homeName.dataset.original);
+      }
     } else {
       header?.classList.add('is-visible');
       hud?.classList.add('is-visible');

@@ -5,6 +5,16 @@
 const PROJECT_DATA = [
   {
     num: "MSN-001",
+    title: "MYANIMEGW",
+    category: "Anime Streaming Platform",
+    desc: "Cinematic content delivery system optimized for high-bitrate video decoding. Features custom canvas-accelerated video rendering, metadata indexing, and user preference recommendation nodes.",
+    url: "https://antiravity.vercel.app/",
+    github: "#",
+    tags: ["Vue.js", "Pinia", "HLS.js", "PostgreSQL", "TailwindCSS", "Docker"],
+    fallbackTitle: "ANTIRAVITY SYSTEM NODE"
+  },
+  {
+    num: "MSN-002",
     title: "MYTIFY",
     category: "Music Streaming Platform",
     desc: "High-fidelity audio streaming client designed for low-latency playback and minimal memory footprints. Features dynamic queueing algorithms, custom audio visualizer node, and seamless offline sync protocols.",
@@ -12,16 +22,6 @@ const PROJECT_DATA = [
     github: "#",
     tags: ["React.js", "Redux Toolkit", "Web Audio API", "Node.js", "Express", "MongoDB"],
     fallbackTitle: "MYTIFY PLAYBACK TERMINAL"
-  },
-  {
-    num: "MSN-002",
-    title: "ANTIRAVITY",
-    category: "Anime Streaming Platform",
-    desc: "Cinematic content delivery system optimized for high-bitrate video decoding. Features custom canvas-accelerated video rendering, metadata indexing, and user preference recommendation nodes.",
-    url: "https://antiravity.vercel.app/",
-    github: "#",
-    tags: ["Vue.js", "Pinia", "HLS.js", "PostgreSQL", "TailwindCSS", "Docker"],
-    fallbackTitle: "ANTIRAVITY SYSTEM NODE"
   }
 ];
 

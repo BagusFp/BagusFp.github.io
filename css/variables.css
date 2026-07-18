@@ -95,8 +95,8 @@
   --header-offset-top: 30px;
   --hud-height: 34px;
   --hud-offset-bottom: 35px;
-  --sidebar-closed-width: 64px;
-  --sidebar-expanded-width: 220px;
+  --sidebar-closed-width: 120px;
+  --sidebar-expanded-width: 320px;
   --sidebar-offset-left: 20px;
   --sidebar-lane-width: 260px;
 
