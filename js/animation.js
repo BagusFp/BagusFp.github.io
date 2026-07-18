@@ -24,7 +24,10 @@ function runBootSequence() {
   const verified = document.getElementById('boot-verified');
   const welcome = document.getElementById('boot-welcome');
   
-  if (!overlay) return;
+  if (!overlay) {
+    playCinematicEntrance();
+    return;
+  }
 
   // Mark body as booting
   document.body.classList.add('booting');
@@ -52,6 +55,7 @@ function runBootSequence() {
           document.body.classList.remove('booting');
           setTimeout(() => {
             overlay.remove();
+            playCinematicEntrance();
           }, 400);
         }, 300);
       }, 250);
@@ -59,6 +63,141 @@ function runBootSequence() {
   }
   
   requestAnimationFrame(update);
+}
+
+function playCinematicEntrance() {
+  const bg = document.querySelector('.g-bg');
+  const navToggle = document.getElementById('nav-toggle');
+  const hudPanel = document.querySelector('.home__hud-panel');
+  const nameLines = document.querySelectorAll('.home__name-line');
+  const subtitle = document.querySelector('.home__desc');
+  const tagline = document.querySelector('.home__meta');
+  const statusInfo = document.querySelector('.home__status');
+  const buttons = document.querySelector('.home__cta');
+  
+  const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  
+  // Set initial styles for entrance animation
+  if (bg) {
+    bg.style.opacity = '0';
+    bg.style.transition = `opacity 300ms ${ease}`;
+  }
+  if (navToggle) {
+    navToggle.style.opacity = '0';
+    navToggle.style.transform = 'translateX(-20px)';
+    navToggle.style.transition = `opacity 400ms ${ease}, transform 400ms ${ease}`;
+  }
+  if (hudPanel) {
+    hudPanel.style.opacity = '0';
+    hudPanel.style.transform = 'translateY(12px)';
+    hudPanel.style.transition = `opacity 450ms ${ease}, transform 450ms ${ease}`;
+  }
+  nameLines.forEach(line => {
+    line.style.opacity = '0';
+    line.style.transform = 'translateY(30px)';
+    line.style.transition = `opacity 550ms ${ease}, transform 550ms ${ease}`;
+  });
+  if (subtitle) {
+    subtitle.style.opacity = '0';
+    subtitle.style.transform = 'translateY(10px)';
+    subtitle.style.transition = `opacity 450ms ${ease}, transform 450ms ${ease}`;
+  }
+  if (tagline) {
+    tagline.style.opacity = '0';
+    tagline.style.transform = 'translateY(8px)';
+    tagline.style.transition = `opacity 400ms ${ease}, transform 400ms ${ease}`;
+  }
+  if (statusInfo) {
+    statusInfo.style.opacity = '0';
+    statusInfo.style.transition = `opacity 350ms ${ease}`;
+  }
+  if (buttons) {
+    buttons.style.opacity = '0';
+    buttons.style.transform = 'translateY(10px)';
+    buttons.style.transition = `opacity 350ms ${ease}, transform 350ms ${ease}`;
+  }
+  
+  // Trigger transitions sequentially
+  // ① Background (immediate)
+  requestAnimationFrame(() => {
+    if (bg) bg.style.opacity = '1';
+  });
+  
+  // ② Left Navigation (immediate)
+  setTimeout(() => {
+    if (navToggle) {
+      navToggle.style.opacity = '1';
+      navToggle.style.transform = 'translateX(0)';
+    }
+  }, 50);
+  
+  // ③ Right System Panel (delay 150ms)
+  setTimeout(() => {
+    if (hudPanel) {
+      hudPanel.style.opacity = '1';
+      hudPanel.style.transform = 'translateY(0)';
+    }
+  }, 150);
+  
+  // ④ Main Heading (animated line-by-line)
+  // Sequence: BAGUS -> FAJJAR -> PAMBUDI
+  // Delay between lines: 170ms
+  const nameStartDelay = 250;
+  nameLines.forEach((line, index) => {
+    setTimeout(() => {
+      line.style.opacity = '1';
+      line.style.transform = 'translateY(0)';
+    }, nameStartDelay + index * 170);
+  });
+  
+  // ⑤ Subtitle (delay: 850ms)
+  setTimeout(() => {
+    if (subtitle) {
+      subtitle.style.opacity = '1';
+      subtitle.style.transform = 'translateY(0)';
+    }
+  }, 850);
+  
+  // ⑥ Tagline (delay: 970ms)
+  setTimeout(() => {
+    if (tagline) {
+      tagline.style.opacity = '1';
+      tagline.style.transform = 'translateY(0)';
+    }
+  }, 970);
+  
+  // ⑦ Status Information (delay: 1070ms)
+  setTimeout(() => {
+    if (statusInfo) {
+      statusInfo.style.opacity = '1';
+    }
+  }, 1070);
+  
+  // ⑧ Buttons (delay: 1170ms)
+  setTimeout(() => {
+    if (buttons) {
+      buttons.style.opacity = '1';
+      buttons.style.transform = 'translateY(0)';
+    }
+  }, 1170);
+  
+  // ⑨ Activity Log (start updating only AFTER all entrance animations finish: 1500ms)
+  setTimeout(() => {
+    initActivityLog();
+    
+    // Clean up classes and inline styles to fallback to CSS transitions
+    document.body.classList.remove('intro-active');
+    document.body.classList.add('intro-played');
+    
+    if (bg) { bg.style.transition = ''; bg.style.opacity = ''; }
+    if (navToggle) { navToggle.style.transition = ''; navToggle.style.opacity = ''; navToggle.style.transform = ''; }
+    if (hudPanel) { hudPanel.style.transition = ''; hudPanel.style.opacity = ''; hudPanel.style.transform = ''; }
+    nameLines.forEach(line => { line.style.transition = ''; line.style.opacity = ''; line.style.transform = ''; });
+    if (subtitle) { subtitle.style.transition = ''; subtitle.style.opacity = ''; subtitle.style.transform = ''; }
+    if (tagline) { tagline.style.transition = ''; tagline.style.opacity = ''; tagline.style.transform = ''; }
+    if (statusInfo) { statusInfo.style.transition = ''; statusInfo.style.opacity = ''; }
+    if (buttons) { buttons.style.transition = ''; buttons.style.opacity = ''; buttons.style.transform = ''; }
+  }, 1550);
 }
 
 function updateClock() {
@@ -226,8 +365,8 @@ export function initAnimation() {
   setInterval(updateClock, 1000);
   updateClock();
   
-  // Activity Log
-  initActivityLog();
+  // Activity Log will be initialized inside playCinematicEntrance after intro finishes
+
   
   // Parallax
   initParallax();
