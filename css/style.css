@@ -496,6 +496,7 @@ ol,ul{list-style:none}
 }
 .home__name-line {
   display: block;
+  white-space: nowrap;
 }
 
 /* Intro Animations and States */
