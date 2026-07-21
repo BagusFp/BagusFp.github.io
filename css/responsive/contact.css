@@ -1,0 +1,32 @@
+/* responsive/contact.css */
+
+/* Large Laptop (1280-1439px) */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .contact__layout { gap: var(--space-10); }
+  .contact-channel { gap: var(--space-5); }
+}
+
+/* Laptop (1100-1279px) */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .contact__layout { gap: var(--space-9); }
+  .contact-channel { gap: var(--space-4); padding: var(--space-3) 0; }
+}
+
+/* Small Laptop (900-1099px) */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .contact__layout { gap: var(--space-8); }
+  .contact-channel { gap: var(--space-3); padding: var(--space-2) 0; }
+}
+
+/* Tablet (768-899px) */
+@media (min-width: 768px) and (max-width: 899px) {
+  .contact-channel { gap: var(--space-3); padding: var(--space-2) 0; grid-template-columns: 28px 110px 1fr 24px; }
+  .contact-channel__arrow { display: none; }
+}
+
+/* Mobile (<768px) */
+@media (max-width: 767px) {
+  .contact__layout { gap: var(--space-6); }
+  .contact-channel { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-2) 0; }
+  .contact-channel__arrow { display: none; }
+}

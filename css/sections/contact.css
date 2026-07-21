@@ -1,0 +1,10 @@
+/* sections/contact.css */
+.contact__layout{width:100%;max-width:var(--content-max-width);margin:0 auto;display:flex;flex-direction:column;gap:var(--space-10)}
+.contact__channels{display:flex;flex-direction:column}
+.contact-channel{display:grid;grid-template-columns:var(--contact-channel-columns);align-items:center;gap:var(--space-6);padding:var(--space-5) 0;border-bottom:var(--divider-base);transition:opacity var(--duration-fast) var(--ease-ui)}
+.contact-channel:first-child{border-top:var(--divider-base)}
+.contact-channel:hover{opacity:.7}
+.contact-channel__id{font-size:var(--size-caption);font-weight:700;color:var(--color-text-muted);letter-spacing:.08em}
+.contact-channel__label{font-size:var(--size-caption);font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--color-text-primary)}
+.contact-channel__value{font-size:var(--size-body);color:var(--color-text-secondary)}
+.contact-channel__arrow{font-size:16px;color:var(--color-accent);text-align:right}

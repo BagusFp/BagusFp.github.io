@@ -1,1 +1,295 @@
-/* responsive.css — breakpoint overrides only (style.css handles all base styles) */
+/* responsive.css — Breakpoint adaptations for Tablet, Mobile, Laptop, Desktop */
+
+/* ── 1. LARGE DESKTOP (1600px+) ── */
+@media (min-width: 1600px) {
+  :root {
+    --layout-max-width: 1440px;
+    --size-display: 94px;
+    --size-title: 32px;
+    --size-section-title: 24px;
+    --size-subtitle: 18px;
+    --size-body: 16px;
+    --size-caption: 14px;
+    --size-ui-label: 14px;
+  }
+
+  .home__hud-panel { width: 320px; }
+}
+
+/* ── 2. DESKTOP (1440px–1599px) ── */
+@media (min-width: 1440px) and (max-width: 1599px) {
+  :root {
+    --size-display: clamp(80px, 6vw, 94px);
+    --size-title: clamp(26px, 2vw, 32px);
+    --size-section-title: clamp(20px, 1.5vw, 24px);
+    --size-subtitle: 18px;
+    --size-body: 15px;
+    --size-caption: 12px;
+    --size-ui-label: 13px;
+  }
+
+  .about__layout {
+    --about-photo-width: clamp(250px, 22vw, 300px);
+    --about-photo-gap: clamp(32px, 4vw, 60px);
+  }
+  .about__photo-placeholder { max-height: clamp(260px, 38vh, 400px); }
+  .browser-window__content { height: clamp(260px, 38vh, 420px); }
+}
+
+/* ── 3. LAPTOP (1024px–1439px) ── */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  :root {
+    --size-display: clamp(72px, 5.5vw, 76px);
+    --size-title: clamp(22px, 1.8vw, 26px);
+    --size-section-title: clamp(18px, 1.3vw, 21px);
+    --size-subtitle: 16px;
+    --size-ui-label: 12px;
+    --header-height: 48px;
+    --header-offset-top: 14px;
+    --hud-height: 28px;
+    --hud-offset-bottom: 12px;
+  }
+
+  .home__layout { gap: var(--space-6); }
+  .home__hud-panel { display: flex; width: 100%; max-width: 320px; }
+  .home__bg-word { font-size: clamp(100px, 18vw, 240px); }
+
+  .about__layout {
+    --about-photo-width: 248px;
+    --about-photo-gap: clamp(20px, 3.5vw, 48px);
+  }
+  .about__photo-placeholder { max-height: clamp(220px, 32vh, 330px); }
+
+  .skills__grid { gap: clamp(16px, 2.5vw, 24px); }
+  .skill-list { gap: var(--space-3); }
+
+  .projects__layout {
+    --info-panel-min-height: auto;
+    --projects-preview-height: clamp(260px, 38vh, 420px);
+  }
+  .browser-window { aspect-ratio: 16 / 10; max-height: clamp(280px, 40vh, 380px); }
+  .projects__info-panel { padding-left: clamp(16px, 2.5vw, 32px); }
+
+  .certs__layout { max-width: min(960px, 100%); }
+  .cert-item { padding: var(--space-4) 0; }
+
+  .exp__layout { gap: var(--space-10); }
+  .exp__header { width: 200px; }
+  .timeline { padding-left: var(--space-6); }
+  .timeline__marker { inset-inline-start: calc(-1 * var(--space-6) - 5px); }
+  .timeline__item { padding-block-end: var(--space-8); }
+
+  .contact__layout { gap: var(--space-8); }
+  .contact-channel { padding: var(--space-4) 0; }
+}
+
+/* ── 4. TABLET (768px–1023px) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --size-display: clamp(58px, 5.8vw, 64px);
+    --size-title: clamp(18px, 1.6vw, 22px);
+    --size-section-title: clamp(16px, 1.2vw, 18px);
+    --size-subtitle: 14px;
+    --size-body: 13px;
+    --size-caption: 10px;
+    --size-ui-label: 11px;
+    --header-height: 44px;
+    --header-offset-top: 10px;
+    --hud-height: 24px;
+    --hud-offset-bottom: 8px;
+  }
+
+  .home__layout {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+  .home__inner { gap: var(--space-4); }
+  .home__name { letter-spacing: -0.015em; }
+  .home__hud-panel { display: flex; width: 100%; max-width: 480px; }
+  .hud-clock__time { font-size: 18px; }
+  .hud-log__list { height: 60px; }
+  .home__bg-word { font-size: clamp(80px, 15vw, 180px); }
+
+  .about__layout {
+    grid-template-columns: 1fr;
+    --about-photo-gap: var(--space-6);
+  }
+  .about__visual { margin: 0 auto; max-width: 300px; }
+  .about__photo-placeholder { max-height: 320px; }
+  .about__facts { display: grid; grid-template-columns: repeat(2, 1fr); }
+
+  .skills__grid { grid-template-columns: repeat(2, 1fr); }
+
+  .projects__layout {
+    grid-template-areas: "preview" "info" "selector";
+    grid-template-columns: 1fr;
+    --info-panel-min-height: auto;
+  }
+  .projects__info-panel {
+    border-left: none;
+    padding-inline-start: 0;
+    border-top: 1px solid var(--color-divider);
+    padding-block-start: var(--space-6);
+  }
+
+  .certs__gallery { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .cert-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: var(--divider-base);
+    border-radius: var(--border-radius-sm);
+  }
+
+  .exp__layout { flex-direction: column; }
+  .exp__header { position: static; }
+  .timeline { padding-inline-start: var(--space-6); }
+  .timeline__marker { inset-inline-start: calc(-1 * var(--space-6) - 5px); }
+
+  .contact-channel { grid-template-columns: 28px 110px 1fr 24px; }
+}
+
+/* ── 5. MOBILE (<768px) ── */
+@media (max-width: 767px) {
+  :root {
+    --size-display: clamp(44px, 8vw, 52px);
+    --size-title: clamp(16px, 2.2vw, 18px);
+    --size-section-title: clamp(14px, 1.8vw, 16px);
+    --size-subtitle: 13px;
+    --size-body: 13px;
+    --size-caption: 10px;
+    --size-ui-label: 10px;
+    --header-height: 40px;
+    --header-offset-top: 8px;
+    --hud-height: 22px;
+    --hud-offset-bottom: 6px;
+  }
+
+  .section--home {
+    padding: var(--section-pad-top) var(--section-pad-x) var(--section-pad-bottom);
+    align-items: center;
+  }
+
+  .home__layout {
+    flex-direction: column;
+    gap: var(--space-5);
+    transform: none;
+  }
+  .home__inner { gap: var(--space-4); }
+  .home__name { line-height: 0.95; letter-spacing: -0.015em; }
+  .home__desc { line-height: 1.5; }
+  .home__status { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); padding: var(--space-3) 0; margin: 0; }
+  .home__cta { flex-wrap: wrap; gap: var(--space-3); }
+  .home__hud-panel {
+    display: flex;
+    width: 100%;
+    border-top: 1px solid var(--color-divider);
+    padding-block-start: var(--space-4);
+  }
+  .hud-clock__time { font-size: 20px; }
+  .hud-log__list { height: 65px; }
+  .home__scroll-indicator, .home__corner { display: none; }
+  .home__bg-word { font-size: clamp(60px, 12vw, 120px); }
+
+  .about__layout { gap: var(--space-5); }
+  .about__visual { margin: 0 auto; max-width: 280px; }
+  .about__photo-placeholder { max-height: 280px; }
+  .about__facts { flex-direction: column; gap: var(--space-4); }
+
+  .skills__grid { grid-template-columns: 1fr; }
+
+  .projects__info-panel {
+    border-left: none;
+    padding-inline-start: 0;
+    padding-block-start: var(--space-5);
+  }
+  .browser-window__content { height: 220px; }
+  .info-panel__actions { flex-wrap: wrap; gap: var(--space-3); }
+
+  .cert-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: var(--divider-base);
+    border-radius: var(--border-radius-sm);
+  }
+
+  .contact-channel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .bp-coord, .bp-measure, .bp-label { display: none; }
+}
+
+/* ── 6. HIGH-DPI HEIGHT SAFETY (992px–1023px, max-height: 840px) ── */
+@media (min-width: 992px) and (max-height: 840px) {
+  :root {
+    --size-display: clamp(48px, 4.5vw, 64px);
+    --size-title: clamp(20px, 1.8vw, 24px);
+    --size-section-title: clamp(16px, 1.3vw, 18px);
+  }
+
+  .about__photo-placeholder { max-height: 240px; }
+  .browser-window { max-height: 280px; }
+  .hud-log__list { height: 50px; }
+}
+
+/* ── 7. GLOBAL MOBILE/TABLET SCROLL & SIDEBAR (≤1023px) ── */
+@media (max-width: 1023px) {
+  html, body { scroll-snap-type: auto; }
+
+  .scroll-root {
+    position: relative;
+    inset: 0;
+    height: 100vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .section {
+    height: auto;
+    min-height: 100vh;
+    scroll-snap-align: none;
+    padding: var(--section-pad-top) var(--section-pad-x) var(--section-pad-bottom);
+  }
+
+  .home__inner,
+  .home__hud-panel,
+  .about__layout,
+  .skills__layout,
+  .projects__layout,
+  .certs__layout,
+  .exp__layout,
+  .contact__layout {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0;
+    inline-size: min(290px, 82vw);
+    block-size: 100vh;
+    background: rgba(15, 15, 15, 0.96);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid var(--color-divider-strong);
+    transform: translateX(-100%);
+    transition: transform 280ms var(--ease-ui), opacity 280ms var(--ease-ui);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.7);
+  }
+
+  .sidebar.is-open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+
+  .sidebar__header { display: flex; justify-content: space-between; padding-block-end: var(--space-4); margin-block-end: var(--space-6); border-bottom: 1px solid var(--color-divider); }
+  .sidebar__close { display: block; font-size: 20px; color: var(--color-text-secondary); cursor: pointer; }
+
+  .nav-toggle, .g-header, .g-hud { inset-inline-start: clamp(12px, 3vw, 20px); inset-inline-end: clamp(12px, 3vw, 20px); }
+}

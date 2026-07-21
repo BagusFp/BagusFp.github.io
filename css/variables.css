@@ -31,13 +31,13 @@
   --font-family: 'Inter', sans-serif;
   
   /* Typography Sizes */
-  --size-display: clamp(48px, 8vw, 80px);
-  --size-title: 24px;
-  --size-section-title: 18px;
-  --size-subtitle: 15px;
-  --size-body: 14px;
-  --size-caption: 11px;
-  --size-ui-label: 12px;
+  --size-display: clamp(44px, 8vw, 80px);
+  --size-title: clamp(20px, 4vw, 24px);
+  --size-section-title: clamp(16px, 2.5vw, 18px);
+  --size-subtitle: clamp(14px, 2vw, 15px);
+  --size-body: clamp(13px, 1.5vw, 14px);
+  --size-caption: clamp(10px, 1.2vw, 11px);
+  --size-ui-label: clamp(10px, 1.2vw, 12px);
 
   /* Typography Line Heights */
   --lh-display: 1.1;
@@ -74,6 +74,7 @@
   /* 6. Layout Bounds */
   --content-max-width: 900px;
   --layout-max-width: 1200px;
+  --container-width: 100%;
 
   /* 7. Responsive Breakpoints */
   --bp-mobile: 640px;
@@ -82,6 +83,14 @@
   --bp-wide: 1280px;
 
   /* 8. Layer Hierarchy */
+  --border-radius: 4px;
+  --border-radius-sm: 2px;
+  --gap-grid: var(--space-8);
+  --photo-width: 310px;
+  --photo-max-height: 400px;
+  --preview-height: 540px;
+  --preview-height-mobile: 300px;
+  --preview-height-xs: 220px;
   --z-bg: 0;
   --z-surface: 1;
   --z-surface-raised: 2;
@@ -99,7 +108,29 @@
   --sidebar-expanded-width: 320px;
   --sidebar-offset-left: 20px;
   --sidebar-lane-width: 260px;
-
+  --sidebar-top-offset: 120px;
+  --sidebar-bottom-offset: 120px;
+  --nav-toggle-left-offset: 40px;
+  --scroll-root-inset-x: 40px;
+  --header-side-gap: 20px;
+  --header-title-width: 120px;
+  --header-line-height-offset: 7px;
+  --header-line-width: 50%;
+  --sidebar-item-height: 44px;
+  --sidebar-item-gap: var(--space-4);
+  --sidebar-item-padding-x: 20px;
+  --section-container-max-width: var(--layout-max-width);
+  --home-copy-max-width: 700px;
+  --about-photo-width: 310px;
+  --about-photo-gap: 80px;
+  --about-photo-offset: 40px;
+  --about-fact-size: 32px;
+  --projects-preview-height: 540px;
+  --browser-header-height: 38px;
+  --browser-address-width: 400px;
+  --info-panel-min-height: 400px;
+  --timeline-header-width: 260px;
+  --contact-channel-columns: 32px 120px 1fr 24px;
   --section-pad-top: calc(var(--header-offset-top) + var(--header-height) + var(--space-6));
   --section-pad-bottom: calc(var(--hud-offset-bottom) + var(--hud-height) + var(--space-6));
   --section-pad-x: var(--space-16);

@@ -1,0 +1,78 @@
+/* responsive/certificates.css */
+
+/* Large Laptop (1280-1439px) - Reduce spacing */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .certs__layout { max-width: 1000px; }
+  .cert-item { padding: var(--space-4) 0; }
+}
+
+/* Laptop (1100-1279px) - Maintain rhythm, reduce whitespace */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .certs__layout { max-width: 900px; }
+  .cert-item { 
+    grid-template-columns: 56px 1fr auto;
+    gap: var(--space-5);
+    padding: var(--space-4) 0;
+  }
+  .cert-item__badge { width: 44px; height: 44px; }
+}
+
+/* Small Laptop (900-1099px) - Switch to card layout */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .certs__layout { max-width: 800px; }
+  .certs__gallery { 
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+  .cert-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: var(--divider-base);
+    border-radius: var(--border-radius-sm);
+  }
+  .cert-item:first-child { border-top: none; }
+}
+
+/* Tablet (768-899px) - 2-column card grid */
+@media (min-width: 768px) and (max-width: 899px) {
+  .certs__gallery { 
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+  .cert-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: var(--divider-base);
+    border-radius: var(--border-radius-sm);
+  }
+  .cert-item:first-child { border-top: none; }
+}
+
+/* Mobile (<768px) - Single column cards */
+@media (max-width: 767px) {
+  .certs__gallery { 
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .cert-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: var(--divider-base);
+    border-radius: var(--border-radius-sm);
+  }
+}

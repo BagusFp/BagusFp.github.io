@@ -1,0 +1,98 @@
+/* responsive/projects.css */
+
+/* Large Laptop (1280-1439px) - Reduce spacing, maintain ~55/45 split */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .projects__layout {
+    max-width: 1100px;
+    gap: var(--space-6);
+  }
+  .projects__layout {
+    grid-template-columns: minmax(0, 1.8fr) minmax(18rem, 1fr);
+  }
+  .projects__info-panel {
+    padding-left: var(--space-6);
+    gap: var(--space-5);
+  }
+  .browser-window { max-height: 440px; }
+  .project-selector-nav { gap: var(--space-4); }
+}
+
+/* Laptop (1100-1279px) - Maintain visual balance, reduce gaps */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .projects__layout {
+    max-width: 1000px;
+    gap: var(--space-5);
+  }
+  .projects__layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+  }
+  .projects__info-panel {
+    padding-left: var(--space-5);
+    gap: var(--space-4);
+  }
+  .browser-window { max-height: 400px; }
+  .info-panel__actions { margin-top: var(--space-4); }
+  .project-selector-nav { gap: var(--space-3); }
+}
+
+/* Small Laptop (900-1099px) - Stack vertically if needed, keep preview large */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .projects__layout {
+    grid-template-areas: "preview" "info" "selector";
+    grid-template-columns: 1fr;
+    max-width: 800px;
+    gap: var(--space-5);
+  }
+  .projects__info-panel {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--color-divider);
+    padding-top: var(--space-6);
+    min-height: auto;
+  }
+  .browser-window { max-height: 380px; }
+  .info-panel__specs { margin: var(--space-3) 0; }
+  .project-selector-nav { gap: var(--space-4); }
+}
+
+/* Tablet (768-899px) - Stack vertically, maintain readability */
+@media (min-width: 768px) and (max-width: 899px) {
+  .projects__layout {
+    grid-template-areas: "preview" "info" "selector";
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .projects__info-panel {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--color-divider);
+    padding-top: var(--space-5);
+    min-height: auto;
+  }
+  .browser-window { max-height: 340px; }
+  .info-panel__title { font-size: 22px; }
+  .info-panel__actions { flex-wrap: wrap; gap: var(--space-3); }
+  .project-selector-nav { gap: var(--space-3); }
+}
+
+/* Mobile (<768px) - Compact vertical layout */
+@media (max-width: 767px) {
+  .projects__layout { gap: var(--space-4); }
+  .projects__info-panel {
+    border-left: none;
+    padding-left: 0;
+    padding-top: var(--space-4);
+    min-height: auto;
+  }
+  .browser-window__content { height: 240px; }
+  .info-panel__title { font-size: 20px; }
+  .info-panel__actions { 
+    flex-wrap: wrap; 
+    gap: var(--space-2); 
+    margin-top: var(--space-3);
+  }
+  .project-selector-nav { 
+    flex-wrap: wrap; 
+    gap: var(--space-2); 
+  }
+}

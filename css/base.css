@@ -1,0 +1,65 @@
+/* base.css — base typography and global styles */
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+h1,
+h2,
+h3,
+h5,
+h6 {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: var(--size-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--size-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tracking-title);
+}
+
+h3 {
+  font-size: var(--size-section-title);
+  line-height: var(--lh-section-title);
+}
+
+p {
+  color: var(--color-text-secondary);
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+  max-width: 65ch;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-family);
+}
+
+a,
+button {
+  outline: none;
+}

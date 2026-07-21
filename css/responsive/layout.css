@@ -1,0 +1,415 @@
+/* responsive/layout.css — global non-section responsive overrides */
+
+/* ═══════════════════════════════════════════
+   DESKTOP XL (1600+)
+   ═══════════════════════════════════════════ */
+@media (min-width: 1600px) {
+  :root {
+    --layout-max-width: 1440px;
+    --size-display: 94px;
+    --size-title: 32px;
+    --size-section-title: 24px;
+    --size-subtitle: 18px;
+    --size-body: 16px;
+    --size-caption: 14px;
+    --size-ui-label: 14px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   DESKTOP (1440–1599)
+   ═══════════════════════════════════════════ */
+@media (min-width: 1440px) and (max-width: 1599px) {
+  :root {
+    --size-display: clamp(80px, 6vw, 94px);
+    --size-title: clamp(26px, 2vw, 32px);
+    --size-section-title: clamp(20px, 1.5vw, 24px);
+    --size-subtitle: 18px;
+    --size-body: 15px;
+    --size-caption: 12px;
+    --size-ui-label: 13px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   LARGE LAPTOP (1280–1439)
+   ═══════════════════════════════════════════ */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  :root {
+    --size-display: clamp(72px, 5.5vw, 80px);
+    --size-title: clamp(22px, 1.8vw, 26px);
+    --size-section-title: clamp(18px, 1.3vw, 21px);
+    --size-subtitle: 16px;
+    --size-body: 14px;
+    --size-caption: 11px;
+    --size-ui-label: 12px;
+    --header-height: 56px;
+    --header-offset-top: 20px;
+    --hud-height: 30px;
+    --hud-offset-bottom: 24px;
+    --section-pad-x: var(--space-12);
+  }
+  .bp-measure--h { left: 10px; }
+}
+
+/* ═══════════════════════════════════════════
+   LAPTOP (1100–1279)
+   ═══════════════════════════════════════════ */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  :root {
+    --size-display: clamp(64px, 5vw, 72px);
+    --size-title: clamp(20px, 1.6vw, 24px);
+    --size-section-title: clamp(16px, 1.2vw, 19px);
+    --size-subtitle: 15px;
+    --size-body: 14px;
+    --size-caption: 11px;
+    --size-ui-label: 12px;
+    --header-height: 52px;
+    --header-offset-top: 16px;
+    --hud-height: 28px;
+    --hud-offset-bottom: 18px;
+    --section-pad-x: var(--space-10);
+  }
+  .bp-measure--h { left: 10px; }
+}
+
+/* ═══════════════════════════════════════════
+   SMALL LAPTOP (900–1099)
+   ═══════════════════════════════════════════ */
+@media (min-width: 900px) and (max-width: 1099px) {
+  :root {
+    --size-display: clamp(56px, 5vw, 64px);
+    --size-title: clamp(18px, 1.5vw, 22px);
+    --size-section-title: clamp(15px, 1.2vw, 18px);
+    --size-subtitle: 14px;
+    --size-body: 13px;
+    --size-caption: 10px;
+    --size-ui-label: 11px;
+    --header-height: 48px;
+    --header-offset-top: 12px;
+    --hud-height: 26px;
+    --hud-offset-bottom: 12px;
+    --section-pad-x: var(--space-8);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   TABLET (768–899)
+   ═══════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 899px) {
+  :root {
+    --size-display: clamp(52px, 5.5vw, 60px);
+    --size-title: clamp(17px, 1.5vw, 20px);
+    --size-section-title: clamp(14px, 1.2vw, 17px);
+    --size-subtitle: 14px;
+    --size-body: 13px;
+    --size-caption: 10px;
+    --size-ui-label: 11px;
+    --header-height: 44px;
+    --header-offset-top: 10px;
+    --hud-height: 24px;
+    --hud-offset-bottom: 8px;
+    --section-pad-x: var(--space-6);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE (<768)
+   ═══════════════════════════════════════════ */
+@media (max-width: 767px) {
+  :root {
+    --size-display: clamp(44px, 8vw, 52px);
+    --size-title: clamp(16px, 2.2vw, 18px);
+    --size-section-title: clamp(14px, 1.8vw, 16px);
+    --size-subtitle: 13px;
+    --size-body: 13px;
+    --size-caption: 10px;
+    --size-ui-label: 10px;
+    --header-height: 40px;
+    --header-offset-top: 8px;
+    --hud-height: 22px;
+    --hud-offset-bottom: 6px;
+    --section-pad-x: var(--space-5);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SHARED NON-DESKTOP LAYOUT
+   ═══════════════════════════════════════════ */
+@media (max-width: 1099px) {
+  html, body { scroll-snap-type: none; }
+
+  .scroll-root {
+    position: relative;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    scroll-snap-type: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .section {
+    height: auto;
+    min-height: calc(100vh - var(--section-pad-top) - var(--section-pad-bottom));
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+    padding-top: var(--section-pad-top);
+    padding-right: var(--section-pad-x);
+    padding-bottom: var(--section-pad-bottom);
+    padding-left: var(--section-pad-x);
+  }
+
+  .home__inner,
+  .home__hud-panel,
+  .about__layout,
+  .skills__layout,
+  .projects__layout,
+  .certs__layout,
+  .exp__layout,
+  .contact__layout {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sidebar {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: min(290px, 82vw);
+    max-height: 100vh;
+    padding: var(--space-6);
+    background: rgba(15, 15, 15, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid var(--color-divider-strong);
+    border-left: none;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.7);
+    justify-content: flex-start;
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sidebar__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .sidebar__label {
+    font-size: var(--size-caption);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-accent);
+  }
+
+  .sidebar__close {
+    display: block;
+    font-size: 20px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .sidebar__nav { gap: var(--space-3); }
+
+  .sidebar__name {
+    opacity: 1;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.10em;
+  }
+
+  .nav-toggle {
+    top: clamp(12px, 2vh, 20px);
+    left: clamp(12px, 3vw, 20px);
+  }
+
+  .g-header,
+  .g-hud {
+    left: clamp(12px, 3vw, 20px);
+    right: clamp(12px, 3vw, 20px);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   BLUEPRINT ADJUSTMENTS
+   ═══════════════════════════════════════════ */
+@media (max-width: 1240px) {
+  .bp-line--v1 { left: 5%; }
+  .bp-line--v2 { right: 5%; left: auto; }
+  .bp-crosshair--1 { left: 5%; }
+  .bp-crosshair--2 { left: 95%; }
+  .bp-label--1 { left: 20px; }
+  .bp-label--2 { right: 20px; left: auto; }
+}
+
+/* ═══════════════════════════════════════════
+   SCALE-AWARE LAPTOP / DESKTOP
+   Works for 125% / 150% scaling without disabling snap
+   ═══════════════════════════════════════════ */
+@media (min-width: 1100px) and (max-width: 1599px) and (min-resolution: 1.5dppx) {
+  :root {
+    --section-pad-x: clamp(24px, 2vw, 48px);
+    --header-height: 46px;
+    --header-offset-top: 10px;
+    --hud-height: 22px;
+    --hud-offset-bottom: 10px;
+    --size-display: clamp(48px, 4.3vw, 62px);
+    --size-title: clamp(16px, 1.35vw, 22px);
+    --size-section-title: clamp(13px, 1.1vw, 17px);
+    --size-subtitle: 13px;
+    --size-body: 12px;
+    --size-caption: 10px;
+    --size-ui-label: 10px;
+    --home-copy-max-width: 560px;
+    --about-photo-width: 190px;
+    --about-photo-gap: 28px;
+    --about-photo-offset: 20px;
+    --info-panel-min-height: 260px;
+    --projects-preview-height: 320px;
+    --timeline-header-width: 200px;
+    --contact-channel-columns: 28px 96px 1fr 24px;
+  }
+
+  .home__layout {
+    gap: var(--space-4);
+    transform: translateY(-5vh);
+  }
+
+  .home__inner {
+    max-width: 560px;
+    gap: var(--space-4);
+  }
+
+  .home__hud-panel {
+    width: 100%;
+    max-width: 300px;
+    gap: var(--space-3);
+  }
+
+  .home__status {
+    gap: var(--space-4);
+  }
+
+  .about__layout {
+    grid-template-columns: 190px 1fr;
+    gap: 28px;
+    max-width: 980px;
+  }
+
+  .about__visual {
+    transform: translateX(-10px);
+  }
+
+  .about__photo-placeholder {
+    max-height: 240px;
+  }
+
+  .projects__layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 1fr);
+    gap: 22px;
+    max-width: 980px;
+  }
+
+  .projects__info-panel {
+    padding-left: 20px;
+    gap: var(--space-4);
+  }
+
+  .browser-window {
+    max-height: 320px;
+  }
+
+  .certs__layout,
+  .exp__layout,
+  .contact__layout,
+  .skills__layout {
+    gap: var(--space-6);
+  }
+
+  .sidebar {
+    left: 12px;
+    width: 92px;
+    padding-block-start: 36px;
+  }
+
+  .sidebar__item {
+    padding-inline-start: 14px;
+    gap: 10px;
+    block-size: 40px;
+  }
+
+  .sidebar__name {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-toggle {
+    left: 12px;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 840px) and (min-resolution: 1.5dppx) {
+  :root {
+    --section-pad-x: clamp(24px, 2vw, 48px);
+    --header-height: 46px;
+    --header-offset-top: 10px;
+    --hud-height: 22px;
+    --hud-offset-bottom: 10px;
+    --size-display: clamp(48px, 4.3vw, 62px);
+    --size-title: clamp(16px, 1.35vw, 22px);
+    --size-section-title: clamp(13px, 1.1vw, 17px);
+    --size-subtitle: 13px;
+    --size-body: 12px;
+    --size-caption: 10px;
+    --size-ui-label: 10px;
+    --home-copy-max-width: 560px;
+    --about-photo-width: 190px;
+    --about-photo-gap: 28px;
+    --about-photo-offset: 20px;
+    --info-panel-min-height: 260px;
+    --projects-preview-height: 320px;
+    --timeline-header-width: 200px;
+    --contact-channel-columns: 28px 96px 1fr 24px;
+  }
+
+  .home__layout { gap: var(--space-4); transform: translate(48px, -5vh); }
+  .home__inner { max-width: 540px; gap: var(--space-4); }
+  .home__hud-panel { max-width: 280px; gap: var(--space-3); }
+  .about__layout { grid-template-columns: 160px 1fr; gap: 32px; max-width: 880px; transform: translateX(64px); }
+  .about__visual { transform: none; }
+  .about__photo-placeholder { max-height: 220px; }
+  .projects__layout { grid-template-columns: minmax(0, 1.35fr) minmax(13rem, 1fr); gap: 18px; max-width: 900px; transform: translateX(48px); }
+  .projects__info-panel { padding-left: 14px; gap: var(--space-4); }
+  .browser-window { max-height: 280px; }
+  .certs__layout,
+  .exp__layout { gap: var(--space-5); transform: translateX(48px); }
+  .skills__layout,
+  .contact__layout { max-width: 800px; margin-left: auto; margin-right: auto; gap: var(--space-5); transform: translateX(64px); }
+  .skills__grid { gap: var(--space-4); }
+  .sidebar { left: 8px; width: 72px; padding-block-start: 28px; }
+  .sidebar__item { padding-inline-start: 8px; gap: 4px; block-size: 34px; }
+  .sidebar__name { font-size: 9px; letter-spacing: 0.04em; }
+  .nav-toggle { left: 8px; }
+}
+
+@media (max-width: 767px) {
+  .scroll-root { scroll-snap-type: y proximity; }
+  .section { min-height: 100vh; }
+  .g-bg__grid, .g-bg__glow, .bp-coord, .bp-measure, .bp-label, .g-hud__line { display: none; }
+}

@@ -1,0 +1,58 @@
+/* responsive/skills.css */
+
+/* Large Laptop (1280-1439px) - Reduce gaps, maintain 3 columns */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .skills__layout { max-width: 1100px; }
+  .skills__grid { 
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+  .skill-list { gap: var(--space-3); }
+}
+
+/* Laptop (1100-1279px) - Tighten further, still 3 columns */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .skills__layout { max-width: 1000px; }
+  .skills__grid { 
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+  .skill-list { gap: var(--space-2); }
+  .skill-category__name { margin-bottom: var(--space-4); }
+}
+
+/* Small Laptop (900-1099px) - Switch to 2 columns if space tight */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .skills__layout { max-width: 800px; }
+  .skills__grid { 
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+  .skill-list { gap: var(--space-3); }
+}
+
+/* Tablet (768-899px) - 2 columns, reduce spacing */
+@media (min-width: 768px) and (max-width: 899px) {
+  .skills__grid { 
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+  .skill-list { gap: var(--space-2); }
+  .skill-category__name { 
+    font-size: var(--size-caption);
+    margin-bottom: var(--space-3);
+  }
+}
+
+/* Mobile (<768px) - Single column, compact layout */
+@media (max-width: 767px) {
+  .skills__grid { 
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .skill-category__name { 
+    font-size: var(--size-caption);
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+  }
+}

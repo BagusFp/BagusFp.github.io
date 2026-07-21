@@ -1,0 +1,115 @@
+/* responsive/about.css */
+
+/* Large Laptop (1280-1439px) - Reduce gap, maintain side-by-side */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .about__layout {
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-16);
+    max-width: 1100px;
+  }
+  .about__visual { transform: translateX(-30px); }
+  .about__photo-placeholder { max-height: 360px; }
+}
+
+/* Laptop (1100-1279px) - Smaller artwork, wider biography */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .about__layout {
+    grid-template-columns: 260px 1fr;
+    gap: var(--space-12);
+    max-width: 1000px;
+  }
+  .about__visual { transform: translateX(-20px); }
+  .about__photo-placeholder { max-height: 340px; }
+  .about__facts { gap: var(--space-8); }
+}
+
+/* Small Laptop (900-1099px) - Tighter composition */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .about__layout {
+    grid-template-columns: 240px 1fr;
+    gap: var(--space-10);
+    max-width: 800px;
+  }
+  .about__visual { transform: translateX(-15px); }
+  .about__photo-placeholder { max-height: 320px; }
+  .about__facts { gap: var(--space-6); }
+}
+
+/* Tablet (768-899px) - Stack vertically, centered artwork */
+@media (min-width: 768px) and (max-width: 899px) {
+  .about__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .about__visual {
+    margin: 0 auto;
+    max-width: 280px;
+    transform: none;
+  }
+  .about__photo-placeholder { max-height: 350px; }
+  .about__facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+/* Mobile (<768px) - Vertical stack, compact */
+@media (max-width: 767px) {
+  .about__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .about__visual {
+    margin: 0 auto;
+    max-width: 260px;
+    transform: none;
+  }
+  .about__photo-placeholder { max-height: 320px; }
+  .about__facts {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
+
+/* Scale-aware 150% — gambar lebih besar, status panel tidak menimpa */
+@media (min-width: 1100px) and (max-width: 1599px) and (min-resolution: 1.5dppx) {
+  .about__layout {
+    grid-template-columns: 160px 1fr !important;
+    gap: 32px !important;
+    max-width: 880px !important;
+    align-items: start !important;
+  }
+  .about__visual {
+    transform: none !important;
+    overflow: visible !important;
+  }
+  .about__photo-placeholder {
+    max-height: 200px !important;
+    overflow: visible !important;
+    perspective: 1200px !important;
+  }
+  .about__photo-image {
+    left: -10% !important;
+    top: -10% !important;
+    width: 120% !important;
+    height: 120% !important;
+  }
+  .about__status-panel {
+    padding: var(--space-2) !important;
+    margin-top: var(--space-3) !important;
+  }
+  .status-row {
+    padding: 2px 0 !important;
+  }
+  .photo-ph__glow-layer {
+    inset: -15px !important;
+    width: calc(100% + 30px) !important;
+    height: calc(100% + 30px) !important;
+  }
+  .photo-ph__fg-layer {
+    inset: -25px !important;
+    width: calc(100% + 50px) !important;
+    height: calc(100% + 50px) !important;
+  }
+}

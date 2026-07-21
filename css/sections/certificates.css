@@ -1,0 +1,11 @@
+/* sections/certificates.css */
+.certs__layout{width:100%;max-width:var(--section-container-max-width);margin:0 auto;display:flex;flex-direction:column;gap:var(--space-10)}
+.certs__gallery{display:flex;flex-direction:column}
+.cert-item{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:var(--space-6);padding:var(--space-5) 0;border-bottom:var(--divider-base)}
+.cert-item:first-child{border-top:var(--divider-base)}
+.cert-item__badge{width:48px;height:48px;background:var(--color-surface-raised);border:var(--divider-base);display:flex;align-items:center;justify-content:center;font-size:var(--size-caption);font-weight:700;letter-spacing:.06em;color:var(--color-text-muted)}
+.cert-item__title{font-size:var(--size-body);font-weight:600;color:var(--color-text-primary)}
+.cert-item__issuer{font-size:var(--size-caption);color:var(--color-text-secondary);margin-top:2px}
+.cert-item__date{font-size:var(--size-caption);color:var(--color-text-muted)}
+.cert-item__link{font-size:var(--size-caption);font-weight:700;letter-spacing:.08em;color:var(--color-accent);white-space:nowrap;transition:opacity var(--duration-fast) var(--ease-ui)}
+.cert-item__link:hover{opacity:.7}
