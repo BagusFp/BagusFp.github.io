@@ -1,115 +1,222 @@
-/* responsive/about.css */
+/* responsive/about.css — Dedicated Responsive Art Direction for About Section */
 
-/* Large Laptop (1280-1439px) - Reduce gap, maintain side-by-side */
-@media (min-width: 1280px) and (max-width: 1439px) {
+/* ═══════════════════════════════════════════
+   1. DESKTOP XL / MONITOR (1600px+)
+   - Portrait reduced another 10% (clamp 235px to 290px).
+   - Entire About section content shifted 20% rightwards.
+   - Information / Bio column shifted 15% rightwards.
+   ═══════════════════════════════════════════ */
+@media (min-width: 1600px) {
   .about__layout {
-    grid-template-columns: 280px 1fr;
-    gap: var(--space-16);
-    max-width: 1100px;
+    grid-template-columns: clamp(235px, 21%, 290px) 1fr;
+    gap: clamp(48px, 5vw, 80px);
+    max-width: 1360px;
+    padding-left: clamp(80px, 10vw, 160px); /* Semua isi about geser ke kanan 20% */
   }
-  .about__visual { transform: translateX(-30px); }
-  .about__photo-placeholder { max-height: 360px; }
+  .about__visual {
+    transform: none;
+  }
+  .about__status-panel {
+    margin-left: 12%; /* Information panel shifted right */
+    width: 88%;
+  }
+  .about__content {
+    padding-left: clamp(24px, 3vw, 48px); /* Information text geser ke kanan 15% */
+  }
+  .about__photo-placeholder {
+    max-height: none;
+  }
+  .about__bio {
+    max-width: min(68ch, 100%);
+  }
+  .about__facts {
+    gap: clamp(36px, 3.5vw, 56px);
+  }
 }
 
-/* Laptop (1100-1279px) - Smaller artwork, wider biography */
-@media (min-width: 1100px) and (max-width: 1279px) {
+/* ═══════════════════════════════════════════
+   2. DESKTOP (1440px–1599px)
+   - Portrait reduced 10% (clamp 215px to 260px).
+   - Shifted rightwards for comfortable left margin.
+   ═══════════════════════════════════════════ */
+@media (min-width: 1440px) and (max-width: 1599px) {
   .about__layout {
-    grid-template-columns: 260px 1fr;
-    gap: var(--space-12);
-    max-width: 1000px;
+    grid-template-columns: clamp(215px, 20%, 260px) 1fr;
+    gap: clamp(40px, 4vw, 64px);
+    max-width: 1260px;
+    padding-left: clamp(60px, 8vw, 120px); /* Semua isi about geser ke kanan */
   }
-  .about__visual { transform: translateX(-20px); }
-  .about__photo-placeholder { max-height: 340px; }
-  .about__facts { gap: var(--space-8); }
+  .about__visual {
+    transform: none;
+  }
+  .about__status-panel {
+    margin-left: 10%;
+    width: 90%;
+  }
+  .about__content {
+    padding-left: clamp(20px, 2.5vw, 36px); /* Information text geser ke kanan */
+  }
+  .about__photo-placeholder {
+    max-height: none;
+  }
+  .about__bio {
+    max-width: min(65ch, 100%);
+  }
+  .about__facts {
+    gap: clamp(28px, 3vw, 44px);
+  }
 }
 
-/* Small Laptop (900-1099px) - Tighter composition */
+/* ═══════════════════════════════════════════
+   3. LAPTOP (1100px–1439px)
+   - Portrait reduced 10% (clamp 175px to 215px).
+   - About content shifted rightwards away from sidebar lane.
+   ═══════════════════════════════════════════ */
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .about__layout {
+    grid-template-columns: clamp(175px, 18%, 215px) 1fr;
+    gap: clamp(28px, 3vw, 44px);
+    max-width: min(1200px, 100%);
+    padding-left: clamp(40px, 6vw, 90px); /* Semua isi about geser ke kanan */
+  }
+  .about__visual {
+    transform: none;
+  }
+  .about__status-panel {
+    margin-left: 8%;
+    width: 92%;
+  }
+  .about__content {
+    padding-left: clamp(16px, 2vw, 28px); /* Information text geser ke kanan */
+  }
+  .about__photo-placeholder {
+    max-height: none;
+  }
+  .about__bio {
+    max-width: min(62ch, 100%);
+  }
+  .about__facts {
+    gap: clamp(20px, 2.5vw, 36px);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   4. SMALL LAPTOP / LOW-RES DESKTOP (900px–1099px)
+   - Tighter composition with rightward shift.
+   ═══════════════════════════════════════════ */
 @media (min-width: 900px) and (max-width: 1099px) {
   .about__layout {
-    grid-template-columns: 240px 1fr;
-    gap: var(--space-10);
-    max-width: 800px;
+    grid-template-columns: clamp(160px, 19%, 195px) 1fr;
+    gap: var(--space-6);
+    max-width: 100%;
+    padding-left: clamp(24px, 4vw, 50px);
   }
-  .about__visual { transform: translateX(-15px); }
-  .about__photo-placeholder { max-height: 320px; }
-  .about__facts { gap: var(--space-6); }
+  .about__visual {
+    transform: none;
+  }
+  .about__status-panel {
+    margin-left: 5%;
+    width: 95%;
+  }
+  .about__content {
+    padding-left: 16px;
+  }
+  .about__photo-placeholder {
+    max-height: none;
+  }
+  .about__bio {
+    max-width: 100%;
+  }
+  .about__facts {
+    gap: var(--space-6);
+  }
 }
 
-/* Tablet (768-899px) - Stack vertically, centered artwork */
+/* ═══════════════════════════════════════════
+   5. TABLET (768px–899px)
+   - Vertical stack layout.
+   ═══════════════════════════════════════════ */
 @media (min-width: 768px) and (max-width: 899px) {
   .about__layout {
     grid-template-columns: 1fr;
     gap: var(--space-8);
+    padding-left: 0;
   }
   .about__visual {
     margin: 0 auto;
-    max-width: 280px;
+    width: 100%;
+    max-width: 215px;
     transform: none;
   }
-  .about__photo-placeholder { max-height: 350px; }
+  .about__status-panel {
+    margin-left: 0;
+    width: 100%;
+  }
+  .about__content {
+    padding-left: 0;
+  }
+  .about__photo-placeholder {
+    max-height: none;
+  }
+  .about__bio {
+    max-width: 100%;
+  }
   .about__facts {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-5);
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
   }
 }
 
-/* Mobile (<768px) - Vertical stack, compact */
+/* ═══════════════════════════════════════════
+   6. MOBILE (<768px)
+   - Vertical stack layout.
+   ═══════════════════════════════════════════ */
 @media (max-width: 767px) {
   .about__layout {
     grid-template-columns: 1fr;
     gap: var(--space-6);
+    padding-left: 0;
   }
   .about__visual {
     margin: 0 auto;
-    max-width: 260px;
+    width: 100%;
+    max-width: 195px;
     transform: none;
   }
-  .about__photo-placeholder { max-height: 320px; }
+  .about__status-panel {
+    margin-left: 0;
+    width: 100%;
+  }
+  .about__content {
+    padding-left: 0;
+  }
+  .about__photo-placeholder {
+    max-height: none;
+  }
+  .about__bio {
+    max-width: 100%;
+  }
   .about__facts {
     flex-direction: column;
     gap: var(--space-4);
   }
 }
 
-/* Scale-aware 150% — gambar lebih besar, status panel tidak menimpa */
+/* ═══════════════════════════════════════════
+   7. SCALE-AWARE HIGH-DPI LAPTOPS (150% scaling)
+   ═══════════════════════════════════════════ */
 @media (min-width: 1100px) and (max-width: 1599px) and (min-resolution: 1.5dppx) {
   .about__layout {
-    grid-template-columns: 160px 1fr !important;
-    gap: 32px !important;
-    max-width: 880px !important;
-    align-items: start !important;
+    grid-template-columns: clamp(150px, 17%, 185px) 1fr;
+    gap: clamp(20px, 2vw, 32px);
+    max-width: min(1060px, 100%);
+    padding-left: clamp(30px, 4vw, 60px);
   }
   .about__visual {
-    transform: none !important;
-    overflow: visible !important;
+    transform: none;
   }
   .about__photo-placeholder {
-    max-height: 200px !important;
-    overflow: visible !important;
-    perspective: 1200px !important;
-  }
-  .about__photo-image {
-    left: -10% !important;
-    top: -10% !important;
-    width: 120% !important;
-    height: 120% !important;
-  }
-  .about__status-panel {
-    padding: var(--space-2) !important;
-    margin-top: var(--space-3) !important;
-  }
-  .status-row {
-    padding: 2px 0 !important;
-  }
-  .photo-ph__glow-layer {
-    inset: -15px !important;
-    width: calc(100% + 30px) !important;
-    height: calc(100% + 30px) !important;
-  }
-  .photo-ph__fg-layer {
-    inset: -25px !important;
-    width: calc(100% + 50px) !important;
-    height: calc(100% + 50px) !important;
+    max-height: none;
   }
 }

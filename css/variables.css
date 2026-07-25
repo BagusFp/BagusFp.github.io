@@ -121,9 +121,9 @@
   --sidebar-item-padding-x: 20px;
   --section-container-max-width: var(--layout-max-width);
   --home-copy-max-width: 700px;
-  --about-photo-width: 310px;
-  --about-photo-gap: 80px;
-  --about-photo-offset: 40px;
+  --about-photo-width: clamp(198px, 21%, 260px);
+  --about-photo-gap: clamp(32px, 3.5vw, 64px);
+  --about-photo-offset: 0px;
   --about-fact-size: 32px;
   --projects-preview-height: 540px;
   --browser-header-height: 38px;

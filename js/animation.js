@@ -21,8 +21,10 @@ function runBootSequence() {
   const overlay = document.getElementById('boot-overlay');
   const progressBar = document.getElementById('boot-progress-bar');
   const percentage = document.getElementById('boot-percentage');
+  const statusText = document.querySelector('.boot-overlay__status-text');
   const verified = document.getElementById('boot-verified');
   const welcome = document.getElementById('boot-welcome');
+  const logContainer = document.getElementById('boot-log');
   
   if (!overlay) {
     playCinematicEntrance();
@@ -32,22 +34,52 @@ function runBootSequence() {
   // Mark body as booting
   document.body.classList.add('booting');
 
+  const logMessages = [
+    { pct: 15, msg: '> MOUNTING CORE KERNEL [V2.01]... OK' },
+    { pct: 35, msg: '> INITIALIZING INTERFACE MODULES... OK' },
+    { pct: 55, msg: '> LOADING TACTICAL BLUEPRINT ENGINE... OK' },
+    { pct: 75, msg: '> ESTABLISHING SECURE DIRECT LINK [106.8456° E]... OK' },
+    { pct: 90, msg: '> VERIFYING SYSTEM CLEARANCE [LEVEL_09]... OK' },
+    { pct: 100, msg: '> BOOT SEQUENCE COMPLETE. ACCESS GRANTED.' }
+  ];
+
+  let logIdx = 0;
   const start = performance.now();
-  const duration = 1000; // 1000ms duration
+  const duration = 380; // Accelerated 380ms boot loading duration
 
   function update(time) {
     const elapsed = time - start;
     const progress = Math.min(elapsed / duration, 1);
+    const pctVal = Math.floor(progress * 100);
     
-    if (progressBar) progressBar.style.width = `${progress * 100}%`;
-    if (percentage) percentage.textContent = `${Math.floor(progress * 100)}%`;
+    if (progressBar) progressBar.style.width = `${pctVal}%`;
+    if (percentage) percentage.textContent = `${pctVal}%`;
+
+    // Append log line
+    if (logIdx < logMessages.length && pctVal >= logMessages[logIdx].pct) {
+      const item = logMessages[logIdx];
+      logIdx++;
+      if (statusText) statusText.textContent = `[ ${item.msg.replace('> ', '')} ]`;
+      
+      if (logContainer) {
+        const line = document.createElement('div');
+        line.className = item.pct === 100 ? 'boot-overlay__log-line--accent' : 'boot-overlay__log-line';
+        line.textContent = item.msg;
+        logContainer.appendChild(line);
+        logContainer.scrollTop = logContainer.scrollHeight;
+      }
+    }
     
     if (progress < 1) {
       requestAnimationFrame(update);
     } else {
       // Completed loading
-      if (verified) verified.classList.add('visible');
+      if (verified) {
+        verified.textContent = '[ ACCESS GRANTED ]';
+        verified.classList.add('active');
+      }
       setTimeout(() => {
+        if (verified) verified.style.display = 'none';
         if (welcome) welcome.classList.add('visible');
         setTimeout(() => {
           // Fade out overlay
@@ -56,9 +88,9 @@ function runBootSequence() {
           setTimeout(() => {
             overlay.remove();
             playCinematicEntrance();
-          }, 400);
-        }, 300);
-      }, 250);
+          }, 180);
+        }, 120);
+      }, 100);
     }
   }
   
@@ -80,112 +112,100 @@ function playCinematicEntrance() {
   // Set initial styles for entrance animation
   if (bg) {
     bg.style.opacity = '0';
-    bg.style.transition = `opacity 300ms ${ease}`;
+    bg.style.transition = `opacity 200ms ${ease}`;
   }
   if (navToggle) {
     navToggle.style.opacity = '0';
     navToggle.style.transform = 'translateX(-20px)';
-    navToggle.style.transition = `opacity 400ms ${ease}, transform 400ms ${ease}`;
+    navToggle.style.transition = `opacity 250ms ${ease}, transform 250ms ${ease}`;
   }
   if (hudPanel) {
     hudPanel.style.opacity = '0';
     hudPanel.style.transform = 'translateY(12px)';
-    hudPanel.style.transition = `opacity 450ms ${ease}, transform 450ms ${ease}`;
+    hudPanel.style.transition = `opacity 250ms ${ease}, transform 250ms ${ease}`;
   }
   nameLines.forEach(line => {
     line.style.opacity = '0';
-    line.style.transform = 'translateY(30px)';
-    line.style.transition = `opacity 550ms ${ease}, transform 550ms ${ease}`;
+    line.style.transform = 'translateY(20px)';
+    line.style.transition = `opacity 300ms ${ease}, transform 300ms ${ease}`;
   });
   if (subtitle) {
     subtitle.style.opacity = '0';
     subtitle.style.transform = 'translateY(10px)';
-    subtitle.style.transition = `opacity 450ms ${ease}, transform 450ms ${ease}`;
+    subtitle.style.transition = `opacity 250ms ${ease}, transform 250ms ${ease}`;
   }
   if (tagline) {
     tagline.style.opacity = '0';
     tagline.style.transform = 'translateY(8px)';
-    tagline.style.transition = `opacity 400ms ${ease}, transform 400ms ${ease}`;
+    tagline.style.transition = `opacity 250ms ${ease}, transform 250ms ${ease}`;
   }
   if (statusInfo) {
     statusInfo.style.opacity = '0';
-    statusInfo.style.transition = `opacity 350ms ${ease}`;
+    statusInfo.style.transition = `opacity 250ms ${ease}`;
   }
   if (buttons) {
     buttons.style.opacity = '0';
     buttons.style.transform = 'translateY(10px)';
-    buttons.style.transition = `opacity 350ms ${ease}, transform 350ms ${ease}`;
+    buttons.style.transition = `opacity 250ms ${ease}, transform 250ms ${ease}`;
   }
   
-  // Trigger transitions sequentially
-  // ① Background (immediate)
+  // Trigger transitions sequentially (fast sequence)
   requestAnimationFrame(() => {
     if (bg) bg.style.opacity = '1';
   });
   
-  // ② Left Navigation (immediate)
   setTimeout(() => {
     if (navToggle) {
       navToggle.style.opacity = '1';
       navToggle.style.transform = 'translateX(0)';
     }
-  }, 50);
+  }, 20);
   
-  // ③ Right System Panel (delay 150ms)
   setTimeout(() => {
     if (hudPanel) {
       hudPanel.style.opacity = '1';
       hudPanel.style.transform = 'translateY(0)';
     }
-  }, 150);
+  }, 40);
   
-  // ④ Main Heading (animated line-by-line)
-  // Sequence: BAGUS -> FAJJAR -> PAMBUDI
-  // Delay between lines: 170ms
-  const nameStartDelay = 250;
+  const nameStartDelay = 60;
   nameLines.forEach((line, index) => {
     setTimeout(() => {
       line.style.opacity = '1';
       line.style.transform = 'translateY(0)';
-    }, nameStartDelay + index * 170);
+    }, nameStartDelay + index * 60);
   });
   
-  // ⑤ Subtitle (delay: 850ms)
   setTimeout(() => {
     if (subtitle) {
       subtitle.style.opacity = '1';
       subtitle.style.transform = 'translateY(0)';
     }
-  }, 850);
+  }, 140);
   
-  // ⑥ Tagline (delay: 970ms)
   setTimeout(() => {
     if (tagline) {
       tagline.style.opacity = '1';
       tagline.style.transform = 'translateY(0)';
     }
-  }, 970);
+  }, 180);
   
-  // ⑦ Status Information (delay: 1070ms)
   setTimeout(() => {
     if (statusInfo) {
       statusInfo.style.opacity = '1';
     }
-  }, 1070);
+  }, 220);
   
-  // ⑧ Buttons (delay: 1170ms)
   setTimeout(() => {
     if (buttons) {
       buttons.style.opacity = '1';
       buttons.style.transform = 'translateY(0)';
     }
-  }, 1170);
+  }, 260);
   
-  // ⑨ Activity Log (start updating only AFTER all entrance animations finish: 1500ms)
   setTimeout(() => {
     initActivityLog();
     
-    // Clean up classes and inline styles to fallback to CSS transitions
     document.body.classList.remove('intro-active');
     document.body.classList.add('intro-played');
     
@@ -197,7 +217,7 @@ function playCinematicEntrance() {
     if (tagline) { tagline.style.transition = ''; tagline.style.opacity = ''; tagline.style.transform = ''; }
     if (statusInfo) { statusInfo.style.transition = ''; statusInfo.style.opacity = ''; }
     if (buttons) { buttons.style.transition = ''; buttons.style.opacity = ''; buttons.style.transform = ''; }
-  }, 1550);
+  }, 400);
 }
 
 function updateClock() {
@@ -276,9 +296,10 @@ function initParallax() {
     if (bgBlueprint) {
       bgBlueprint.style.transform = `translate3d(${x * 0.6}px, ${y * 0.6}px, 0)`;
     }
-    bgGlows.forEach(glow => {
-      glow.style.transform = `translate3d(${x * 1.5}px, ${y * 1.5}px, 0)`;
-    });
+    const bgLighting = document.querySelector('.g-bg__lighting');
+    if (bgLighting) {
+      bgLighting.style.transform = `translate3d(${x * 1.5}px, ${y * 1.5}px, 0)`;
+    }
     if (bgWord) {
       bgWord.style.transform = `translate(-50%, -50%) translate3d(${x * 0.8}px, ${y * 0.8}px, 0)`;
     }

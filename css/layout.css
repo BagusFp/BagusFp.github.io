@@ -300,6 +300,7 @@
 
 /* BACKGROUND */
 .g-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--color-bg)}
+.g-bg__canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .g-bg__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);background-size:240px 240px;will-change:transform}
 .g-bg__blueprint{position:absolute;inset:0;pointer-events:none;z-index:1;will-change:transform}
 .bp-line{position:absolute;background:rgba(255,255,255,0.025)}
@@ -327,9 +328,144 @@
 .bp-label--1{bottom:40px;left:calc(50% - 590px)}
 .bp-label--2{top:40px;left:calc(50% + 450px)}
 .g-bg__noise{position:absolute;inset:0;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
-.g-bg__glow{position:absolute;width:600px;height:600px;border-radius:50%;pointer-events:none;filter:blur(120px);will-change:transform}
-.g-bg__glow--tl{top:-200px;left:-100px;background:radial-gradient(circle,rgba(209,50,57,.06) 0%,transparent 70%);animation:radialGlow 20s ease-in-out infinite alternate}
-.g-bg__glow--br{bottom:-200px;right:-100px;background:radial-gradient(circle,rgba(255,255,255,.03) 0%,transparent 70%);animation:radialGlowBr 25s ease-in-out infinite alternate}
+
+/* LIGHTING SYSTEM — SECTION AMBIENT ZONES */
+.g-bg__lighting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.g-bg__glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.g-bg__glow.active {
+  opacity: 1;
+}
+
+/* 1. Home Section: Soft Red Ambient Glow behind Hero Area */
+.g-bg__glow--home {
+  width: 900px;
+  height: 900px;
+  top: 15%;
+  left: 20%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, rgba(209, 50, 57, 0.065) 0%, rgba(209, 50, 57, 0.024) 45%, transparent 70%);
+  filter: blur(160px);
+  animation: glowBreatheHome 22s ease-in-out infinite alternate;
+}
+
+/* 2. About Section: Soft Neutral & Faint Red Glow behind Portrait */
+.g-bg__glow--about {
+  width: 850px;
+  height: 850px;
+  top: 35%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.038) 0%, rgba(209, 50, 57, 0.028) 40%, transparent 70%);
+  filter: blur(180px);
+  animation: glowBreatheAbout 26s ease-in-out infinite alternate;
+}
+
+/* 3. Skills Section: Faint Radial Light behind Skill Matrix */
+.g-bg__glow--skills {
+  width: 950px;
+  height: 950px;
+  top: 45%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, rgba(209, 50, 57, 0.042) 0%, rgba(255, 255, 255, 0.02) 50%, transparent 70%);
+  filter: blur(200px);
+  animation: glowBreatheSkills 24s ease-in-out infinite alternate;
+}
+
+/* 4. Projects Section: Red Energy Glow around Browser Preview */
+.g-bg__glow--projects {
+  width: 1000px;
+  height: 1000px;
+  top: 40%;
+  left: 40%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, rgba(209, 50, 57, 0.075) 0%, rgba(209, 50, 57, 0.022) 50%, transparent 70%);
+  filter: blur(170px);
+  animation: glowBreatheProjects 20s ease-in-out infinite alternate;
+}
+
+/* 5. Certificates Section: Neutral Soft Glow */
+.g-bg__glow--certs {
+  width: 800px;
+  height: 800px;
+  top: 30%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.035) 0%, rgba(209, 50, 57, 0.022) 50%, transparent 70%);
+  filter: blur(190px);
+  animation: glowBreatheCerts 28s ease-in-out infinite alternate;
+}
+
+/* 6. Experience Section: Subtle Ambient Light */
+.g-bg__glow--exp {
+  width: 850px;
+  height: 850px;
+  top: 50%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, rgba(209, 50, 57, 0.045) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 70%);
+  filter: blur(180px);
+  animation: glowBreatheExp 25s ease-in-out infinite alternate;
+}
+
+/* 7. Contact Section: Soft White & Red Highlight */
+.g-bg__glow--contact {
+  width: 900px;
+  height: 900px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.045) 0%, rgba(209, 50, 57, 0.028) 45%, transparent 70%);
+  filter: blur(180px);
+  animation: glowBreatheContact 22s ease-in-out infinite alternate;
+}
+
+/* Extremely Slow Breathing Cycle Animations (18s-28s, 2%-6% opacity limits) */
+@keyframes glowBreatheHome {
+  0% { transform: translate(-50%, -50%) scale(1) translate3d(0, 0, 0); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(1.08) translate3d(12px, -15px, 0); opacity: 1; }
+}
+@keyframes glowBreatheAbout {
+  0% { transform: translate(-50%, -50%) scale(1) translate3d(0, 0, 0); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1.06) translate3d(-15px, 10px, 0); opacity: 1; }
+}
+@keyframes glowBreatheSkills {
+  0% { transform: translate(-50%, -50%) scale(1) translate3d(0, 0, 0); opacity: 0.82; }
+  100% { transform: translate(-50%, -50%) scale(1.07) translate3d(10px, 14px, 0); opacity: 1; }
+}
+@keyframes glowBreatheProjects {
+  0% { transform: translate(-50%, -50%) scale(1) translate3d(0, 0, 0); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(1.09) translate3d(-12px, -10px, 0); opacity: 1; }
+}
+@keyframes glowBreatheCerts {
+  0% { transform: translate(-50%, -50%) scale(1) translate3d(0, 0, 0); opacity: 0.78; }
+  100% { transform: translate(-50%, -50%) scale(1.05) translate3d(14px, -12px, 0); opacity: 1; }
+}
+@keyframes glowBreatheExp {
+  0% { transform: translate(-50%, -50%) scale(1) translate3d(0, 0, 0); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1.07) translate3d(-10px, 15px, 0); opacity: 1; }
+}
+@keyframes glowBreatheContact {
+  0% { transform: translate(-50%, -50%) scale(1) translate3d(0, 0, 0); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(1.08) translate3d(15px, -10px, 0); opacity: 1; }
+}
+
 .g-bg__vignette{position:absolute;inset:0;background:radial-gradient(circle,transparent 50%,rgba(0,0,0,0.4) 100%);pointer-events:none;z-index:2}
 .g-bg__scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(209,50,57,0.06),transparent);opacity:0;pointer-events:none;z-index:3;animation:scanlineTravel 15s cubic-bezier(0.4,0,0.2,1) infinite}
 

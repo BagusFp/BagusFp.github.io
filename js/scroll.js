@@ -1,6 +1,5 @@
-/**
- * scroll.js — Section tracking, header/HUD visibility, keyboard navigation
- */
+import { onSkillsSectionActivate } from './skills-matrix.js';
+import { setSkillsCanvasActive } from './canvas.js';
 
 const SECTIONS = [
   { event: '',         title: '',          sub: '',          page: '01 / 07', hud: 'HOME' },
@@ -22,8 +21,6 @@ function fadeText(el, newText) {
     el.style.opacity = '1';
   }, 80);
 }
-
-
 
 export function initScroll() {
   const scrollRoot = document.getElementById('scroll-root');
@@ -72,6 +69,20 @@ export function initScroll() {
 
     // Section active class
     sections.forEach((sec, i) => sec.classList.toggle('is-active', i === index));
+
+    // Canvas & Skills Matrix active triggers
+    const isSkills = (index === 2);
+    setSkillsCanvasActive(isSkills);
+    if (isSkills) {
+      onSkillsSectionActivate();
+    }
+
+    // Ambient Lighting Zone Active Switch
+    const activeSecId = `s${index + 1}`;
+    const glowElements = document.querySelectorAll('.g-bg__glow[data-glow-section]');
+    glowElements.forEach(glow => {
+      glow.classList.toggle('active', glow.getAttribute('data-glow-section') === activeSecId);
+    });
 
     const data = SECTIONS[index];
     if (index === 0) {

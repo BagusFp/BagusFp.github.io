@@ -306,19 +306,7 @@
     gap: var(--space-4);
   }
 
-  .about__layout {
-    grid-template-columns: 190px 1fr;
-    gap: 28px;
-    max-width: 980px;
-  }
 
-  .about__visual {
-    transform: translateX(-10px);
-  }
-
-  .about__photo-placeholder {
-    max-height: 240px;
-  }
 
   .projects__layout {
     grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 1fr);
@@ -391,9 +379,7 @@
   .home__layout { gap: var(--space-4); transform: translate(48px, -5vh); }
   .home__inner { max-width: 540px; gap: var(--space-4); }
   .home__hud-panel { max-width: 280px; gap: var(--space-3); }
-  .about__layout { grid-template-columns: 160px 1fr; gap: 32px; max-width: 880px; transform: translateX(64px); }
-  .about__visual { transform: none; }
-  .about__photo-placeholder { max-height: 220px; }
+
   .projects__layout { grid-template-columns: minmax(0, 1.35fr) minmax(13rem, 1fr); gap: 18px; max-width: 900px; transform: translateX(48px); }
   .projects__info-panel { padding-left: 14px; gap: var(--space-4); }
   .browser-window { max-height: 280px; }

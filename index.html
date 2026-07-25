@@ -32,8 +32,54 @@
 </head>
 <body class="intro-active">
 
+  <!-- ═══ TACTICAL GAME INTRO BOOT OVERLAY ═══ -->
+  <div id="boot-overlay" class="boot-overlay" aria-label="System Initializing">
+    <div class="boot-overlay__grid"></div>
+    <div class="boot-overlay__noise"></div>
+    
+    <!-- Top Bar Telemetry -->
+    <div class="boot-overlay__header">
+      <span class="boot-overlay__code">// SYS_BOOT_SEQ_V2.01</span>
+      <span class="boot-overlay__clearance">CLEARANCE: LEVEL_09 [RESTRICTED]</span>
+    </div>
+
+    <!-- Center Tactical Boot Module -->
+    <div class="boot-overlay__content">
+      <div class="boot-overlay__logo">
+        <span class="boot-overlay__logo-sub">PUNISHING // SYSTEM OS</span>
+        <h2 class="boot-overlay__logo-main">COMMAND CENTER</h2>
+      </div>
+
+      <div class="boot-overlay__progress-wrap">
+        <div class="boot-overlay__progress-bar-bg">
+          <div id="boot-progress-bar" class="boot-overlay__progress-bar"></div>
+        </div>
+        <div class="boot-overlay__progress-meta">
+          <span class="boot-overlay__status-text">[ INITIALIZING CORE KERNEL ]</span>
+          <span id="boot-percentage" class="boot-overlay__percentage">0%</span>
+        </div>
+      </div>
+
+      <div id="boot-terminal" class="boot-overlay__terminal">
+        <div id="boot-log" class="boot-overlay__log"></div>
+      </div>
+
+      <div class="boot-overlay__footer">
+        <span id="boot-verified" class="boot-overlay__verified">[ AUTHENTICATING... ]</span>
+        <span id="boot-welcome" class="boot-overlay__welcome">WELCOME, COMMANDER</span>
+      </div>
+    </div>
+
+    <!-- Corner Frames -->
+    <div class="boot-overlay__corner boot-overlay__corner--tl"></div>
+    <div class="boot-overlay__corner boot-overlay__corner--tr"></div>
+    <div class="boot-overlay__corner boot-overlay__corner--bl"></div>
+    <div class="boot-overlay__corner boot-overlay__corner--br"></div>
+  </div>
+
   <!-- ═══ GLOBAL BACKGROUND ═══ -->
   <div class="g-bg" aria-hidden="true">
+    <canvas id="g-bg-canvas" class="g-bg__canvas"></canvas>
     <div class="g-bg__grid"></div>
     
     <!-- Blueprint & Engineering Workspace Layout -->
@@ -63,9 +109,18 @@
       <div class="bp-label bp-label--2">SCALE: 1:1 [ALIGN_LOCK]</div>
     </div>
 
+    <!-- Premium Lighting Layer: Section Ambient Light Zones -->
+    <div class="g-bg__lighting">
+      <div class="g-bg__glow g-bg__glow--home active" data-glow-section="s1"></div>
+      <div class="g-bg__glow g-bg__glow--about" data-glow-section="s2"></div>
+      <div class="g-bg__glow g-bg__glow--skills" data-glow-section="s3"></div>
+      <div class="g-bg__glow g-bg__glow--projects" data-glow-section="s4"></div>
+      <div class="g-bg__glow g-bg__glow--certs" data-glow-section="s5"></div>
+      <div class="g-bg__glow g-bg__glow--exp" data-glow-section="s6"></div>
+      <div class="g-bg__glow g-bg__glow--contact" data-glow-section="s7"></div>
+    </div>
+
     <div class="g-bg__noise"></div>
-    <div class="g-bg__glow g-bg__glow--tl"></div>
-    <div class="g-bg__glow g-bg__glow--br"></div>
     <div class="g-bg__vignette"></div>
     <div class="g-bg__scanline"></div>
   </div>
@@ -154,8 +209,7 @@
             <span class="home__tag">BACKEND &amp; FULL-STACK DEVELOPER</span>
           </div>
           <h1 class="home__name">
-            <span class="home__name-line">BAGUS</span>
-            <span class="home__name-line">FAJJAR PAMBUDI</span>
+            <span class="home__name-line">BAGUS FP</span>
           </h1>
           <p class="home__desc">Building reliable systems.<br>Designing meaningful interfaces.<br>Creating software with purpose.</p>
           
@@ -296,43 +350,206 @@
 
     <!-- ══════════════════════════════════
          03 — SKILLS
-         Dashboard layout: categories + bars
+         Capability Matrix System
     ═══════════════════════════════════ -->
     <section id="s3" class="section section--skills" data-section="2" aria-label="Skills">
+      <!-- One-time System Initialization Banner Overlay -->
+      <div id="skills-init-banner" class="skills__init-banner" aria-hidden="true">
+        <div class="skills__init-line"></div>
+        <div class="skills__init-content">
+          <span class="skills__init-code">// CAPABILITY MATRIX DETECTED</span>
+          <span id="skills-init-status" class="skills__init-status">Initializing system modules...</span>
+          <div class="skills__init-modules">
+            <span id="skills-mod-backend" class="skills__init-mod">Backend ........ <span class="mod-state">PENDING</span></span>
+            <span id="skills-mod-frontend" class="skills__init-mod">Frontend ....... <span class="mod-state">PENDING</span></span>
+            <span id="skills-mod-systems" class="skills__init-mod">Systems ........ <span class="mod-state">PENDING</span></span>
+          </div>
+        </div>
+      </div>
+
       <div class="skills__layout">
         <div class="skills__header">
-          <p class="section-kicker">CAPABILITY MATRIX</p>
-          <h2 class="section-title">Technical Stack</h2>
+          <div class="skills__header-kicker-wrap">
+            <span class="section-kicker">CAPABILITY MATRIX</span>
+            <span class="skills__header-telemetry">// SYS_CAP_VERIFY_V3</span>
+          </div>
+          <div class="skills__title-wrap">
+            <div id="skills-title-scan" class="skills__title-scan-line"></div>
+            <h2 id="skills-title" class="section-title">Technical Stack</h2>
+          </div>
         </div>
+
         <div class="skills__grid">
-          <div class="skill-category">
-            <h3 class="skill-category__name">BACKEND</h3>
+          <!-- CATEGORY 1: BACKEND -->
+          <div class="skill-category" data-category="backend">
+            <div class="skill-category__header">
+              <h3 class="skill-category__name">BACKEND</h3>
+              <span class="skill-category__status">MODULE_01 // READY</span>
+            </div>
             <div class="skill-list">
-              <div class="skill-item"><span class="skill-item__name">PHP / Laravel</span><span class="skill-item__level" data-level="90"></span></div>
-              <div class="skill-item"><span class="skill-item__name">Node.js</span><span class="skill-item__level" data-level="80"></span></div>
-              <div class="skill-item"><span class="skill-item__name">Go</span><span class="skill-item__level" data-level="65"></span></div>
-              <div class="skill-item"><span class="skill-item__name">PostgreSQL / MySQL</span><span class="skill-item__level" data-level="85"></span></div>
-              <div class="skill-item"><span class="skill-item__name">Redis</span><span class="skill-item__level" data-level="70"></span></div>
+              <div class="skill-item" data-badge="VERIFIED">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">PHP / Laravel</span>
+                  <span class="skill-item__badge">VERIFIED</span>
+                </div>
+                <div class="skill-item__level" data-level="90">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="ONLINE">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">Node.js</span>
+                  <span class="skill-item__badge">ONLINE</span>
+                </div>
+                <div class="skill-item__level" data-level="80">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="ACTIVE">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">Go</span>
+                  <span class="skill-item__badge">ACTIVE</span>
+                </div>
+                <div class="skill-item__level" data-level="65">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="SUPPORTED">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">PostgreSQL / MySQL</span>
+                  <span class="skill-item__badge">SUPPORTED</span>
+                </div>
+                <div class="skill-item__level" data-level="85">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="READY">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">Redis</span>
+                  <span class="skill-item__badge">READY</span>
+                </div>
+                <div class="skill-item__level" data-level="70">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="skill-category">
-            <h3 class="skill-category__name">FRONTEND</h3>
+
+          <!-- CATEGORY 2: FRONTEND -->
+          <div class="skill-category" data-category="frontend">
+            <div class="skill-category__header">
+              <h3 class="skill-category__name">FRONTEND</h3>
+              <span class="skill-category__status">MODULE_02 // READY</span>
+            </div>
             <div class="skill-list">
-              <div class="skill-item"><span class="skill-item__name">HTML / CSS</span><span class="skill-item__level" data-level="95"></span></div>
-              <div class="skill-item"><span class="skill-item__name">JavaScript</span><span class="skill-item__level" data-level="85"></span></div>
-              <div class="skill-item"><span class="skill-item__name">React</span><span class="skill-item__level" data-level="75"></span></div>
-              <div class="skill-item"><span class="skill-item__name">Vue.js</span><span class="skill-item__level" data-level="70"></span></div>
+              <div class="skill-item" data-badge="OPTIMIZED">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">HTML / CSS</span>
+                  <span class="skill-item__badge">OPTIMIZED</span>
+                </div>
+                <div class="skill-item__level" data-level="95">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="VERIFIED">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">JavaScript</span>
+                  <span class="skill-item__badge">VERIFIED</span>
+                </div>
+                <div class="skill-item__level" data-level="85">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="ACTIVE">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">React</span>
+                  <span class="skill-item__badge">ACTIVE</span>
+                </div>
+                <div class="skill-item__level" data-level="75">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="ONLINE">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">Vue.js</span>
+                  <span class="skill-item__badge">ONLINE</span>
+                </div>
+                <div class="skill-item__level" data-level="70">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="skill-category">
-            <h3 class="skill-category__name">SYSTEMS</h3>
+
+          <!-- CATEGORY 3: SYSTEMS -->
+          <div class="skill-category" data-category="systems">
+            <div class="skill-category__header">
+              <h3 class="skill-category__name">SYSTEMS</h3>
+              <span class="skill-category__status">MODULE_03 // READY</span>
+            </div>
             <div class="skill-list">
-              <div class="skill-item"><span class="skill-item__name">Docker / K8s</span><span class="skill-item__level" data-level="75"></span></div>
-              <div class="skill-item"><span class="skill-item__name">Linux</span><span class="skill-item__level" data-level="80"></span></div>
-              <div class="skill-item"><span class="skill-item__name">Git / CI/CD</span><span class="skill-item__level" data-level="85"></span></div>
-              <div class="skill-item"><span class="skill-item__name">REST / GraphQL</span><span class="skill-item__level" data-level="90"></span></div>
+              <div class="skill-item" data-badge="DEPLOYED">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">Docker / K8s</span>
+                  <span class="skill-item__badge">DEPLOYED</span>
+                </div>
+                <div class="skill-item__level" data-level="75">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="STABLE">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">Linux</span>
+                  <span class="skill-item__badge">STABLE</span>
+                </div>
+                <div class="skill-item__level" data-level="80">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="AUTOMATED">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">Git / CI/CD</span>
+                  <span class="skill-item__badge">AUTOMATED</span>
+                </div>
+                <div class="skill-item__level" data-level="85">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
+
+              <div class="skill-item" data-badge="CONNECTED">
+                <div class="skill-item__header">
+                  <span class="skill-item__name">REST / GraphQL</span>
+                  <span class="skill-item__badge">CONNECTED</span>
+                </div>
+                <div class="skill-item__level" data-level="90">
+                  <div class="skill-item__bar"></div>
+                  <div class="skill-item__scan"></div>
+                </div>
+              </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
