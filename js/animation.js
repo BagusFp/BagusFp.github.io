@@ -254,7 +254,7 @@ function initActivityLog() {
 
     // Keep only last 3
     while (logList.children.length > 3) {
-      const first = logList.firstChild;
+      const first = logList.firstElementChild;
       if (first) {
         first.classList.remove('visible');
         setTimeout(() => {
