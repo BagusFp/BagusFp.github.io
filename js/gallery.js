@@ -46,6 +46,28 @@ const PROJECT_DATA = [
     tags: ["Figma", "UI/UX Design", "Wireframing", "Prototyping"],
     fallbackTitle: "WEDPLAN",
     fallbackDesc: "Wedding planning app design."
+  },
+  {
+    num: "MSN-005",
+    title: "MYANIMEGW",
+    category: "Web App — Anime Streaming",
+    desc: "Personal anime streaming web app built with Next.js and TypeScript, deployed on Vercel. Features ongoing and completed catalogs, episode pages, and video playback with multiple stream sources and Indonesian subtitles.",
+    url: "https://antiravity.vercel.app/",
+    github: "https://github.com/BagusFp/Antiravity",
+    tags: ["Next.js", "TypeScript", "Vercel", "REST API"],
+    fallbackTitle: "MYANIMEGW",
+    fallbackDesc: "Anime streaming web app, live on Vercel."
+  },
+  {
+    num: "MSN-006",
+    title: "MYTIFY",
+    category: "Web App — Music Streaming",
+    desc: "Music streaming web app deployed on Vercel, with trending music, search, favorites, listening history, and a personal library.",
+    url: "https://mytify-app.vercel.app/",
+    github: "https://github.com/BagusFp",
+    tags: ["Web App", "Vercel", "Music Streaming"],
+    fallbackTitle: "MYTIFY",
+    fallbackDesc: "Music streaming web app, live on Vercel."
   }
 ];
 
