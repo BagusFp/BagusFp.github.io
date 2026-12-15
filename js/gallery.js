@@ -5,50 +5,6 @@
 const PROJECT_DATA = [
   {
     num: "MSN-001",
-    title: "MERATRIP",
-    category: "Mobile App — Merapi Ecotourism",
-    desc: "Flutter application for tourism in the Merapi area, with a destination catalog, live weather, trip planner, expense tracker, interactive map with location services, and scheduled notifications. Built with Supabase authentication and offline-first local storage.",
-    url: "https://github.com/BagusFp/project-MobilePrak",
-    github: "https://github.com/BagusFp/project-MobilePrak",
-    tags: ["Flutter", "Dart", "Supabase", "Hive", "SQLite"],
-    fallbackTitle: "MERATRIP",
-    fallbackDesc: "Flutter app for Merapi ecotourism."
-  },
-  {
-    num: "MSN-002",
-    title: "SIMRS",
-    category: "Web System — Hospital Management",
-    desc: "Hospital management information system built with PHP and MariaDB, covering patient admission and cashier workflows, with black-box and white-box testing documented for the software quality assurance course.",
-    url: "https://github.com/BagusFp/Rbpl",
-    github: "https://github.com/BagusFp/Rbpl",
-    tags: ["PHP", "MariaDB", "MySQL", "Black-Box Testing"],
-    fallbackTitle: "SIMRS",
-    fallbackDesc: "Hospital management information system."
-  },
-  {
-    num: "MSN-003",
-    title: "PLTS SOLAR ANALYSIS",
-    category: "Data Analytics — Solar Radiation",
-    desc: "Analysis of consecutive low solar radiation periods across Java using NASA POWER and BMKG data. K-Means clustering identified three radiation zones, and an XGBoost model was honestly evaluated against a monthly climatology baseline for solar power plant storage planning.",
-    url: "https://www.linkedin.com/in/bagus-fajjar-pambudi/details/projects/",
-    github: "https://github.com/BagusFp",
-    tags: ["Python", "XGBoost", "K-Means", "PostgreSQL", "Power BI"],
-    fallbackTitle: "PLTS SOLAR ANALYSIS",
-    fallbackDesc: "Solar radiation analysis for Java."
-  },
-  {
-    num: "MSN-004",
-    title: "WEDPLAN",
-    category: "UX Design — Wedding Planning App",
-    desc: "Budget-based wedding planning app design, from user research and information architecture to wireframes, mockups, and an interactive Figma prototype covering vendor search, booking, and preparation checklists.",
-    url: "https://www.linkedin.com/in/bagus-fajjar-pambudi/details/projects/",
-    github: "https://github.com/BagusFp",
-    tags: ["Figma", "UI/UX Design", "Wireframing", "Prototyping"],
-    fallbackTitle: "WEDPLAN",
-    fallbackDesc: "Wedding planning app design."
-  },
-  {
-    num: "MSN-005",
     title: "MYANIMEGW",
     category: "Web App — Anime Streaming",
     desc: "Personal anime streaming web app built with Next.js and TypeScript, deployed on Vercel. Features ongoing and completed catalogs, episode pages, and video playback with multiple stream sources and Indonesian subtitles.",
@@ -59,7 +15,7 @@ const PROJECT_DATA = [
     fallbackDesc: "Anime streaming web app, live on Vercel."
   },
   {
-    num: "MSN-006",
+    num: "MSN-002",
     title: "MYTIFY",
     category: "Web App — Music Streaming",
     desc: "Music streaming web app deployed on Vercel, with trending music, search, favorites, listening history, and a personal library.",
@@ -68,6 +24,50 @@ const PROJECT_DATA = [
     tags: ["Web App", "Vercel", "Music Streaming"],
     fallbackTitle: "MYTIFY",
     fallbackDesc: "Music streaming web app, live on Vercel."
+  },
+  {
+    num: "MSN-003",
+    title: "MERATRIP",
+    category: "Mobile App — Merapi Ecotourism",
+    desc: "Flutter application for tourism in the Merapi area, with a destination catalog, live weather, trip planner, expense tracker, interactive map with location services, and scheduled notifications. Built with Supabase authentication and offline-first local storage.",
+    url: "https://github.com/BagusFp/project-MobilePrak",
+    github: "https://github.com/BagusFp/project-MobilePrak",
+    tags: ["Flutter", "Dart", "Supabase", "Hive", "SQLite"],
+    fallbackTitle: "MERATRIP",
+    fallbackDesc: "Flutter app for Merapi ecotourism."
+  },
+  {
+    num: "MSN-004",
+    title: "SIMRS",
+    category: "Web System — Hospital Management",
+    desc: "Hospital management information system built with PHP and MariaDB, covering patient admission and cashier workflows, with black-box and white-box testing documented for the software quality assurance course.",
+    url: "https://github.com/BagusFp/Rbpl",
+    github: "https://github.com/BagusFp/Rbpl",
+    tags: ["PHP", "MariaDB", "MySQL", "Black-Box Testing"],
+    fallbackTitle: "SIMRS",
+    fallbackDesc: "Hospital management information system."
+  },
+  {
+    num: "MSN-005",
+    title: "PLTS SOLAR ANALYSIS",
+    category: "Data Analytics — Solar Radiation",
+    desc: "Analysis of consecutive low solar radiation periods across Java using NASA POWER and BMKG data. K-Means clustering identified three radiation zones, and an XGBoost model was honestly evaluated against a monthly climatology baseline for solar power plant storage planning.",
+    url: "https://www.linkedin.com/in/bagus-fajjar-pambudi/details/projects/",
+    github: "https://github.com/BagusFp",
+    tags: ["Python", "XGBoost", "K-Means", "PostgreSQL", "Power BI"],
+    fallbackTitle: "PLTS SOLAR ANALYSIS",
+    fallbackDesc: "Solar radiation analysis for Java."
+  },
+  {
+    num: "MSN-006",
+    title: "WEDPLAN",
+    category: "UX Design — Wedding Planning App",
+    desc: "Budget-based wedding planning app design, from user research and information architecture to wireframes, mockups, and an interactive Figma prototype covering vendor search, booking, and preparation checklists.",
+    url: "https://www.linkedin.com/in/bagus-fajjar-pambudi/details/projects/",
+    github: "https://github.com/BagusFp",
+    tags: ["Figma", "UI/UX Design", "Wireframing", "Prototyping"],
+    fallbackTitle: "WEDPLAN",
+    fallbackDesc: "Wedding planning app design."
   }
 ];
 
