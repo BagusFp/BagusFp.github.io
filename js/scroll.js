@@ -179,6 +179,14 @@ export function initScroll() {
     if (Math.abs(e.deltaY) < 1) return;
 
     const dir = e.deltaY > 0 ? 1 : -1;
+    const innerList = e.target.closest?.('.certs__list');
+    if (innerList) {
+      const innerEdge = getEdgeState(innerList);
+      if (innerEdge.overflows && ((dir > 0 && !innerEdge.atBottom) || (dir < 0 && !innerEdge.atTop))) {
+        return;
+      }
+    }
+
     const activeSec = sections[current];
     const { atTop, atBottom, overflows } = getEdgeState(activeSec);
 

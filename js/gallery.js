@@ -281,3 +281,146 @@ export function initProjects() {
     }
   });
 }
+
+/**
+ * Certificates PGR News 2-column switcher + category filter tabs.
+ * Clicking any certificate row updates the featured preview image/card on the left.
+ */
+export function initCertificates() {
+  const list = document.getElementById('certs-list');
+  const preview = document.getElementById('cert-preview');
+  const previewImg = document.getElementById('cert-preview-img');
+  const previewIssuer = document.getElementById('cert-preview-issuer');
+  const previewTitle = document.getElementById('cert-preview-title');
+  const previewLink = document.getElementById('cert-preview-link');
+
+  const fbBadge = document.getElementById('cert-fb-badge');
+  const fbCode = document.getElementById('cert-fb-code');
+  const fbDate = document.getElementById('cert-fb-date');
+  const fbIssuer = document.getElementById('cert-fb-issuer');
+  const fbTitle = document.getElementById('cert-fb-title');
+  const fbSlot = document.getElementById('cert-fb-slot');
+
+  if (!list || !preview) return;
+
+  const rows = Array.from(list.querySelectorAll('.cert-row'));
+  const tabs = Array.from(document.querySelectorAll('.certs__tab[data-cert-filter]'));
+  if (!rows.length) return;
+
+  let swapTimer = null;
+  let activeRow = null;
+
+  // Toggle between real certificate image and PGR tactical fallback card automatically
+  if (previewImg) {
+    previewImg.addEventListener('load', () => {
+      if (previewImg.naturalWidth > 0) {
+        preview.classList.remove('is-fallback');
+      }
+    });
+    previewImg.addEventListener('error', () => {
+      preview.classList.add('is-fallback');
+    });
+  }
+
+  function applyCertificate(row) {
+    const {
+      code = '',
+      slot = '',
+      badge = '',
+      title = '',
+      issuer = '',
+      date = '',
+      img = '',
+      url = '#'
+    } = row.dataset;
+
+    if (fbBadge) fbBadge.textContent = badge;
+    if (fbCode) fbCode.textContent = code;
+    if (fbDate) fbDate.textContent = date.toUpperCase();
+    if (fbIssuer) fbIssuer.textContent = issuer;
+    if (fbTitle) fbTitle.textContent = title;
+    if (fbSlot) fbSlot.textContent = slot;
+
+    if (previewIssuer) previewIssuer.textContent = `${issuer} • ${date}`;
+    if (previewTitle) previewTitle.textContent = title;
+    if (previewLink) previewLink.href = url;
+
+    if (previewImg) {
+      preview.classList.add('is-fallback');
+      previewImg.alt = `${title} — ${issuer}`;
+      if (img) {
+        previewImg.src = img;
+        // Cached image already loaded
+        if (previewImg.complete && previewImg.naturalWidth > 0) {
+          preview.classList.remove('is-fallback');
+        }
+      } else {
+        previewImg.removeAttribute('src');
+      }
+    }
+
+    preview.classList.remove('is-swapping');
+  }
+
+  function selectRow(row, animate = true) {
+    if (!row || row === activeRow) return;
+    activeRow = row;
+
+    rows.forEach((r) => r.classList.toggle('is-active', r === row));
+
+    if (swapTimer) {
+      clearTimeout(swapTimer);
+      swapTimer = null;
+    }
+
+    if (!animate) {
+      applyCertificate(row);
+      return;
+    }
+
+    preview.classList.add('is-swapping');
+    swapTimer = setTimeout(() => {
+      applyCertificate(row);
+      swapTimer = null;
+    }, 110);
+  }
+
+  rows.forEach((row) => {
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('.cert-row__link')) return;
+      selectRow(row, true);
+    });
+    row.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectRow(row, true);
+      }
+    });
+  });
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.dataset.certFilter || 'all';
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      let firstVisible = null;
+      rows.forEach((row) => {
+        const match = filter === 'all' || row.dataset.category === filter;
+        row.classList.toggle('is-hidden', !match);
+        if (match && !firstVisible) firstVisible = row;
+      });
+
+      // Keep left preview synced with visible category
+      if (firstVisible && (!activeRow || activeRow.classList.contains('is-hidden'))) {
+        selectRow(firstVisible, true);
+      }
+    });
+  });
+
+  // Initialize first certificate immediately
+  selectRow(rows[0], false);
+}

@@ -1,11 +1,385 @@
-/* sections/certificates.css */
-.certs__layout{width:100%;max-width:var(--section-container-max-width);margin:0 auto;display:flex;flex-direction:column;gap:var(--space-10)}
-.certs__gallery{display:flex;flex-direction:column}
-.cert-item{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:var(--space-6);padding:var(--space-5) 0;border-bottom:var(--divider-base)}
-.cert-item:first-child{border-top:var(--divider-base)}
-.cert-item__badge{width:48px;height:48px;background:var(--color-surface-raised);border:var(--divider-base);display:flex;align-items:center;justify-content:center;font-size:var(--size-caption);font-weight:700;letter-spacing:.06em;color:var(--color-text-muted)}
-.cert-item__title{font-size:var(--size-body);font-weight:600;color:var(--color-text-primary)}
-.cert-item__issuer{font-size:var(--size-caption);color:var(--color-text-secondary);margin-top:2px}
-.cert-item__date{font-size:var(--size-caption);color:var(--color-text-muted)}
-.cert-item__link{font-size:var(--size-caption);font-weight:700;letter-spacing:.08em;color:var(--color-accent);white-space:nowrap;transition:opacity var(--duration-fast) var(--ease-ui)}
-.cert-item__link:hover{opacity:.7}
+/* sections/certificates.css — PGR News 2-Column Interactive Archive */
+
+.certs__layout {
+  width: 100%;
+  max-width: var(--section-container-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ═══ HEADER & FILTER TABS (PGR NEWS STYLE) ═══ */
+.certs__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.certs__tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.certs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: var(--size-caption);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--duration-fast) var(--ease-ui), border-color var(--duration-fast) var(--ease-ui);
+}
+
+.certs__tab span {
+  font-family: monospace;
+  font-size: 9.5px;
+  opacity: 0.7;
+}
+
+.certs__tab:hover {
+  color: var(--color-text-primary);
+}
+
+.certs__tab.is-active {
+  color: #ffffff;
+  border-bottom-color: var(--color-accent);
+}
+
+.certs__tab.is-active span {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+/* ═══ 2-COLUMN PGR NEWS LAYOUT ═══ */
+.certs__news {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* Left Column: Featured Certificate Preview */
+.certs__preview-wrap {
+  position: relative;
+}
+
+.certs__preview-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.certs__preview-wrap::after {
+  content: "+ + + +";
+  position: absolute;
+  top: -15px;
+  right: 4px;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.36);
+  pointer-events: none;
+}
+
+.certs__preview {
+  background: #0d0e11;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transition: opacity 150ms var(--ease-ui), transform 180ms var(--ease-ui);
+}
+
+.certs__preview.is-swapping {
+  opacity: 0.25;
+  transform: translateY(4px);
+}
+
+.certs__preview-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #090a0d;
+  overflow: hidden;
+}
+
+.certs__preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #090a0d;
+  display: block;
+}
+
+.certs__preview.is-fallback .certs__preview-img {
+  display: none;
+}
+
+/* PGR Tactical Credential Fallback Card (shown until user drops images in img/certs/) */
+.certs__fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background:
+    radial-gradient(ellipse 80% 70% at 78% 25%, rgba(209, 50, 57, 0.18) 0%, transparent 62%),
+    linear-gradient(145deg, #121318 0%, #090a0d 100%);
+  overflow: hidden;
+}
+
+.certs__preview.is-fallback .certs__fallback {
+  display: flex;
+}
+
+.certs__fallback-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.certs__fallback-watermark {
+  position: absolute;
+  right: 18px;
+  bottom: -10px;
+  font-family: var(--font-display-serif);
+  font-size: clamp(72px, 8vw, 116px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.045);
+  pointer-events: none;
+  user-select: none;
+}
+
+.certs__fallback-top,
+.certs__fallback-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.certs__fallback-code {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.certs__fallback-date,
+.certs__fallback-slot {
+  color: var(--color-text-muted);
+}
+
+.certs__fallback-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-accent);
+  max-width: 90%;
+}
+
+.certs__fallback-issuer {
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.certs__fallback-title {
+  font-family: var(--font-display-serif);
+  font-size: clamp(16px, 1.55vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.certs__fallback-status {
+  padding: 3px 8px;
+  border: 1px solid rgba(209, 50, 57, 0.55);
+  background: rgba(209, 50, 57, 0.12);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Bottom Meta Strip inside Preview Card */
+.certs__preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 14px 18px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-divider);
+}
+
+.certs__preview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.certs__preview-issuer {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.certs__preview-title {
+  font-size: var(--size-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.certs__verify-btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  min-height: 34px;
+  font-size: 10.5px;
+}
+
+/* Right Column: Interactive News List */
+.certs__list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--divider-base);
+  max-height: clamp(320px, 54vh, 490px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.cert-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-bottom: var(--divider-base);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-ui),
+    border-color var(--duration-fast) var(--ease-ui);
+}
+
+.cert-row.is-hidden {
+  display: none;
+}
+
+.cert-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-left-color: rgba(209, 50, 57, 0.55);
+}
+
+.cert-row.is-active {
+  background: rgba(209, 50, 57, 0.08);
+  border-left-color: var(--color-accent);
+}
+
+.cert-row:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+.cert-row__badge {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-divider);
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  transition: border-color var(--duration-fast) var(--ease-ui), color var(--duration-fast) var(--ease-ui);
+}
+
+.cert-row.is-active .cert-row__badge,
+.cert-row:hover .cert-row__badge {
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.cert-row__body {
+  min-width: 0;
+}
+
+.cert-row__title {
+  font-size: var(--size-body);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  line-height: 1.35;
+  transition: color var(--duration-fast) var(--ease-ui);
+}
+
+.cert-row.is-active .cert-row__title,
+.cert-row:hover .cert-row__title {
+  color: var(--color-text-primary);
+}
+
+.cert-row__meta {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-top: 3px;
+}
+
+.cert-row__meta span {
+  color: var(--color-accent);
+  margin: 0 3px;
+}
+
+.cert-row__link {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: color var(--duration-fast) var(--ease-ui), border-color var(--duration-fast) var(--ease-ui);
+}
+
+.cert-row__link:hover {
+  color: var(--color-accent);
+  border-color: rgba(209, 50, 57, 0.55);
+}

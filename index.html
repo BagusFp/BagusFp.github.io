@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/sections/about.css?v=9">
   <link rel="stylesheet" href="css/sections/skills.css?v=9">
   <link rel="stylesheet" href="css/sections/projects.css?v=9">
-  <link rel="stylesheet" href="css/sections/certificates.css?v=8">
+  <link rel="stylesheet" href="css/sections/certificates.css?v=9">
   <link rel="stylesheet" href="css/sections/experience.css?v=8">
   <link rel="stylesheet" href="css/sections/contact.css?v=9">
   <link rel="stylesheet" href="css/responsive/layout.css?v=8">
@@ -27,10 +27,10 @@
   <link rel="stylesheet" href="css/responsive/about.css?v=8">
   <link rel="stylesheet" href="css/responsive/skills.css?v=9">
   <link rel="stylesheet" href="css/responsive/projects.css?v=8">
-  <link rel="stylesheet" href="css/responsive/certificates.css?v=8">
+  <link rel="stylesheet" href="css/responsive/certificates.css?v=9">
   <link rel="stylesheet" href="css/responsive/experience.css?v=8">
   <link rel="stylesheet" href="css/responsive/contact.css?v=8">
-  <link rel="stylesheet" href="css/responsive-fix.css?v=12">
+  <link rel="stylesheet" href="css/responsive-fix.css?v=13">
 </head>
 <body class="intro-active">
 
@@ -759,88 +759,202 @@
 
     <!-- ══════════════════════════════════
          05 — CERTIFICATES
-         Gallery composition
+         PGR News 2-Column Interactive Archive
     ═══════════════════════════════════ -->
     <section id="s5" class="section section--certs" data-section="4" aria-label="Certificates">
       <div class="certs__layout">
         <div class="certs__header">
-          <p class="section-kicker">VERIFIED CREDENTIALS</p>
-          <h2 class="section-title">Certificates</h2>
-          <p class="section-body">Credentials from IBM, Google for Education, Generation Girl, and Himasisfo UPN Veteran Yogyakarta.</p>
+          <div>
+            <p class="section-kicker">VERIFIED CREDENTIALS</p>
+            <h2 class="section-title">Certificates</h2>
+          </div>
+          <div class="certs__tabs" role="tablist" aria-label="Filter certificates by issuer">
+            <button type="button" class="certs__tab is-active" data-cert-filter="all" role="tab" aria-selected="true">ALL <span>08</span></button>
+            <button type="button" class="certs__tab" data-cert-filter="ibm" role="tab" aria-selected="false">IBM <span>03</span></button>
+            <button type="button" class="certs__tab" data-cert-filter="google" role="tab" aria-selected="false">GOOGLE <span>02</span></button>
+            <button type="button" class="certs__tab" data-cert-filter="org" role="tab" aria-selected="false">ORG <span>03</span></button>
+          </div>
         </div>
-        <div class="certs__gallery">
-          <article class="cert-item">
-            <div class="cert-item__badge">IBM</div>
-            <div class="cert-item__body">
-              <h3 class="cert-item__title">Unleashing the Power of AI Agents</h3>
-              <p class="cert-item__issuer">IBM</p>
-              <p class="cert-item__date">Oct 2026</p>
+
+        <div class="certs__news">
+          <!-- Left: Large PGR News Preview Panel -->
+          <div class="certs__preview-wrap">
+            <div class="certs__preview is-fallback" id="cert-preview">
+              <div class="certs__preview-stage">
+                <img id="cert-preview-img" class="certs__preview-img" src="" alt="" decoding="async">
+                <div class="certs__fallback" id="cert-fallback" aria-hidden="true">
+                  <div class="certs__fallback-grid"></div>
+                  <span class="certs__fallback-watermark" id="cert-fb-badge">IBM</span>
+                  <div class="certs__fallback-top">
+                    <span class="certs__fallback-code" id="cert-fb-code">CRED // 01</span>
+                    <span class="certs__fallback-date" id="cert-fb-date">OCT 2026</span>
+                  </div>
+                  <div class="certs__fallback-center">
+                    <span class="certs__fallback-issuer" id="cert-fb-issuer">IBM</span>
+                    <h3 class="certs__fallback-title" id="cert-fb-title">Unleashing the Power of AI Agents</h3>
+                  </div>
+                  <div class="certs__fallback-bottom">
+                    <span class="certs__fallback-status">VERIFIED RECORD</span>
+                    <span class="certs__fallback-slot" id="cert-fb-slot">ARCHIVE_01</span>
+                  </div>
+                </div>
+              </div>
+              <div class="certs__preview-bar">
+                <div class="certs__preview-meta">
+                  <span class="certs__preview-issuer" id="cert-preview-issuer">IBM • Oct 2026</span>
+                  <h3 class="certs__preview-title" id="cert-preview-title">Unleashing the Power of AI Agents</h3>
+                </div>
+                <a id="cert-preview-link" href="https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_3825456" target="_blank" rel="noopener noreferrer" class="btn btn--primary certs__verify-btn">VERIFY ↗</a>
+              </div>
             </div>
-            <a href="https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_3825456" target="_blank" rel="noopener" class="cert-item__link" aria-label="Verify Unleashing the Power of AI Agents certificate">VERIFY ↗</a>
-          </article>
-          <article class="cert-item">
-            <div class="cert-item__badge">IBM</div>
-            <div class="cert-item__body">
-              <h3 class="cert-item__title">Classifying Data Using IBM Granite</h3>
-              <p class="cert-item__issuer">IBM</p>
-              <p class="cert-item__date">Oct 2026</p>
-            </div>
-            <a href="https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_4058910" target="_blank" rel="noopener" class="cert-item__link" aria-label="Verify Classifying Data Using IBM Granite certificate">VERIFY ↗</a>
-          </article>
-          <article class="cert-item">
-            <div class="cert-item__badge">IBM</div>
-            <div class="cert-item__body">
-              <h3 class="cert-item__title">Getting Started with Data</h3>
-              <p class="cert-item__issuer">IBM</p>
-              <p class="cert-item__date">Oct 2026</p>
-            </div>
-            <a href="https://skills.yourlearning.ibm.com/certificate/PLAN-14F2691E3A32" target="_blank" rel="noopener" class="cert-item__link" aria-label="Verify Getting Started with Data certificate">VERIFY ↗</a>
-          </article>
-          <article class="cert-item">
-            <div class="cert-item__badge">GG</div>
-            <div class="cert-item__body">
-              <h3 class="cert-item__title">AI Training</h3>
-              <p class="cert-item__issuer">Generation Girl</p>
-              <p class="cert-item__date">Oct 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener" class="cert-item__link" aria-label="Verify AI Training certificate">VERIFY ↗</a>
-          </article>
-          <article class="cert-item">
-            <div class="cert-item__badge">GGL</div>
-            <div class="cert-item__body">
-              <h3 class="cert-item__title">Siswa Tersertifikasi Gemini (Universitas)</h3>
-              <p class="cert-item__issuer">Google for Education</p>
-              <p class="cert-item__date">Aug 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener" class="cert-item__link" aria-label="Verify Siswa Tersertifikasi Gemini (Universitas) certificate">VERIFY ↗</a>
-          </article>
-          <article class="cert-item">
-            <div class="cert-item__badge">GGL</div>
-            <div class="cert-item__body">
-              <h3 class="cert-item__title">Gemini Academy for Higher Education Training and Certification</h3>
-              <p class="cert-item__issuer">Google for Education</p>
-              <p class="cert-item__date">Aug 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener" class="cert-item__link" aria-label="Verify Gemini Academy for Higher Education Training and Certification certificate">VERIFY ↗</a>
-          </article>
-          <article class="cert-item">
-            <div class="cert-item__badge">HIM</div>
-            <div class="cert-item__body">
-              <h3 class="cert-item__title">Sertifikat Penghargaan Staff Logistik FOKS ORCA 2025</h3>
-              <p class="cert-item__issuer">Himasisfo UPN Veteran Yogyakarta</p>
-              <p class="cert-item__date">Jan 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener" class="cert-item__link" aria-label="Verify Sertifikat Penghargaan Staff Logistik FOKS ORCA 2025 certificate">VERIFY ↗</a>
-          </article>
-          <article class="cert-item">
-            <div class="cert-item__badge">HIM</div>
-            <div class="cert-item__body">
-              <h3 class="cert-item__title">Sertifikat Penghargaan Staff Logistic &amp; Venue PKKBN-SI 2025</h3>
-              <p class="cert-item__issuer">Himasisfo UPN Veteran Yogyakarta</p>
-              <p class="cert-item__date">Aug 2025</p>
-            </div>
-            <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener" class="cert-item__link" aria-label="Verify Sertifikat Penghargaan Staff Logistic &amp; Venue PKKBN-SI 2025 certificate">VERIFY ↗</a>
-          </article>
+          </div>
+
+          <!-- Right: Interactive PGR News List -->
+          <div class="certs__list" id="certs-list" role="list">
+            <article class="cert-row is-active" role="listitem" tabindex="0"
+              data-category="ibm"
+              data-code="CRED // 01"
+              data-slot="ARCHIVE_01"
+              data-badge="IBM"
+              data-title="Unleashing the Power of AI Agents"
+              data-issuer="IBM"
+              data-date="Oct 2026"
+              data-img="img/certs/cert-01.jpg"
+              data-url="https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_3825456">
+              <span class="cert-row__badge">IBM</span>
+              <div class="cert-row__body">
+                <h3 class="cert-row__title">Unleashing the Power of AI Agents</h3>
+                <p class="cert-row__meta">IBM <span>•</span> Oct 2026</p>
+              </div>
+              <a href="https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_3825456" target="_blank" rel="noopener noreferrer" class="cert-row__link" aria-label="Verify Unleashing the Power of AI Agents certificate">↗</a>
+            </article>
+
+            <article class="cert-row" role="listitem" tabindex="0"
+              data-category="ibm"
+              data-code="CRED // 02"
+              data-slot="ARCHIVE_02"
+              data-badge="IBM"
+              data-title="Classifying Data Using IBM Granite"
+              data-issuer="IBM"
+              data-date="Oct 2026"
+              data-img="img/certs/cert-02.jpg"
+              data-url="https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_4058910">
+              <span class="cert-row__badge">IBM</span>
+              <div class="cert-row__body">
+                <h3 class="cert-row__title">Classifying Data Using IBM Granite</h3>
+                <p class="cert-row__meta">IBM <span>•</span> Oct 2026</p>
+              </div>
+              <a href="https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_4058910" target="_blank" rel="noopener noreferrer" class="cert-row__link" aria-label="Verify Classifying Data Using IBM Granite certificate">↗</a>
+            </article>
+
+            <article class="cert-row" role="listitem" tabindex="0"
+              data-category="ibm"
+              data-code="CRED // 03"
+              data-slot="ARCHIVE_03"
+              data-badge="IBM"
+              data-title="Getting Started with Data"
+              data-issuer="IBM"
+              data-date="Oct 2026"
+              data-img="img/certs/cert-03.jpg"
+              data-url="https://skills.yourlearning.ibm.com/certificate/PLAN-14F2691E3A32">
+              <span class="cert-row__badge">IBM</span>
+              <div class="cert-row__body">
+                <h3 class="cert-row__title">Getting Started with Data</h3>
+                <p class="cert-row__meta">IBM <span>•</span> Oct 2026</p>
+              </div>
+              <a href="https://skills.yourlearning.ibm.com/certificate/PLAN-14F2691E3A32" target="_blank" rel="noopener noreferrer" class="cert-row__link" aria-label="Verify Getting Started with Data certificate">↗</a>
+            </article>
+
+            <article class="cert-row" role="listitem" tabindex="0"
+              data-category="org"
+              data-code="CRED // 04"
+              data-slot="ARCHIVE_04"
+              data-badge="GG"
+              data-title="AI Training"
+              data-issuer="Generation Girl"
+              data-date="Oct 2026"
+              data-img="img/certs/cert-04.jpg"
+              data-url="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/">
+              <span class="cert-row__badge">GG</span>
+              <div class="cert-row__body">
+                <h3 class="cert-row__title">AI Training</h3>
+                <p class="cert-row__meta">Generation Girl <span>•</span> Oct 2026</p>
+              </div>
+              <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-row__link" aria-label="Verify AI Training certificate">↗</a>
+            </article>
+
+            <article class="cert-row" role="listitem" tabindex="0"
+              data-category="google"
+              data-code="CRED // 05"
+              data-slot="ARCHIVE_05"
+              data-badge="GGL"
+              data-title="Siswa Tersertifikasi Gemini (Universitas)"
+              data-issuer="Google for Education"
+              data-date="Aug 2026"
+              data-img="img/certs/cert-05.jpg"
+              data-url="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/">
+              <span class="cert-row__badge">GGL</span>
+              <div class="cert-row__body">
+                <h3 class="cert-row__title">Siswa Tersertifikasi Gemini (Universitas)</h3>
+                <p class="cert-row__meta">Google for Education <span>•</span> Aug 2026</p>
+              </div>
+              <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-row__link" aria-label="Verify Siswa Tersertifikasi Gemini certificate">↗</a>
+            </article>
+
+            <article class="cert-row" role="listitem" tabindex="0"
+              data-category="google"
+              data-code="CRED // 06"
+              data-slot="ARCHIVE_06"
+              data-badge="GGL"
+              data-title="Gemini Academy for Higher Education Training and Certification"
+              data-issuer="Google for Education"
+              data-date="Aug 2026"
+              data-img="img/certs/cert-06.jpg"
+              data-url="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/">
+              <span class="cert-row__badge">GGL</span>
+              <div class="cert-row__body">
+                <h3 class="cert-row__title">Gemini Academy for Higher Education Training and Certification</h3>
+                <p class="cert-row__meta">Google for Education <span>•</span> Aug 2026</p>
+              </div>
+              <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-row__link" aria-label="Verify Gemini Academy certificate">↗</a>
+            </article>
+
+            <article class="cert-row" role="listitem" tabindex="0"
+              data-category="org"
+              data-code="CRED // 07"
+              data-slot="ARCHIVE_07"
+              data-badge="HIM"
+              data-title="Sertifikat Penghargaan Staff Logistik FOKS ORCA 2025"
+              data-issuer="Himasisfo UPN Veteran Yogyakarta"
+              data-date="Jan 2026"
+              data-img="img/certs/cert-07.jpg"
+              data-url="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/">
+              <span class="cert-row__badge">HIM</span>
+              <div class="cert-row__body">
+                <h3 class="cert-row__title">Sertifikat Penghargaan Staff Logistik FOKS ORCA 2025</h3>
+                <p class="cert-row__meta">Himasisfo UPN Veteran Yogyakarta <span>•</span> Jan 2026</p>
+              </div>
+              <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-row__link" aria-label="Verify Staff Logistik FOKS ORCA certificate">↗</a>
+            </article>
+
+            <article class="cert-row" role="listitem" tabindex="0"
+              data-category="org"
+              data-code="CRED // 08"
+              data-slot="ARCHIVE_08"
+              data-badge="HIM"
+              data-title="Sertifikat Penghargaan Staff Logistic & Venue PKKBN-SI 2025"
+              data-issuer="Himasisfo UPN Veteran Yogyakarta"
+              data-date="Aug 2025"
+              data-img="img/certs/cert-08.jpg"
+              data-url="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/">
+              <span class="cert-row__badge">HIM</span>
+              <div class="cert-row__body">
+                <h3 class="cert-row__title">Sertifikat Penghargaan Staff Logistic &amp; Venue PKKBN-SI 2025</h3>
+                <p class="cert-row__meta">Himasisfo UPN Veteran Yogyakarta <span>•</span> Aug 2025</p>
+              </div>
+              <a href="https://www.linkedin.com/in/bagus-fajjar-pambudi/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-row__link" aria-label="Verify Staff Logistic PKKBN-SI certificate">↗</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -963,6 +1077,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=14"></script>
+  <script type="module" src="js/main.js?v=15"></script>
 </body>
 </html>
