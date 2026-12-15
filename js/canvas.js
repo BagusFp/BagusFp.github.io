@@ -1,7 +1,12 @@
 let isSkillsActive = false;
+let externalScrollY = null;
 
 export function setSkillsCanvasActive(active) {
   isSkillsActive = active;
+}
+
+export function setCanvasSectionIndex(index) {
+  externalScrollY = index * window.innerHeight;
 }
 
 export function initCanvasBg() {
@@ -210,6 +215,8 @@ export function initCanvasBg() {
 
     const dtScale = lastFrameTime ? Math.min((time - lastFrameTime) / 16.667, 3) : 1;
     lastFrameTime = time;
+
+    if (externalScrollY !== null) targetScrollY = externalScrollY;
 
     // Smooth linear interpolation for interaction states
     const lerp = Math.min(0.04 * dtScale, 0.25);

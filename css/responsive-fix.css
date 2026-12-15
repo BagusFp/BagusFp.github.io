@@ -5,14 +5,14 @@ html, body { overflow-x: hidden; }
 
 .scroll-root {
   height: 100dvh;
-  scroll-snap-type: y proximity;
+  overflow: hidden;
+  touch-action: pan-x;
 }
 
 .section,
 .section--home {
-  height: auto;
+  height: 100dvh;
   min-height: 100dvh;
-  scroll-snap-align: start;
 }
 
 .section:not(.section--home) {
@@ -27,10 +27,31 @@ html, body { overflow-x: hidden; }
   margin-inline: auto;
 }
 
-/* Sidebar labels always fit */
-.sidebar { width: 150px; overflow: visible; }
-.sidebar__name { font-size: 12.5px; letter-spacing: 0.14em; }
-.sidebar__item { padding-inline-start: 18px; }
+/* Sidebar rail & PGR 90deg toggle (desktop slides cleanly -150% -> 0 like pgr.kurogame.net) */
+.sidebar {
+  width: 164px;
+  overflow: visible;
+  padding-block-start: 56px;
+  transform: translateX(-150%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 500ms ease-in-out, opacity 400ms ease-in-out;
+}
+.sidebar.is-open {
+  width: 164px;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.sidebar__name { font-size: 12px; letter-spacing: 0.12em; }
+.sidebar__item { padding-inline-start: 16px; }
+.nav-toggle {
+  z-index: 1200;
+  top: calc(var(--sidebar-top-offset) + 10px);
+  left: 26px;
+  width: clamp(32px, 3.8889vh, 42px);
+  height: clamp(19px, 2.3148vh, 25px);
+}
 
 /* Certificates: two columns on wide screens */
 .certs__gallery {
@@ -54,19 +75,45 @@ html, body { overflow-x: hidden; }
   .projects__layout { grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr); }
 }
 
+/* Short desktop / laptop screens (e.g. 1366x768): keep Projects selector clear of bottom HUD */
+@media (min-width: 901px) and (max-height: 820px) {
+  .section:not(.section--home) { padding-top: 94px; padding-bottom: 76px; }
+  .browser-window__content { height: clamp(260px, 42vh, 380px); }
+  .projects__info-panel { min-height: auto; gap: var(--space-3); }
+  .info-panel__body { margin-top: var(--space-2); }
+  .info-panel__specs,
+  .info-panel__tech { margin-top: var(--space-2); margin-bottom: var(--space-2); }
+  .info-panel__actions { margin-top: var(--space-3); }
+  .projects__selector-bar { padding-top: var(--space-3); margin-top: 0; }
+}
+
 @media (max-width: 900px) {
-  .section:not(.section--home) { padding: 96px 28px 72px; }
+  .section:not(.section--home) {
+    padding: 96px 28px 72px;
+    align-items: flex-start;
+  }
   .section--home { padding: 96px 28px 72px; }
-  .sidebar { display: none; }
-  .sidebar.is-open {
+  .home__inner { max-width: 100%; width: 100%; }
+  .sidebar {
     display: flex;
     width: min(300px, 82vw);
     inset-block: 0;
     inset-inline-start: 0;
     max-block-size: none;
-    background: rgba(10, 10, 12, 0.97);
+    background: rgba(8, 9, 9, 0.97);
     padding: 84px 8px 32px;
     justify-content: flex-start;
+    transform: translateX(-150%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 500ms ease-in-out, opacity 350ms ease-in-out;
+  }
+  .sidebar.is-open {
+    display: flex;
+    width: min(300px, 82vw);
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
   }
   .sidebar.is-open .sidebar__name { opacity: 1; font-size: 14px; }
   .about__layout { grid-template-columns: 1fr; gap: 36px; }
@@ -97,11 +144,21 @@ html, body { overflow-x: hidden; }
   .project-selector-nav { flex-wrap: wrap; }
 }
 
-/* Mobile polish: header, cert rows, skill badges */
+/* Mobile polish: header, cert rows, skill badges, PGR mobile 54x58 touch toggle */
 @media (max-width: 900px) {
   .g-header { padding-inline: 76px 20px; }
   .g-header__event, .g-header__line { display: none; }
-  .nav-toggle { z-index: 1200; }
+  .nav-toggle {
+    z-index: 1200;
+    top: 12px;
+    left: 10px;
+    width: 54px;
+    height: 58px;
+  }
+  .nav-toggle__icon {
+    width: 27px;
+    height: 24px;
+  }
 }
 @media (max-width: 767px) {
   .certs__gallery { display: grid; grid-template-columns: 1fr; gap: 0; }
@@ -120,6 +177,15 @@ html, body { overflow-x: hidden; }
 }
 .skill-item__header { display: flex; justify-content: space-between; align-items: baseline; }
 .skill-item__badge { opacity: 0.85; }
+
+/* Keep fixed header and bottom HUD cleanly inside global corner brackets */
+@media (min-width: 901px) {
+  .g-header,
+  .g-hud {
+    left: calc(var(--header-offset-top) + 28px);
+    right: calc(var(--header-offset-top) + 28px);
+  }
+}
 
 /* Drawer must sit above its backdrop (overlay var 40 > sidebar var 30) */
 .sidebar { z-index: 1100; }

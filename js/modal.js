@@ -14,14 +14,14 @@ export function initModal() {
   let isOpen = isDesktop();
   let focusHandler = null;
 
-  if (isOpen) {
-    sidebar.classList.add('is-open');
-    toggle.classList.remove('is-active');
-    toggle.setAttribute('aria-expanded', 'true');
-    sidebar.setAttribute('aria-hidden', 'false');
-  } else {
-    toggle.classList.add('is-active');
+  function syncToggleUi() {
+    toggle.classList.toggle('is-active', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    sidebar.setAttribute('aria-hidden', String(!isOpen));
   }
+
+  sidebar.classList.toggle('is-open', isOpen);
+  syncToggleUi();
 
   const open = () => {
     isOpen = true;
@@ -30,37 +30,56 @@ export function initModal() {
       backdrop?.classList.add('is-open');
       focusHandler = trapFocus(sidebar, toggle);
     }
-    toggle.classList.remove('is-active');
-    toggle.setAttribute('aria-expanded', 'true');
-    sidebar.setAttribute('aria-hidden', 'false');
+    syncToggleUi();
   };
 
-  const close = () => {
+  const close = (restoreFocus = false) => {
     isOpen = false;
+    if (sidebar.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
     sidebar.classList.remove('is-open');
     backdrop?.classList.remove('is-open');
-    toggle.classList.add('is-active');
-    toggle.setAttribute('aria-expanded', 'false');
-    sidebar.setAttribute('aria-hidden', 'true');
+    syncToggleUi();
     if (focusHandler) {
       sidebar.removeEventListener('keydown', focusHandler);
       focusHandler = null;
     }
-    toggle.focus();
+    if (restoreFocus) toggle.focus();
   };
 
-  toggle.addEventListener('click', () => isOpen ? close() : open());
-  closeBtn?.addEventListener('click', close);
-  backdrop?.addEventListener('click', close);
+  toggle.addEventListener('click', () => (isOpen ? close(false) : open()));
+  closeBtn?.addEventListener('click', () => close(false));
+  backdrop?.addEventListener('click', () => close(false));
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && isOpen && !isDesktop()) close();
+    if (e.key === 'Escape' && isOpen && !isDesktop()) close(true);
   });
 
-  // Close on nav item click
+  // Close drawer on nav item click on mobile/tablet
   sidebar.querySelectorAll('.sidebar__item').forEach(item => {
-    item.addEventListener('click', () => { if (isOpen && !isDesktop()) close(); });
+    item.addEventListener('click', () => {
+      if (isOpen && !isDesktop()) close(false);
+    });
   });
+
+  // Keep drawer state consistent when crossing desktop/mobile breakpoint
+  let wasDesktop = isDesktop();
+  window.addEventListener('resize', () => {
+    const nowDesktop = isDesktop();
+    if (nowDesktop === wasDesktop) return;
+    wasDesktop = nowDesktop;
+    if (nowDesktop) {
+      backdrop?.classList.remove('is-open');
+      if (focusHandler) {
+        sidebar.removeEventListener('keydown', focusHandler);
+        focusHandler = null;
+      }
+      open();
+    } else {
+      close(false);
+    }
+  }, { passive: true });
 }
 
 function trapFocus(container, trigger) {

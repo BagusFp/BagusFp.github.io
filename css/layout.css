@@ -1,28 +1,45 @@
 /* layout.css — global application layout */
 
-/* SCROLL ROOT */
+/* SCROLL ROOT & FULLPAGE TRACK (PGR 600ms ease lock) */
 .scroll-root {
   position: relative;
   z-index: 1;
   height: 100vh;
-  overflow-y: scroll;
-  scroll-snap-type: y mandatory;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: pan-x;
 }
-.scroll-root::-webkit-scrollbar {
-  display: none;
+.scroll-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 600ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-track {
+    transition: none;
+  }
 }
 
 /* SECTION BASE */
 .section {
   height: 100vh;
-  min-height: 100vh;
+  height: 100dvh;
+  min-height: 100dvh;
   position: relative;
-  scroll-snap-align: start;
   display: flex;
   align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   border-bottom: var(--divider-base);
+}
+.section::-webkit-scrollbar {
+  display: none;
 }
 .section:last-child {
   border-bottom: none;
@@ -173,34 +190,29 @@
   transition: opacity 120ms ease;
 }
 
-/* NAV TOGGLE */
+/* NAV TOGGLE (PGR exact 44x25 SVG, 90deg clockwise rotate when collapsed) */
 .nav-toggle {
   position: fixed;
-  top: calc(45vh - 180px);
-  left: var(--nav-toggle-left-offset);
-  width: 24px;
-  height: 20px;
-  z-index: 102;
+  top: calc(var(--sidebar-top-offset) + 8px);
+  left: 26px;
+  width: clamp(32px, 3.8889vh, 42px);
+  height: clamp(19px, 2.3148vh, 25px);
+  z-index: 1200;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 2px 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--color-text-primary);
 }
-.nav-toggle__bar {
-  display: block;
+.nav-toggle__icon {
   width: 100%;
-  height: 2px;
-  background: var(--color-text-primary);
-  transition: transform 220ms var(--ease-ui), opacity 220ms var(--ease-ui);
+  height: 100%;
+  display: block;
+  transform: rotate(90deg);
+  transition: transform 500ms ease-out;
 }
-.nav-toggle.is-active .nav-toggle__bar:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.nav-toggle.is-active .nav-toggle__bar:nth-child(2) {
-  opacity: 0;
-}
-.nav-toggle.is-active .nav-toggle__bar:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+.nav-toggle.is-active .nav-toggle__icon {
+  transform: rotate(0deg);
 }
 
 /* SIDEBAR */

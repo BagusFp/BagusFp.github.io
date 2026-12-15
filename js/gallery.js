@@ -77,6 +77,8 @@ export function initProjects() {
   const items = document.querySelectorAll('.selector-item');
   const iframe = document.getElementById('p-iframe');
   const fallback = document.getElementById('p-fallback');
+  const browserContent = document.querySelector('.browser-window__content');
+  const iframeGuard = document.getElementById('p-iframe-guard');
   const showcase = document.querySelector('.projects__showcase');
   const infoPanel = document.querySelector('.projects__info-panel');
   const secProjects = document.getElementById('s4');
@@ -84,91 +86,125 @@ export function initProjects() {
   if (!items.length) return;
 
   let loaded = false;
+  let swapTimer = null;
 
-  function loadProject(idx) {
+  // Prevent cross-origin iframe from trapping page wheel scrolling until user clicks preview
+  function setIframeInteractive(active) {
+    if (!browserContent) return;
+    browserContent.classList.toggle('is-interactive', active);
+  }
+
+  iframeGuard?.addEventListener('click', () => setIframeInteractive(true));
+  browserContent?.addEventListener('mouseleave', () => setIframeInteractive(false));
+
+  function applyProject(idx) {
     const data = PROJECT_DATA[idx];
     if (!data) return;
 
-      // Hosted projects embed live in the mini browser; others show fallback
-      if (data.embed && iframe) {
-        iframe.src = data.url;
-        iframe.classList.remove('hidden');
-        fallback.classList.add('hidden');
-        fallback.style.display = 'none';
-      } else {
-        if (iframe) {
-          iframe.classList.add('hidden');
-          iframe.removeAttribute('src');
-        }
-        fallback.classList.remove('hidden');
-        fallback.style.display = '';
+    setIframeInteractive(false);
+
+    // Hosted projects embed live in the mini browser; others show fallback
+    if (data.embed && iframe) {
+      iframe.src = data.url;
+      iframe.classList.remove('hidden');
+      fallback.classList.add('hidden');
+      fallback.style.display = 'none';
+      iframeGuard?.classList.remove('hidden');
+    } else {
+      if (iframe) {
+        iframe.classList.add('hidden');
+        iframe.removeAttribute('src');
       }
-      const decorEl2 = fallback.querySelector('.fallback-decor');
-      if (decorEl2) decorEl2.textContent = "SYSTEM: ONLINE";
-      const statusEl = document.getElementById('p-status-indicator');
-      if (statusEl) {
-        statusEl.textContent = "READY FOR CONNECTION";
-        statusEl.className = "fallback-status";
-      }
-      const fTitle2 = document.getElementById('p-fallback-title');
-      if (fTitle2) fTitle2.textContent = data.fallbackTitle;
-      const fDesc2 = document.getElementById('p-fallback-desc');
-      if (fDesc2) fDesc2.textContent = data.fallbackDesc;
-
-      setTimeout(() => {
-        // Update domain/URL address bar
-        const domain = data.url.replace('https://', '').replace(/\/$/, '');
-        const urlEl = document.getElementById('p-url-display');
-        if (urlEl) urlEl.textContent = domain;
-
-        // Update Info Panel
-        const missionEl = document.getElementById('p-mission-num');
-        const titleEl = document.getElementById('p-title');
-        const catEl = document.getElementById('p-category');
-        const descEl = document.getElementById('p-desc');
-        const tagsEl = document.getElementById('p-tags');
-        const liveEl = document.getElementById('p-link-live');
-        const githubEl = document.getElementById('p-link-github');
-
-        if (missionEl) missionEl.textContent = data.num;
-        if (titleEl) titleEl.textContent = data.title;
-        if (catEl) catEl.textContent = data.category;
-        if (descEl) descEl.textContent = data.desc;
-
-        if (tagsEl) {
-          tagsEl.innerHTML = '';
-          data.tags.forEach(tag => {
-            const span = document.createElement('span');
-            span.className = 'tag';
-            span.textContent = tag;
-            tagsEl.appendChild(span);
-          });
-        }
-
-        if (liveEl) liveEl.href = data.url;
-        if (githubEl) githubEl.href = data.github;
-
-        // Fade back in
-        showcase?.classList.remove('projects-fade-out');
-        infoPanel?.classList.remove('projects-fade-out');
-      }, 400);
-  }
-
-  // Monitor Projects Section active state to auto-trigger the first load
-  if (secProjects) {
-    // If it starts active
-    if (secProjects.classList.contains('is-active') && !loaded) {
-      loaded = true;
-      loadProject(0);
+      iframeGuard?.classList.add('hidden');
+      fallback.classList.remove('hidden');
+      fallback.style.display = '';
     }
 
-    // Observe class mutation
+    const decorEl2 = fallback.querySelector('.fallback-decor');
+    if (decorEl2) decorEl2.textContent = "ARCHIVE // EXTERNAL";
+    const statusEl = document.getElementById('p-status-indicator');
+    if (statusEl) {
+      statusEl.textContent = "USE LINKS ON RIGHT PANEL";
+      statusEl.className = "fallback-status";
+    }
+    const fTitle2 = document.getElementById('p-fallback-title');
+    if (fTitle2) fTitle2.textContent = data.fallbackTitle;
+    const fDesc2 = document.getElementById('p-fallback-desc');
+    if (fDesc2) fDesc2.textContent = data.fallbackDesc;
+
+    // Update domain/URL address bar
+    const domain = data.url.replace('https://', '').replace(/\/$/, '');
+    const urlEl = document.getElementById('p-url-display');
+    if (urlEl) {
+      urlEl.textContent = domain;
+      urlEl.title = data.url;
+    }
+
+    // Update Info Panel
+    const missionEl = document.getElementById('p-mission-num');
+    const titleEl = document.getElementById('p-title');
+    const catEl = document.getElementById('p-category');
+    const descEl = document.getElementById('p-desc');
+    const tagsEl = document.getElementById('p-tags');
+    const liveEl = document.getElementById('p-link-live');
+    const githubEl = document.getElementById('p-link-github');
+
+    if (missionEl) missionEl.textContent = data.num;
+    if (titleEl) titleEl.textContent = data.title;
+    if (catEl) catEl.textContent = data.category;
+    if (descEl) descEl.textContent = data.desc;
+
+    if (tagsEl) {
+      tagsEl.innerHTML = '';
+      data.tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.className = 'tag';
+        span.textContent = tag;
+        tagsEl.appendChild(span);
+      });
+    }
+
+    if (liveEl) liveEl.href = data.url;
+    if (githubEl) githubEl.href = data.github;
+
+    showcase?.classList.remove('projects-fade-out');
+    infoPanel?.classList.remove('projects-fade-out');
+  }
+
+  function loadProject(idx, animate = false) {
+    if (swapTimer) {
+      clearTimeout(swapTimer);
+      swapTimer = null;
+    }
+    if (!animate) {
+      applyProject(idx);
+      return;
+    }
+    showcase?.classList.add('projects-fade-out');
+    infoPanel?.classList.add('projects-fade-out');
+    swapTimer = setTimeout(() => {
+      applyProject(idx);
+      swapTimer = null;
+    }, 120);
+  }
+
+  // Monitor Projects Section active state to auto-trigger the first load & reset scroll lock when leaving
+  if (secProjects) {
+    if (secProjects.classList.contains('is-active') && !loaded) {
+      loaded = true;
+      loadProject(0, false);
+    }
+
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.attributeName === 'class') {
-          if (secProjects.classList.contains('is-active') && !loaded) {
-            loaded = true;
-            loadProject(0);
+          if (secProjects.classList.contains('is-active')) {
+            if (!loaded) {
+              loaded = true;
+              loadProject(0, false);
+            }
+          } else {
+            setIframeInteractive(false);
           }
         }
       });
@@ -187,7 +223,7 @@ export function initProjects() {
       items.forEach(i => i.classList.remove('selector-item--active'));
       btn.classList.add('selector-item--active');
 
-      loadProject(idx);
+      loadProject(idx, true);
     });
   });
 }

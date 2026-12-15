@@ -252,13 +252,15 @@ function initActivityLog() {
       entryEl.classList.add('visible');
     }, 50);
 
-    // Keep only last 3
-    while (logList.children.length > 3) {
-      const first = logList.firstElementChild;
-      if (first) {
-        first.classList.remove('visible');
+    // Keep only last 3 active entries (avoid infinite while-loop while async remove is pending)
+    const activeEntries = Array.from(logList.children).filter(el => !el.dataset.removing);
+    while (activeEntries.length > 3) {
+      const oldest = activeEntries.shift();
+      if (oldest) {
+        oldest.dataset.removing = '1';
+        oldest.classList.remove('visible');
         setTimeout(() => {
-          first.remove();
+          oldest.remove();
         }, 300);
       }
     }

@@ -1,8 +1,8 @@
-import { initScroll } from './scroll.js';
-import { initModal  } from './modal.js?v=2';
-import { initProjects } from './gallery.js?v=4';
-import { initAnimation } from './animation.js?v=2';
-import { initCanvasBg } from './canvas.js';
+import { initScroll } from './scroll.js?v=3';
+import { initModal  } from './modal.js?v=3';
+import { initProjects } from './gallery.js?v=5';
+import { initAnimation } from './animation.js?v=3';
+import { initCanvasBg } from './canvas.js?v=3';
 import { initSkillsMatrix } from './skills-matrix.js';
 
 document.addEventListener('DOMContentLoaded', () => {
