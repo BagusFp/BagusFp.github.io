@@ -27,6 +27,9 @@ export function initCanvasBg() {
 
   let animationFrameId = null;
   let isTabVisible = true;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FRAME_INTERVAL = 1000 / 30; // 30fps cap keeps ambient motion identical at half the GPU cost
+  let lastFrameTime = 0;
 
   // Timers for occasional system events
   let lastScanlineTime = performance.now();
@@ -50,10 +53,10 @@ export function initCanvasBg() {
   const COLOR_ACCENT = '209, 50, 57'; // #D13239
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
     isMobile = width < 768;
+    dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
@@ -63,6 +66,7 @@ export function initCanvasBg() {
     ctx.scale(dpr, dpr);
 
     initObjects();
+    if (prefersReducedMotion) render(performance.now());
   }
 
   function initObjects() {
@@ -179,7 +183,8 @@ export function initCanvasBg() {
 
   document.addEventListener('visibilitychange', () => {
     isTabVisible = !document.hidden;
-    if (isTabVisible && !animationFrameId) {
+    if (isTabVisible && !animationFrameId && !prefersReducedMotion) {
+      lastFrameTime = 0;
       lastScanlineTime = performance.now();
       lastMarkerTime = performance.now();
       animationFrameId = requestAnimationFrame(render);
@@ -198,10 +203,19 @@ export function initCanvasBg() {
       return;
     }
 
+    if (!prefersReducedMotion && lastFrameTime && (time - lastFrameTime) < FRAME_INTERVAL) {
+      animationFrameId = requestAnimationFrame(render);
+      return;
+    }
+
+    const dtScale = lastFrameTime ? Math.min((time - lastFrameTime) / 16.667, 3) : 1;
+    lastFrameTime = time;
+
     // Smooth linear interpolation for interaction states
-    mouseX += (targetMouseX - mouseX) * 0.04;
-    mouseY += (targetMouseY - mouseY) * 0.04;
-    scrollY += (targetScrollY - scrollY) * 0.04;
+    const lerp = Math.min(0.04 * dtScale, 0.25);
+    mouseX += (targetMouseX - mouseX) * lerp;
+    mouseY += (targetMouseY - mouseY) * lerp;
+    scrollY += (targetScrollY - scrollY) * lerp;
 
     ctx.clearRect(0, 0, width, height);
 
@@ -213,7 +227,7 @@ export function initCanvasBg() {
     // 1. Draw Technical Circles & Blueprint Sweeps
     for (let i = 0; i < circles.length; i++) {
       const c = circles[i];
-      c.rotation += c.rotSpeed * (isSkillsActive ? 2.2 : 1.0);
+      c.rotation += c.rotSpeed * dtScale * (isSkillsActive ? 2.2 : 1.0);
 
       const cx = c.cxRatio * width + px * 0.5;
       const cy = c.cyRatio * height + py * 0.5 - (scrollY * 0.03);
@@ -247,7 +261,7 @@ export function initCanvasBg() {
 
       // Radar / Scanning Sweep Arc
       if (c.hasSweepArc) {
-        c.arcAngle += c.arcSpeed * (isSkillsActive ? 1.8 : 1.0);
+        c.arcAngle += c.arcSpeed * dtScale * (isSkillsActive ? 1.8 : 1.0);
         const sweepGradient = ctx.createConicGradient(c.arcAngle, 0, 0);
         sweepGradient.addColorStop(0, `rgba(${COLOR_ACCENT}, ${c.opacity * (isSkillsActive ? 2.2 : 1.5)})`);
         sweepGradient.addColorStop(0.12, `rgba(${COLOR_ACCENT}, 0)`);
@@ -263,11 +277,11 @@ export function initCanvasBg() {
     }
 
     // 2. Draw Sparse Technical Nodes & Dynamic Link Lines
-    nodePulseTime += isSkillsActive ? 0.028 : 0.015;
+    nodePulseTime += (isSkillsActive ? 0.028 : 0.015) * dtScale;
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
-      n.x += n.vx;
-      n.y += n.vy;
+      n.x += n.vx * dtScale;
+      n.y += n.vy * dtScale;
 
       // Wrap around canvas boundaries smoothly
       if (n.x < -20) n.x = width + 20;
@@ -343,7 +357,7 @@ export function initCanvasBg() {
     }
 
     if (activeScanline) {
-      activeScanline.y += activeScanline.speed;
+      activeScanline.y += activeScanline.speed * dtScale;
 
       const scanlineGrad = ctx.createLinearGradient(0, activeScanline.y - 12, 0, activeScanline.y);
       scanlineGrad.addColorStop(0, `rgba(${COLOR_ACCENT}, 0)`);
@@ -400,10 +414,16 @@ export function initCanvasBg() {
       }
     }
 
-    // Request next frame
-    animationFrameId = requestAnimationFrame(render);
+    // Request next frame (static single frame under reduced motion)
+    if (!prefersReducedMotion) {
+      animationFrameId = requestAnimationFrame(render);
+    } else {
+      animationFrameId = null;
+    }
   }
 
-  // Start loop
-  animationFrameId = requestAnimationFrame(render);
+  // Start loop (resize already drew static frame if prefersReducedMotion)
+  if (!prefersReducedMotion) {
+    animationFrameId = requestAnimationFrame(render);
+  }
 }

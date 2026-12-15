@@ -19,7 +19,7 @@ Every token exists to enforce consistency, not to add visual flair.
 
 Declared as CSS variables in `variables.css`.
 
-  --color-bg              #0B0B0B
+  --color-bg              #080909
   --color-surface         #151515
   --color-surface-raised  #1C1C1C
   --color-divider         rgba(255,255,255,0.08)
@@ -65,8 +65,8 @@ Layout max-width:                1200px
 
 ## 4. Typography
 
-Font: 'Inter', sans-serif — imported with display=swap.
-One font family. Weight and size create all hierarchy.
+Font: 'Inter', sans-serif (UI & body) + 'Cinzel', Georgia, serif (fixed section display headers only) — imported with display=swap.
+Maximum two font families. Weight, scale, and serif-vs-sans tension create all hierarchy.
 
   Role            Size                    Weight    Line Height   Tracking
   ─────────────────────────────────────────────────────────────────────────
@@ -155,7 +155,7 @@ Rules:
   Text: var(--color-text-primary)
   Padding: 10px 24px
   Border: none
-  Border-radius: 2px
+  Border-radius: 0px (sharp PGR geometry)
   Hover: opacity 0.85
   Active: opacity 0.70
 

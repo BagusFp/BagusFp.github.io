@@ -33,6 +33,7 @@ export function initScroll() {
   const hSub       = document.getElementById('h-sub');
   const hPage      = document.getElementById('h-page');
   const hudLabel   = document.getElementById('hud-label');
+  const glowElements = document.querySelectorAll('.g-bg__glow[data-glow-section]');
 
   if (!scrollRoot || !sections.length) return;
 
@@ -79,7 +80,6 @@ export function initScroll() {
 
     // Ambient Lighting Zone Active Switch
     const activeSecId = `s${index + 1}`;
-    const glowElements = document.querySelectorAll('.g-bg__glow[data-glow-section]');
     glowElements.forEach(glow => {
       glow.classList.toggle('active', glow.getAttribute('data-glow-section') === activeSecId);
     });

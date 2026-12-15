@@ -180,9 +180,7 @@
     width: min(290px, 82vw);
     max-height: 100vh;
     padding: var(--space-6);
-    background: rgba(15, 15, 15, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(8, 9, 9, 0.96);
     border-right: 1px solid var(--color-divider-strong);
     border-left: none;
     box-shadow: 10px 0 30px rgba(0, 0, 0, 0.7);

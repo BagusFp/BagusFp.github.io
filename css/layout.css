@@ -131,10 +131,11 @@
   text-align: center;
 }
 .g-header__title {
+  font-family: var(--font-display-serif);
   font-size: var(--size-title);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-text-primary);
-  letter-spacing: .08em;
+  letter-spacing: .14em;
   text-transform: uppercase;
   transition: opacity 120ms ease;
 }
@@ -261,6 +262,7 @@
   border-bottom: 1.5px solid var(--color-accent);
   padding-bottom: 2px;
   display: inline-block;
+  transform: translateX(4px);
 }
 .sidebar__num {
   font-size: var(--size-caption);
@@ -277,7 +279,7 @@
   color: var(--color-text-primary);
   opacity: 0;
   white-space: nowrap;
-  transition: opacity 200ms var(--ease-ui);
+  transition: opacity 200ms var(--ease-ui), transform 200ms var(--ease-ui);
 }
 .sidebar.is-open .sidebar__name {
   opacity: 1;
@@ -327,7 +329,7 @@
 .bp-label{position:absolute;font-family:monospace;font-size:8px;color:rgba(255,255,255,0.05);letter-spacing:.10em;text-transform:uppercase}
 .bp-label--1{bottom:40px;left:calc(50% - 590px)}
 .bp-label--2{top:40px;left:calc(50% + 450px)}
-.g-bg__noise{position:absolute;inset:0;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+.g-bg__noise{position:absolute;inset:0;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* LIGHTING SYSTEM — SECTION AMBIENT ZONES */
 .g-bg__lighting {
@@ -467,7 +469,7 @@
 }
 
 .g-bg__vignette{position:absolute;inset:0;background:radial-gradient(circle,transparent 50%,rgba(0,0,0,0.4) 100%);pointer-events:none;z-index:2}
-.g-bg__scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(209,50,57,0.06),transparent);opacity:0;pointer-events:none;z-index:3;animation:scanlineTravel 15s cubic-bezier(0.4,0,0.2,1) infinite}
+.g-bg__scanline{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(209,50,57,0.06),transparent);opacity:0;pointer-events:none;z-index:3;will-change:transform,opacity;animation:scanlineTravel 15s cubic-bezier(0.4,0,0.2,1) infinite}
 
 /* GLOBAL VIEWPORT FRAME */
 .g-frame {

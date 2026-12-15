@@ -281,32 +281,35 @@ function initActivityLog() {
 }
 
 function initParallax() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
+
+  const bgGrid = document.querySelector('.g-bg__grid');
+  const bgBlueprint = document.querySelector('.g-bg__blueprint');
+  const bgLighting = document.querySelector('.g-bg__lighting');
+  const bgWord = document.querySelector('.home__bg-word-wrap');
+
+  let pendingX = 0;
+  let pendingY = 0;
+  let rafId = null;
+
+  function applyParallax() {
+    rafId = null;
+    if (bgGrid) bgGrid.style.transform = `translate3d(${pendingX}px, ${pendingY}px, 0)`;
+    if (bgBlueprint) bgBlueprint.style.transform = `translate3d(${pendingX * 0.6}px, ${pendingY * 0.6}px, 0)`;
+    if (bgLighting) bgLighting.style.transform = `translate3d(${pendingX * 1.5}px, ${pendingY * 1.5}px, 0)`;
+    if (bgWord) bgWord.style.transform = `translate3d(${pendingX * 0.8}px, ${pendingY * 0.8}px, 0)`;
+  }
+
   document.addEventListener('mousemove', (e) => {
-    const x = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2) * 4; // max 4px
-    const y = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2) * 4; // max 4px
-    
-    const bgGrid = document.querySelector('.g-bg__grid');
-    const bgBlueprint = document.querySelector('.g-bg__blueprint');
-    const bgGlows = document.querySelectorAll('.g-bg__glow');
-    const bgWord = document.querySelector('.home__bg-word-wrap');
-    
-    if (bgGrid) {
-      bgGrid.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    }
-    if (bgBlueprint) {
-      bgBlueprint.style.transform = `translate3d(${x * 0.6}px, ${y * 0.6}px, 0)`;
-    }
-    const bgLighting = document.querySelector('.g-bg__lighting');
-    if (bgLighting) {
-      bgLighting.style.transform = `translate3d(${x * 1.5}px, ${y * 1.5}px, 0)`;
-    }
-    if (bgWord) {
-      bgWord.style.transform = `translate(-50%, -50%) translate3d(${x * 0.8}px, ${y * 0.8}px, 0)`;
-    }
+    pendingX = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2) * 4;
+    pendingY = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2) * 4;
+    if (!rafId) rafId = requestAnimationFrame(applyParallax);
   }, { passive: true });
 }
 
 function initAboutPhotoParallax() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
+
   const section = document.getElementById('s2');
   const image = document.getElementById('about-photo-img');
   
@@ -325,37 +328,40 @@ function initAboutPhotoParallax() {
   let currentScale = 1.0;
   
   let isActive = false;
+  let rafId = null;
+
+  function startLoop() {
+    if (!rafId) rafId = requestAnimationFrame(animate);
+  }
   
   const onMouseMove = (e) => {
     if (!isActive) return;
     
-    // Normalize coordinates relative to window viewport [-1, 1]
     const normX = (e.clientX / window.innerWidth) * 2 - 1;
     const normY = (e.clientY / window.innerHeight) * 2 - 1;
     
-    // Map normalized coordinates to 2.5D rotation and translation limits
-    targetRotateX = -normY * 4;   // Max ±4°
-    targetRotateY = normX * 6;    // Max ±6°
-    targetTranslateX = normX * 12; // Max ±12px
-    targetTranslateY = normY * 8;  // Max ±8px
-    targetScale = 1.05;            // Scale active
+    targetRotateX = -normY * 4;
+    targetRotateY = normX * 6;
+    targetTranslateX = normX * 12;
+    targetTranslateY = normY * 8;
+    targetScale = 1.05;
+    startLoop();
   };
   
-  // Set up intersection observer to detect when About section is in viewport
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         isActive = true;
-        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mousemove', onMouseMove, { passive: true });
       } else {
         isActive = false;
         window.removeEventListener('mousemove', onMouseMove);
-        // Smoothly reset back to neutral values
         targetRotateX = 0;
         targetRotateY = 0;
         targetTranslateX = 0;
         targetTranslateY = 0;
         targetScale = 1.0;
+        startLoop();
       }
     });
   }, { threshold: 0.1 });
@@ -363,20 +369,34 @@ function initAboutPhotoParallax() {
   observer.observe(section);
   
   function animate() {
-    // Smooth linear interpolation (easing factor 0.08)
+    rafId = null;
     currentRotateX += (targetRotateX - currentRotateX) * 0.08;
     currentRotateY += (targetRotateY - currentRotateY) * 0.08;
     currentTranslateX += (targetTranslateX - currentTranslateX) * 0.08;
     currentTranslateY += (targetTranslateY - currentTranslateY) * 0.08;
     currentScale += (targetScale - currentScale) * 0.08;
+
+    const settled =
+      Math.abs(targetRotateX - currentRotateX) < 0.005 &&
+      Math.abs(targetRotateY - currentRotateY) < 0.005 &&
+      Math.abs(targetTranslateX - currentTranslateX) < 0.01 &&
+      Math.abs(targetTranslateY - currentTranslateY) < 0.01 &&
+      Math.abs(targetScale - currentScale) < 0.0005;
+
+    if (settled) {
+      currentRotateX = targetRotateX;
+      currentRotateY = targetRotateY;
+      currentTranslateX = targetTranslateX;
+      currentTranslateY = targetTranslateY;
+      currentScale = targetScale;
+    }
     
-    // Combine 3D perspective transforms into a single declaration
     image.style.transform = `perspective(1200px) rotateX(${currentRotateX}deg) rotateY(${currentRotateY}deg) translate3d(${currentTranslateX}px, ${currentTranslateY}px, 0) scale(${currentScale})`;
     
-    requestAnimationFrame(animate);
+    if (!settled) {
+      rafId = requestAnimationFrame(animate);
+    }
   }
-  
-  animate();
 }
 
 export function initAnimation() {

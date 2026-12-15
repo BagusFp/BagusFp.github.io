@@ -1,6 +1,6 @@
 :root {
   /* 1. Color System */
-  --color-bg: #0B0B0B;
+  --color-bg: #080909;
   --color-surface: #151515;
   --color-surface-raised: #1C1C1C;
   --color-divider: rgba(255, 255, 255, 0.15);
@@ -29,6 +29,7 @@
 
   /* 3. Typography System */
   --font-family: 'Inter', sans-serif;
+  --font-display-serif: 'Cinzel', Georgia, serif;
   
   /* Typography Sizes */
   --size-display: clamp(44px, 8vw, 80px);
@@ -83,8 +84,8 @@
   --bp-wide: 1280px;
 
   /* 8. Layer Hierarchy */
-  --border-radius: 4px;
-  --border-radius-sm: 2px;
+  --border-radius: 0px;
+  --border-radius-sm: 0px;
   --gap-grid: var(--space-8);
   --photo-width: 310px;
   --photo-max-height: 400px;
