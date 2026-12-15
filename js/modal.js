@@ -10,7 +10,7 @@ export function initModal() {
 
   if (!toggle || !sidebar) return;
 
-  const isDesktop = () => window.innerWidth >= 1024;
+  const isDesktop = () => window.innerWidth > 900;
   let isOpen = isDesktop();
   let focusHandler = null;
 
