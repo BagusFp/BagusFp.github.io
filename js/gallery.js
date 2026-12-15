@@ -9,6 +9,7 @@ const PROJECT_DATA = [
     category: "Web App — Anime Streaming",
     desc: "Personal anime streaming web app built with Next.js and TypeScript, deployed on Vercel. Features ongoing and completed catalogs, episode pages, and video playback with multiple stream sources and Indonesian subtitles.",
     url: "https://antiravity.vercel.app/",
+    embed: true,
     github: "https://github.com/BagusFp/Antiravity",
     tags: ["Next.js", "TypeScript", "Vercel", "REST API"],
     fallbackTitle: "MYANIMEGW",
@@ -20,6 +21,7 @@ const PROJECT_DATA = [
     category: "Web App — Music Streaming",
     desc: "Music streaming web app deployed on Vercel, with trending music, search, favorites, listening history, and a personal library.",
     url: "https://mytify-app.vercel.app/",
+    embed: true,
     github: "https://github.com/BagusFp",
     tags: ["Web App", "Vercel", "Music Streaming"],
     fallbackTitle: "MYTIFY",
@@ -87,13 +89,20 @@ export function initProjects() {
     const data = PROJECT_DATA[idx];
     if (!data) return;
 
-      // Show fallback panel (project pages block iframe embedding)
-      if (iframe) {
-        iframe.classList.add('hidden');
-        iframe.removeAttribute('src');
+      // Hosted projects embed live in the mini browser; others show fallback
+      if (data.embed && iframe) {
+        iframe.src = data.url;
+        iframe.classList.remove('hidden');
+        fallback.classList.add('hidden');
+        fallback.style.display = 'none';
+      } else {
+        if (iframe) {
+          iframe.classList.add('hidden');
+          iframe.removeAttribute('src');
+        }
+        fallback.classList.remove('hidden');
+        fallback.style.display = '';
       }
-      fallback.classList.remove('hidden');
-      fallback.style.display = '';
       const decorEl2 = fallback.querySelector('.fallback-decor');
       if (decorEl2) decorEl2.textContent = "SYSTEM: ONLINE";
       const statusEl = document.getElementById('p-status-indicator');
