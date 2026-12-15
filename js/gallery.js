@@ -5,23 +5,47 @@
 const PROJECT_DATA = [
   {
     num: "MSN-001",
-    title: "MYANIMEGW",
-    category: "Anime Streaming Platform",
-    desc: "Cinematic content delivery system optimized for high-bitrate video decoding. Features custom canvas-accelerated video rendering, metadata indexing, and user preference recommendation nodes.",
-    url: "https://antiravity.vercel.app/",
-    github: "#",
-    tags: ["Vue.js", "Pinia", "HLS.js", "PostgreSQL", "TailwindCSS", "Docker"],
-    fallbackTitle: "ANTIRAVITY SYSTEM NODE"
+    title: "MERATRIP",
+    category: "Mobile App — Merapi Ecotourism",
+    desc: "Flutter application for tourism in the Merapi area, with a destination catalog, live weather, trip planner, expense tracker, interactive map with location services, and scheduled notifications. Built with Supabase authentication and offline-first local storage.",
+    url: "https://github.com/BagusFp/project-MobilePrak",
+    github: "https://github.com/BagusFp/project-MobilePrak",
+    tags: ["Flutter", "Dart", "Supabase", "Hive", "SQLite"],
+    fallbackTitle: "MERATRIP",
+    fallbackDesc: "Flutter app for Merapi ecotourism."
   },
   {
     num: "MSN-002",
-    title: "MYTIFY",
-    category: "Music Streaming Platform",
-    desc: "High-fidelity audio streaming client designed for low-latency playback and minimal memory footprints. Features dynamic queueing algorithms, custom audio visualizer node, and seamless offline sync protocols.",
-    url: "https://mytify-app.vercel.app/",
-    github: "#",
-    tags: ["React.js", "Redux Toolkit", "Web Audio API", "Node.js", "Express", "MongoDB"],
-    fallbackTitle: "MYTIFY PLAYBACK TERMINAL"
+    title: "SIMRS",
+    category: "Web System — Hospital Management",
+    desc: "Hospital management information system built with PHP and MariaDB, covering patient admission and cashier workflows, with black-box and white-box testing documented for the software quality assurance course.",
+    url: "https://github.com/BagusFp/Rbpl",
+    github: "https://github.com/BagusFp/Rbpl",
+    tags: ["PHP", "MariaDB", "MySQL", "Black-Box Testing"],
+    fallbackTitle: "SIMRS",
+    fallbackDesc: "Hospital management information system."
+  },
+  {
+    num: "MSN-003",
+    title: "PLTS SOLAR ANALYSIS",
+    category: "Data Analytics — Solar Radiation",
+    desc: "Analysis of consecutive low solar radiation periods across Java using NASA POWER and BMKG data. K-Means clustering identified three radiation zones, and an XGBoost model was honestly evaluated against a monthly climatology baseline for solar power plant storage planning.",
+    url: "https://www.linkedin.com/in/bagus-fajjar-pambudi/details/projects/",
+    github: "https://github.com/BagusFp",
+    tags: ["Python", "XGBoost", "K-Means", "PostgreSQL", "Power BI"],
+    fallbackTitle: "PLTS SOLAR ANALYSIS",
+    fallbackDesc: "Solar radiation analysis for Java."
+  },
+  {
+    num: "MSN-004",
+    title: "WEDPLAN",
+    category: "UX Design — Wedding Planning App",
+    desc: "Budget-based wedding planning app design, from user research and information architecture to wireframes, mockups, and an interactive Figma prototype covering vendor search, booking, and preparation checklists.",
+    url: "https://www.linkedin.com/in/bagus-fajjar-pambudi/details/projects/",
+    github: "https://github.com/BagusFp",
+    tags: ["Figma", "UI/UX Design", "Wireframing", "Prototyping"],
+    fallbackTitle: "WEDPLAN",
+    fallbackDesc: "Wedding planning app design."
   }
 ];
 
@@ -41,60 +65,28 @@ export function initProjects() {
     const data = PROJECT_DATA[idx];
     if (!data) return;
 
-    // Show loading state
-    if (iframe && fallback) {
-      fallback.style.display = ''; // Reset inline display
-      iframe.classList.add('hidden');
-      fallback.classList.remove('hidden');
-
-      const fTitleEl = document.getElementById('p-fallback-title');
-      const fDescEl = document.getElementById('p-fallback-desc');
-      const decorEl = fallback.querySelector('.fallback-decor');
-      const statusIndicator = document.getElementById('p-status-indicator');
-
-      if (fTitleEl) fTitleEl.textContent = "INITIALIZING...";
-      if (fDescEl) fDescEl.textContent = `Establishing link to ${data.title} node...`;
-      if (decorEl) decorEl.textContent = "SYSTEM: CONNECTING";
-      if (statusIndicator) {
-        statusIndicator.textContent = "CONNECTING...";
-        statusIndicator.className = "fallback-status fallback-status--loading";
+      // Show fallback panel (project pages block iframe embedding)
+      if (iframe) {
+        iframe.classList.add('hidden');
+        iframe.removeAttribute('src');
       }
-
-      // Fade out current panel/preview
-      showcase?.classList.add('projects-fade-out');
-      infoPanel?.classList.add('projects-fade-out');
+      fallback.classList.remove('hidden');
+      fallback.style.display = '';
+      const decorEl2 = fallback.querySelector('.fallback-decor');
+      if (decorEl2) decorEl2.textContent = "SYSTEM: ONLINE";
+      const statusEl = document.getElementById('p-status-indicator');
+      if (statusEl) {
+        statusEl.textContent = "READY FOR CONNECTION";
+        statusEl.className = "fallback-status";
+      }
+      const fTitle2 = document.getElementById('p-fallback-title');
+      if (fTitle2) fTitle2.textContent = data.fallbackTitle;
+      const fDesc2 = document.getElementById('p-fallback-desc');
+      if (fDesc2) fDesc2.textContent = data.fallbackDesc;
 
       setTimeout(() => {
-        // Set onload handler BEFORE setting src to avoid race conditions
-        iframe.onload = () => {
-          iframe.classList.remove('hidden');
-          fallback.classList.add('hidden');
-          // Fully remove after fade-out transition (300ms)
-          setTimeout(() => {
-            if (fallback.classList.contains('hidden')) {
-              fallback.style.display = 'none';
-            }
-          }, 300);
-        };
-
-        // Set new URL and load
-        iframe.src = data.url;
-        
-        // Safety timeout
-        setTimeout(() => {
-          if (iframe.src === data.url && fallback.style.display !== 'none') {
-            iframe.classList.remove('hidden');
-            fallback.classList.add('hidden');
-            setTimeout(() => {
-              if (fallback.classList.contains('hidden')) {
-                fallback.style.display = 'none';
-              }
-            }, 300);
-          }
-        }, 3000);
-
         // Update domain/URL address bar
-        const domain = data.url.replace('https://', '').replace('/', '');
+        const domain = data.url.replace('https://', '').replace(/\/$/, '');
         const urlEl = document.getElementById('p-url-display');
         if (urlEl) urlEl.textContent = domain;
 
@@ -128,8 +120,7 @@ export function initProjects() {
         // Fade back in
         showcase?.classList.remove('projects-fade-out');
         infoPanel?.classList.remove('projects-fade-out');
-      }, 400); // 400ms loading duration
-    }
+      }, 400);
   }
 
   // Monitor Projects Section active state to auto-trigger the first load
