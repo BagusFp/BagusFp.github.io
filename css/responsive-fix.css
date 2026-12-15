@@ -27,11 +27,17 @@ html, body { overflow-x: hidden; }
   margin-inline: auto;
 }
 
-/* Sidebar rail & PGR 90deg toggle (desktop slides cleanly -150% -> 0 like pgr.kurogame.net) */
+/* Sidebar rail & PGR 90deg toggle — shared vertical anchor keeps hamburger-to-HOME gap locked at ~22px on all monitor heights (768p / 900p / 1080p / 1200p) */
+:root {
+  --sidebar-anchor-top: clamp(100px, 16vh, 200px);
+}
 .sidebar {
+  inset-block-start: calc(var(--sidebar-anchor-top) + 46px);
+  inset-block-end: auto;
+  justify-content: flex-start;
+  padding-block-start: 0;
   width: 164px;
   overflow: visible;
-  padding-block-start: 56px;
   transform: translateX(-150%);
   opacity: 0;
   pointer-events: none;
@@ -47,7 +53,7 @@ html, body { overflow-x: hidden; }
 .sidebar__item { padding-inline-start: 16px; }
 .nav-toggle {
   z-index: 1200;
-  top: calc(var(--sidebar-top-offset) + 10px);
+  top: var(--sidebar-anchor-top);
   left: 26px;
   width: clamp(32px, 3.8889vh, 42px);
   height: clamp(19px, 2.3148vh, 25px);
