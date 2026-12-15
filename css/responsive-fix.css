@@ -6,7 +6,7 @@ html, body { overflow-x: hidden; }
 .scroll-root {
   height: 100dvh;
   overflow: hidden;
-  touch-action: pan-x;
+  touch-action: pan-y;
 }
 
 .section,
@@ -158,6 +158,9 @@ html, body { overflow-x: hidden; }
   .nav-toggle__icon {
     width: 27px;
     height: 24px;
+  }
+  .sidebar__close {
+    display: none;
   }
 }
 @media (max-width: 767px) {
