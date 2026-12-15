@@ -1,6 +1,6 @@
 import { initScroll } from './scroll.js';
 import { initModal  } from './modal.js';
-import { initProjects } from './gallery.js';
+import { initProjects } from './gallery.js?v=3';
 import { initAnimation } from './animation.js';
 import { initCanvasBg } from './canvas.js';
 import { initSkillsMatrix } from './skills-matrix.js';
