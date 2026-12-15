@@ -1,4 +1,4 @@
-import { onSkillsSectionActivate } from './skills-matrix.js';
+import { onSkillsSectionActivate } from './skills-matrix.js?v=2';
 import { setSkillsCanvasActive, setCanvasSectionIndex } from './canvas.js?v=3';
 
 const SECTIONS = [
@@ -30,6 +30,7 @@ export function initScroll() {
   const scrollTrack  = document.getElementById('scroll-track');
   const sections     = Array.from(document.querySelectorAll('.section'));
   const sideItems    = document.querySelectorAll('.sidebar__item');
+  const railItems    = document.querySelectorAll('.section-rail__item');
   const sidebar      = document.getElementById('sidebar-nav');
   const header       = document.getElementById('g-header');
   const hud          = document.getElementById('g-hud');
@@ -113,9 +114,15 @@ export function initScroll() {
       isAnimating = false;
     }
 
-    // Sidebar active state
+    // Sidebar & right-edge rail active state
     sideItems.forEach((item, i) => {
       item.classList.toggle('sidebar__item--active', i === current);
+    });
+    railItems.forEach((item, i) => {
+      const active = i === current;
+      item.classList.toggle('is-active', active);
+      if (active) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
     });
 
     // Section active class
@@ -270,7 +277,14 @@ export function initScroll() {
     }
   }, { passive: true });
 
-  // ── In-page section anchor links (Sidebar + Home CTAs) ──
+  // ── In-page section anchor links (Sidebar + Home CTAs + Right Rail) ──
+  railItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.railIndex, 10);
+      if (!Number.isNaN(idx)) goToSection(idx);
+    });
+  });
+
   document.querySelectorAll('a[href^="#s"]').forEach(link => {
     link.addEventListener('click', (e) => {
       const targetId = link.getAttribute('href').slice(1);

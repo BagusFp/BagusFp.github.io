@@ -15,48 +15,170 @@ html, body { overflow-x: hidden; }
   min-height: 100dvh;
 }
 
-.section:not(.section--home) {
-  padding: 110px 64px 90px;
-}
-.section--home { padding: 90px 64px; }
+/* ═══════════════════════════════════════════════════════════════════
+   PROPORTIONAL DESKTOP SCALING (matches pgr.kurogame.net vw/vh consistency
+   across 1280x800 laptop, 1440x900, 1920x1080 monitor, and 1920x1200)
+   ═══════════════════════════════════════════════════════════════════ */
+@media (min-width: 901px) {
+  :root {
+    --u: clamp(0.84px, min(0.06944vw, 0.11111vh), 1.48px);
 
-.home__layout, .about__layout, .skills__layout, .projects__layout,
-.certs__layout, .exp__layout, .contact__layout {
-  width: 100%;
-  max-width: 1180px;
-  margin-inline: auto;
-}
+    /* Scaled Typography Tokens */
+    --size-display: calc(70 * var(--u));
+    --size-title: calc(28 * var(--u));
+    --size-section-title: calc(19 * var(--u));
+    --size-subtitle: calc(16 * var(--u));
+    --size-body: calc(15 * var(--u));
+    --size-caption: calc(11.5 * var(--u));
+    --size-ui-label: calc(13 * var(--u));
 
-/* Sidebar rail & PGR 90deg toggle — shared vertical anchor keeps hamburger-to-HOME gap locked at ~22px on all monitor heights (768p / 900p / 1080p / 1200p) */
-:root {
-  --sidebar-anchor-top: clamp(100px, 16vh, 200px);
-}
-.sidebar {
-  inset-block-start: calc(var(--sidebar-anchor-top) + 46px);
-  inset-block-end: auto;
-  justify-content: flex-start;
-  padding-block-start: 0;
-  width: 164px;
-  overflow: visible;
-  transform: translateX(-150%);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 500ms ease-in-out, opacity 400ms ease-in-out;
-}
-.sidebar.is-open {
-  width: 164px;
-  transform: translateX(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-.sidebar__name { font-size: 12px; letter-spacing: 0.12em; }
-.sidebar__item { padding-inline-start: 16px; }
-.nav-toggle {
-  z-index: 1200;
-  top: var(--sidebar-anchor-top);
-  left: 26px;
-  width: clamp(32px, 3.8889vh, 42px);
-  height: clamp(19px, 2.3148vh, 25px);
+    /* Scaled Layout & Component Bounds */
+    --layout-max-width: calc(1180 * var(--u));
+    --section-container-max-width: calc(1180 * var(--u));
+    --home-copy-max-width: calc(540 * var(--u));
+    --about-photo-width: clamp(210px, calc(265 * var(--u)), 360px);
+    --about-fact-size: calc(34 * var(--u));
+    --preview-height: min(52vh, calc(490 * var(--u)));
+    --browser-header-height: calc(38 * var(--u));
+    --browser-address-width: calc(420 * var(--u));
+    --info-panel-min-height: calc(380 * var(--u));
+    --header-height: calc(68 * var(--u));
+    --header-offset-top: 2.8vh;
+    --hud-height: calc(34 * var(--u));
+    --hud-offset-bottom: 3vh;
+    --header-title-width: calc(130 * var(--u));
+  }
+
+  .section:not(.section--home) {
+    padding: 11vh 5vw 9vh 23vh;
+  }
+  .section--home {
+    padding: 9vh 5vw 9vh 23vh;
+  }
+
+  .home__layout, .about__layout, .skills__layout, .projects__layout,
+  .certs__layout, .exp__layout, .contact__layout {
+    width: 100%;
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+  }
+
+  /* Keep Home layout consistent on both laptop and 1080p/1200p monitors */
+  .home__hud-panel { display: none; }
+  .home__layout { justify-content: flex-start; transform: translateY(-1vh); }
+  .home__inner { max-width: calc(530 * var(--u)); gap: calc(22 * var(--u)); }
+  .home__index, .home__tag { font-size: calc(12.5 * var(--u)); }
+  .home__rule { max-width: calc(44 * var(--u)); }
+  .home__name { font-size: calc(68 * var(--u)); }
+  .home__desc { font-size: calc(15.5 * var(--u)); padding-left: calc(14 * var(--u)); }
+  .home__status {
+    max-width: calc(490 * var(--u));
+    padding: calc(14 * var(--u)) calc(20 * var(--u));
+    gap: calc(14 * var(--u)) calc(24 * var(--u));
+  }
+  .home__status-label { font-size: calc(10.5 * var(--u)); }
+  .home__status-value { font-size: calc(12.5 * var(--u)); }
+  .home__cta { gap: calc(14 * var(--u)); }
+  .home__cta .btn {
+    font-size: calc(12.5 * var(--u));
+    padding: calc(11 * var(--u)) calc(26 * var(--u));
+    min-height: calc(44 * var(--u));
+  }
+  .home__scroll-label, .home__scroll-arrow, .home__scroll-desc {
+    font-size: calc(11 * var(--u));
+  }
+
+  /* ── PGR EXACT LEFT NAVIGATION RAIL & HAMBURGER (pure vh proportional) ── */
+  .nav-toggle {
+    z-index: 1200;
+    top: 18.8vh;
+    left: 2.96vh;
+    width: 3.89vh;
+    height: 2.31vh;
+  }
+
+  .sidebar {
+    inset-block-start: 23.6vh;
+    inset-block-end: auto;
+    inset-inline-start: 2.96vh;
+    max-block-size: none;
+    justify-content: flex-start;
+    padding-block-start: 0;
+    width: 19vh;
+    border-left: 1px solid rgba(255, 255, 255, 0.42);
+    overflow: visible;
+    transform: translateX(-150%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 500ms ease-in-out, opacity 400ms ease-in-out;
+  }
+  .sidebar.is-open {
+    width: 19vh;
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .sidebar__nav {
+    gap: 1.9vh;
+  }
+  .sidebar__item {
+    position: relative;
+    block-size: 5.2vh;
+    padding-inline-start: 2.2vh;
+    border-left: none;
+    opacity: 0.72;
+    color: rgba(255, 255, 255, 0.78);
+    transition: opacity 220ms var(--ease-ui), color 220ms var(--ease-ui);
+  }
+  .sidebar__item:hover {
+    opacity: 1;
+    color: #ffffff;
+  }
+  .sidebar__item--active {
+    opacity: 1;
+    color: #ffffff;
+  }
+  .sidebar__item--active::before {
+    content: '';
+    position: absolute;
+    left: -1.5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.3vh;
+    height: 2.5vh;
+    background: #ed1212;
+  }
+  .sidebar__name {
+    font-size: 1.65vh;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    transform-origin: left center;
+    transition: transform 350ms ease, opacity 200ms var(--ease-ui);
+  }
+  .sidebar__item--active .sidebar__name {
+    font-weight: 500;
+    color: #ffffff;
+    border-bottom: 1.5px solid #ed1212;
+    padding-bottom: 0.35vh;
+    transform: translateX(0.7vh) scale(1.38);
+  }
+
+  /* Fixed locked 16:10 mini-browser size & stable vertical position across all 6 projects */
+  .browser-window { max-height: none; }
+  .browser-window__content {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    max-height: 50vh;
+  }
+  .projects__info-panel {
+    min-height: calc(56vh + var(--browser-header-height));
+  }
+
+  .g-header,
+  .g-hud {
+    left: calc(var(--header-offset-top) + 2.8vh);
+    right: calc(var(--header-offset-top) + 2.8vh);
+  }
 }
 
 /* Certificates: two columns on wide screens */
@@ -68,23 +190,15 @@ html, body { overflow-x: hidden; }
 .cert-item { grid-template-columns: 52px 1fr auto; gap: 18px; padding: 18px 0; }
 .cert-item__badge { width: 44px; height: 44px; }
 
-/* Laptop and smaller desktop: clear the sidebar lane */
-@media (max-width: 1600px) {
-  .section:not(.section--home) { padding-inline: 200px 48px; }
-  .section--home { padding-inline: 200px 48px; }
-  .home__hud-panel { display: none; }
-  .home__layout { justify-content: flex-start; }
-}
-
-@media (max-width: 1200px) {
+@media (max-width: 1200px) and (min-width: 901px) {
   .skills__grid { grid-template-columns: 1fr 1fr; }
   .projects__layout { grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr); }
 }
 
 /* Short desktop / laptop screens (e.g. 1366x768): keep Projects selector clear of bottom HUD */
 @media (min-width: 901px) and (max-height: 820px) {
-  .section:not(.section--home) { padding-top: 94px; padding-bottom: 76px; }
-  .browser-window__content { height: clamp(260px, 42vh, 380px); }
+  .section:not(.section--home) { padding-top: 10vh; padding-bottom: 8.5vh; }
+  .browser-window__content { max-height: 44vh; }
   .projects__info-panel { min-height: auto; gap: var(--space-3); }
   .info-panel__body { margin-top: var(--space-2); }
   .info-panel__specs,
@@ -100,6 +214,7 @@ html, body { overflow-x: hidden; }
   }
   .section--home { padding: 96px 28px 72px; }
   .home__inner { max-width: 100%; width: 100%; }
+  .home__hud-panel { display: none; }
   .sidebar {
     display: flex;
     width: min(300px, 82vw);
@@ -129,6 +244,8 @@ html, body { overflow-x: hidden; }
     grid-template-areas: "preview" "info" "selector";
     grid-template-columns: 1fr;
   }
+  .browser-window { max-height: none; }
+  .browser-window__content { aspect-ratio: 16 / 10; height: auto; }
   .projects__info-panel { border-left: none; padding-left: 0; min-height: 0; }
   .certs__gallery { grid-template-columns: 1fr; }
   .g-hud { display: none; }
@@ -186,15 +303,6 @@ html, body { overflow-x: hidden; }
 }
 .skill-item__header { display: flex; justify-content: space-between; align-items: baseline; }
 .skill-item__badge { opacity: 0.85; }
-
-/* Keep fixed header and bottom HUD cleanly inside global corner brackets */
-@media (min-width: 901px) {
-  .g-header,
-  .g-hud {
-    left: calc(var(--header-offset-top) + 28px);
-    right: calc(var(--header-offset-top) + 28px);
-  }
-}
 
 /* Drawer must sit above its backdrop (overlay var 40 > sidebar var 30) */
 .sidebar { z-index: 1100; }

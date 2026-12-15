@@ -1,58 +1,48 @@
-/* responsive/skills.css */
+/* responsive/skills.css — Responsive Dual-Track Logo Marquee */
 
-/* Large Laptop (1280-1439px) - Reduce gaps, maintain 3 columns */
-@media (min-width: 1280px) and (max-width: 1439px) {
-  .skills__layout { max-width: 1100px; }
-  .skills__grid { 
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-6);
-  }
-  .skill-list { gap: var(--space-3); }
-}
-
-/* Laptop (1100-1279px) - Tighten further, still 3 columns */
-@media (min-width: 1100px) and (max-width: 1279px) {
-  .skills__layout { max-width: 1000px; }
-  .skills__grid { 
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-5);
-  }
-  .skill-list { gap: var(--space-2); }
-  .skill-category__name { margin-bottom: var(--space-4); }
-}
-
-/* Small Laptop (900-1099px) - Switch to 2 columns if space tight */
-@media (min-width: 900px) and (max-width: 1099px) {
-  .skills__layout { max-width: 800px; }
-  .skills__grid { 
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6);
-  }
-  .skill-list { gap: var(--space-3); }
-}
-
-/* Tablet (768-899px) - 2 columns, reduce spacing */
-@media (min-width: 768px) and (max-width: 899px) {
-  .skills__grid { 
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-5);
-  }
-  .skill-list { gap: var(--space-2); }
-  .skill-category__name { 
-    font-size: var(--size-caption);
-    margin-bottom: var(--space-3);
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .skills__layout { max-width: 1060px; }
+  .skills__tracks { gap: var(--space-6); }
+  .skill-tile {
+    min-width: 170px;
+    padding: 12px 16px;
   }
 }
 
-/* Mobile (<768px) - Single column, compact layout */
+@media (max-width: 1099px) {
+  .skills__tracks { gap: var(--space-6); }
+  .skill-marquee { --marquee-gap: 12px; }
+  .skill-tile {
+    min-width: 160px;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .skill-tile__icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
 @media (max-width: 767px) {
-  .skills__grid { 
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
+  .skills__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
   }
-  .skill-category__name { 
-    font-size: var(--size-caption);
-    margin-bottom: var(--space-3);
-    padding-bottom: var(--space-2);
+  .skills__header-hint {
+    display: none;
+  }
+  .skill-marquee__viewport {
+    mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
+  .skill-tile {
+    min-width: 148px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .skill-tile__icon {
+    width: 26px;
+    height: 26px;
   }
 }

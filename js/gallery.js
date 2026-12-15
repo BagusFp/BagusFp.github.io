@@ -82,11 +82,34 @@ export function initProjects() {
   const showcase = document.querySelector('.projects__showcase');
   const infoPanel = document.querySelector('.projects__info-panel');
   const secProjects = document.getElementById('s4');
+  const prevBtn = document.getElementById('p-prev');
+  const nextBtn = document.getElementById('p-next');
+  const counterEl = document.getElementById('p-counter');
 
   if (!items.length) return;
 
   let loaded = false;
+  let currentIdx = 0;
   let swapTimer = null;
+
+  // Render embedded sites as a scaled-down 1440px full desktop mini-browser
+  const VIRTUAL_WIDTH = 1440;
+  function fitIframeScale() {
+    if (!iframe || !browserContent) return;
+    const cw = browserContent.clientWidth;
+    const ch = browserContent.clientHeight;
+    if (!cw || !ch) return;
+    const scale = cw / VIRTUAL_WIDTH;
+    iframe.style.width = `${VIRTUAL_WIDTH}px`;
+    iframe.style.height = `${Math.ceil(ch / scale)}px`;
+    iframe.style.transform = `scale(${scale})`;
+  }
+
+  if (browserContent && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(fitIframeScale).observe(browserContent);
+  }
+  window.addEventListener('resize', fitIframeScale, { passive: true });
+  fitIframeScale();
 
   // Prevent cross-origin iframe from trapping page wheel scrolling until user clicks preview
   function setIframeInteractive(active) {
@@ -105,6 +128,7 @@ export function initProjects() {
 
     // Hosted projects embed live in the mini browser; others show fallback
     if (data.embed && iframe) {
+      fitIframeScale();
       iframe.src = data.url;
       iframe.classList.remove('hidden');
       fallback.classList.add('hidden');
@@ -167,11 +191,23 @@ export function initProjects() {
     if (liveEl) liveEl.href = data.url;
     if (githubEl) githubEl.href = data.github;
 
-    showcase?.classList.remove('projects-fade-out');
-    infoPanel?.classList.remove('projects-fade-out');
+    showcase?.classList.remove('projects-fade-out', 'projects-fade-out--prev');
+    infoPanel?.classList.remove('projects-fade-out', 'projects-fade-out--prev');
   }
 
-  function loadProject(idx, animate = false) {
+  function updateControls(idx) {
+    items.forEach((btn, i) => btn.classList.toggle('selector-item--active', i === idx));
+    if (counterEl) {
+      const cur = String(idx + 1).padStart(2, '0');
+      const tot = String(PROJECT_DATA.length).padStart(2, '0');
+      counterEl.textContent = `${cur} / ${tot}`;
+    }
+  }
+
+  function loadProject(idx, animate = false, dir = 1) {
+    currentIdx = idx;
+    updateControls(idx);
+
     if (swapTimer) {
       clearTimeout(swapTimer);
       swapTimer = null;
@@ -180,12 +216,20 @@ export function initProjects() {
       applyProject(idx);
       return;
     }
-    showcase?.classList.add('projects-fade-out');
-    infoPanel?.classList.add('projects-fade-out');
+    const outClass = dir < 0 ? 'projects-fade-out--prev' : 'projects-fade-out';
+    showcase?.classList.remove('projects-fade-out', 'projects-fade-out--prev');
+    infoPanel?.classList.remove('projects-fade-out', 'projects-fade-out--prev');
+    showcase?.classList.add(outClass);
+    infoPanel?.classList.add(outClass);
     swapTimer = setTimeout(() => {
       applyProject(idx);
       swapTimer = null;
-    }, 120);
+    }, 150);
+  }
+
+  function stepProject(delta) {
+    const next = (currentIdx + delta + PROJECT_DATA.length) % PROJECT_DATA.length;
+    loadProject(next, true, delta);
   }
 
   // Monitor Projects Section active state to auto-trigger the first load & reset scroll lock when leaving
@@ -215,15 +259,25 @@ export function initProjects() {
   // Switch handler for manual selection
   items.forEach(btn => {
     btn.addEventListener('click', () => {
-      if (btn.classList.contains('selector-item--active')) return;
-
       const idx = parseInt(btn.dataset.project, 10);
-
-      // Update active nav button
-      items.forEach(i => i.classList.remove('selector-item--active'));
-      btn.classList.add('selector-item--active');
-
-      loadProject(idx, true);
+      if (idx === currentIdx) return;
+      loadProject(idx, true, idx > currentIdx ? 1 : -1);
     });
+  });
+
+  prevBtn?.addEventListener('click', () => stepProject(-1));
+  nextBtn?.addEventListener('click', () => stepProject(1));
+
+  // Keyboard Left/Right navigation while viewing Projects section
+  document.addEventListener('keydown', (e) => {
+    if (!secProjects?.classList.contains('is-active')) return;
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepProject(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepProject(-1);
+    }
   });
 }

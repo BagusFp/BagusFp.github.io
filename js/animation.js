@@ -25,13 +25,29 @@ function runBootSequence() {
   const verified = document.getElementById('boot-verified');
   const welcome = document.getElementById('boot-welcome');
   const logContainer = document.getElementById('boot-log');
-  
-  if (!overlay) {
-    playCinematicEntrance();
+
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem('pgr_boot_seen') === '1';
+  } catch {
+    alreadySeen = false;
+  }
+
+  // Skip boot animation immediately on revisit in the same tab session or reduced motion
+  if (!overlay || alreadySeen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    overlay?.remove();
+    document.body.classList.remove('intro-active', 'booting');
+    document.body.classList.add('intro-played');
+    initActivityLog();
     return;
   }
 
-  // Mark body as booting
+  try {
+    sessionStorage.setItem('pgr_boot_seen', '1');
+  } catch {
+    // Ignore restricted storage
+  }
+
   document.body.classList.add('booting');
 
   const logMessages = [
@@ -44,23 +60,54 @@ function runBootSequence() {
   ];
 
   let logIdx = 0;
+  let finished = false;
+  let rafId = null;
+  const timers = [];
   const start = performance.now();
-  const duration = 380; // Accelerated 380ms boot loading duration
+  const duration = 380;
+
+  function cleanupSkipListeners() {
+    overlay.removeEventListener('click', skipBoot);
+    document.removeEventListener('keydown', onSkipKey);
+  }
+
+  function skipBoot() {
+    if (finished) return;
+    finished = true;
+    cleanupSkipListeners();
+    if (rafId) cancelAnimationFrame(rafId);
+    timers.forEach(clearTimeout);
+    overlay.remove();
+    document.body.classList.remove('intro-active', 'booting');
+    document.body.classList.add('intro-played');
+    initActivityLog();
+  }
+
+  function onSkipKey(e) {
+    if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      skipBoot();
+    }
+  }
+
+  overlay.style.cursor = 'pointer';
+  overlay.addEventListener('click', skipBoot);
+  document.addEventListener('keydown', onSkipKey);
 
   function update(time) {
+    if (finished) return;
     const elapsed = time - start;
     const progress = Math.min(elapsed / duration, 1);
     const pctVal = Math.floor(progress * 100);
-    
+
     if (progressBar) progressBar.style.width = `${pctVal}%`;
     if (percentage) percentage.textContent = `${pctVal}%`;
 
-    // Append log line
     if (logIdx < logMessages.length && pctVal >= logMessages[logIdx].pct) {
       const item = logMessages[logIdx];
       logIdx++;
       if (statusText) statusText.textContent = `[ ${item.msg.replace('> ', '')} ]`;
-      
+
       if (logContainer) {
         const line = document.createElement('div');
         line.className = item.pct === 100 ? 'boot-overlay__log-line--accent' : 'boot-overlay__log-line';
@@ -69,32 +116,35 @@ function runBootSequence() {
         logContainer.scrollTop = logContainer.scrollHeight;
       }
     }
-    
+
     if (progress < 1) {
-      requestAnimationFrame(update);
+      rafId = requestAnimationFrame(update);
     } else {
-      // Completed loading
       if (verified) {
         verified.textContent = '[ ACCESS GRANTED ]';
         verified.classList.add('active');
       }
-      setTimeout(() => {
+      timers.push(setTimeout(() => {
+        if (finished) return;
         if (verified) verified.style.display = 'none';
         if (welcome) welcome.classList.add('visible');
-        setTimeout(() => {
-          // Fade out overlay
+        timers.push(setTimeout(() => {
+          if (finished) return;
           overlay.classList.add('fade-out');
           document.body.classList.remove('booting');
-          setTimeout(() => {
+          timers.push(setTimeout(() => {
+            if (finished) return;
+            finished = true;
+            cleanupSkipListeners();
             overlay.remove();
             playCinematicEntrance();
-          }, 180);
-        }, 120);
-      }, 100);
+          }, 180));
+        }, 120));
+      }, 100));
     }
   }
-  
-  requestAnimationFrame(update);
+
+  rafId = requestAnimationFrame(update);
 }
 
 function playCinematicEntrance() {
@@ -313,43 +363,78 @@ function initAboutPhotoParallax() {
   if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
 
   const section = document.getElementById('s2');
-  const image = document.getElementById('about-photo-img');
-  
-  if (!section || !image) return;
-  
-  let targetRotateX = 0;
-  let targetRotateY = 0;
-  let targetTranslateX = 0;
-  let targetTranslateY = 0;
+  const container = document.getElementById('about-photo-container');
+  const stage = document.getElementById('about-photo-stage');
+  const subject = document.getElementById('about-photo-subject');
+  const fgHud = document.getElementById('about-photo-fg');
+  const indexBadge = document.getElementById('about-photo-index');
+  const ribbon = document.getElementById('about-photo-ribbon');
+
+  if (!section || !container || !stage) return;
+
+  let targetNx = 0;
+  let targetNy = 0;
+  let targetRx = 0;
+  let targetRy = 0;
   let targetScale = 1.0;
-  
-  let currentRotateX = 0;
-  let currentRotateY = 0;
-  let currentTranslateX = 0;
-  let currentTranslateY = 0;
-  let currentScale = 1.0;
-  
+
+  let curNx = 0;
+  let curNy = 0;
+  let curRx = 0;
+  let curRy = 0;
+  let curScale = 1.0;
+
   let isActive = false;
+  let isHoveringCard = false;
   let rafId = null;
 
   function startLoop() {
     if (!rafId) rafId = requestAnimationFrame(animate);
   }
-  
+
+  function resetTargets() {
+    targetNx = 0;
+    targetNy = 0;
+    targetRx = 0;
+    targetRy = 0;
+    targetScale = 1.0;
+    startLoop();
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
   const onMouseMove = (e) => {
     if (!isActive) return;
-    
-    const normX = (e.clientX / window.innerWidth) * 2 - 1;
-    const normY = (e.clientY / window.innerHeight) * 2 - 1;
-    
-    targetRotateX = -normY * 4;
-    targetRotateY = normX * 6;
-    targetTranslateX = normX * 12;
-    targetTranslateY = normY * 8;
-    targetScale = 1.05;
+
+    let nx;
+    let ny;
+    if (isHoveringCard) {
+      const rect = container.getBoundingClientRect();
+      nx = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+      ny = clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+      targetRx = -ny * 15;
+      targetRy = nx * 18;
+      targetScale = 1.03;
+    } else {
+      nx = clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
+      ny = clamp((e.clientY / window.innerHeight) * 2 - 1, -1, 1);
+      targetRx = -ny * 11;
+      targetRy = nx * 14;
+      targetScale = 1.01;
+    }
+
+    targetNx = nx;
+    targetNy = ny;
     startLoop();
   };
-  
+
+  container.addEventListener('mouseenter', () => { isHoveringCard = true; });
+  container.addEventListener('mouseleave', () => { isHoveringCard = false; });
+  document.addEventListener('mouseleave', () => {
+    isHoveringCard = false;
+    if (isActive) resetTargets();
+  });
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -357,63 +442,121 @@ function initAboutPhotoParallax() {
         window.addEventListener('mousemove', onMouseMove, { passive: true });
       } else {
         isActive = false;
+        isHoveringCard = false;
         window.removeEventListener('mousemove', onMouseMove);
-        targetRotateX = 0;
-        targetRotateY = 0;
-        targetTranslateX = 0;
-        targetTranslateY = 0;
-        targetScale = 1.0;
-        startLoop();
+        resetTargets();
       }
     });
   }, { threshold: 0.1 });
-  
+
   observer.observe(section);
-  
+
   function animate() {
     rafId = null;
-    currentRotateX += (targetRotateX - currentRotateX) * 0.08;
-    currentRotateY += (targetRotateY - currentRotateY) * 0.08;
-    currentTranslateX += (targetTranslateX - currentTranslateX) * 0.08;
-    currentTranslateY += (targetTranslateY - currentTranslateY) * 0.08;
-    currentScale += (targetScale - currentScale) * 0.08;
+    const ease = 0.1;
+    curNx += (targetNx - curNx) * ease;
+    curNy += (targetNy - curNy) * ease;
+    curRx += (targetRx - curRx) * ease;
+    curRy += (targetRy - curRy) * ease;
+    curScale += (targetScale - curScale) * ease;
 
     const settled =
-      Math.abs(targetRotateX - currentRotateX) < 0.005 &&
-      Math.abs(targetRotateY - currentRotateY) < 0.005 &&
-      Math.abs(targetTranslateX - currentTranslateX) < 0.01 &&
-      Math.abs(targetTranslateY - currentTranslateY) < 0.01 &&
-      Math.abs(targetScale - currentScale) < 0.0005;
+      Math.abs(targetRx - curRx) < 0.01 &&
+      Math.abs(targetRy - curRy) < 0.01 &&
+      Math.abs(targetNx - curNx) < 0.002 &&
+      Math.abs(targetNy - curNy) < 0.002 &&
+      Math.abs(targetScale - curScale) < 0.0005;
 
     if (settled) {
-      currentRotateX = targetRotateX;
-      currentRotateY = targetRotateY;
-      currentTranslateX = targetTranslateX;
-      currentTranslateY = targetTranslateY;
-      currentScale = targetScale;
+      curNx = targetNx;
+      curNy = targetNy;
+      curRx = targetRx;
+      curRy = targetRy;
+      curScale = targetScale;
     }
-    
-    image.style.transform = `perspective(1200px) rotateX(${currentRotateX}deg) rotateY(${currentRotateY}deg) translate3d(${currentTranslateX}px, ${currentTranslateY}px, 0) scale(${currentScale})`;
-    
+
+    // Whole 3D card stage tilt in shared preserve-3d space
+    stage.style.transform = `rotateX(${curRx.toFixed(3)}deg) rotateY(${curRy.toFixed(3)}deg) scale(${curScale.toFixed(4)})`;
+
+    // Differential depth parallax on elevated layers
+    if (subject) {
+      subject.style.transform = `translate3d(${(curNx * 9).toFixed(2)}px, ${(curNy * 6).toFixed(2)}px, 46px)`;
+    }
+    if (fgHud) {
+      fgHud.style.transform = `translate3d(${(curNx * 13).toFixed(2)}px, ${(curNy * 9).toFixed(2)}px, 60px)`;
+    }
+    if (indexBadge) {
+      indexBadge.style.transform = `translate3d(${(curNx * 15).toFixed(2)}px, ${(curNy * 10).toFixed(2)}px, 74px)`;
+    }
+    if (ribbon) {
+      ribbon.style.transform = `translate3d(${(curNx * 12).toFixed(2)}px, ${(curNy * 8).toFixed(2)}px, 70px)`;
+    }
+
+    // Dynamic specular glare & inverse 3D drop-shadow
+    const glareX = 50 + curNx * 42;
+    const glareY = 38 + curNy * 38;
+    const glareOpacity = Math.min(0.38, 0.16 + Math.hypot(curNx, curNy) * 0.16);
+    container.style.setProperty('--glare-x', `${glareX.toFixed(1)}%`);
+    container.style.setProperty('--glare-y', `${glareY.toFixed(1)}%`);
+    container.style.setProperty('--glare-opacity', glareOpacity.toFixed(3));
+    container.style.setProperty('--shadow-x', `${(-curNx * 16).toFixed(1)}px`);
+    container.style.setProperty('--shadow-y', `${(12 - curNy * 9).toFixed(1)}px`);
+
     if (!settled) {
       rafId = requestAnimationFrame(animate);
     }
   }
 }
 
+function initCopyButtons() {
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    let resetTimer = null;
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy');
+      if (!text) return;
+
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+      } catch {
+        return;
+      }
+
+      const label = btn.querySelector('.contact-channel__copy-state');
+      btn.classList.add('contact-channel--copied');
+      if (label) label.textContent = 'COPIED';
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        btn.classList.remove('contact-channel--copied');
+        if (label) label.textContent = 'COPY';
+      }, 1800);
+    });
+  });
+}
+
 export function initAnimation() {
   runBootSequence();
-  
+
   // Clock update
   setInterval(updateClock, 1000);
   updateClock();
-  
-  // Activity Log will be initialized inside playCinematicEntrance after intro finishes
 
-  
   // Parallax
   initParallax();
 
   // About profile photo parallax
   initAboutPhotoParallax();
+
+  // Contact one-click copy buttons
+  initCopyButtons();
 }

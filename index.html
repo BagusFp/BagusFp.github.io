@@ -13,24 +13,24 @@
   <link rel="stylesheet" href="css/reset.css?v=8">
   <link rel="stylesheet" href="css/base.css?v=8">
   <link rel="stylesheet" href="css/layout.css?v=8">
-  <link rel="stylesheet" href="css/components.css?v=8">
+  <link rel="stylesheet" href="css/components.css?v=12">
   <link rel="stylesheet" href="css/animations.css?v=8">
   <link rel="stylesheet" href="css/sections/home.css?v=8">
-  <link rel="stylesheet" href="css/sections/about.css?v=8">
-  <link rel="stylesheet" href="css/sections/skills.css?v=8">
-  <link rel="stylesheet" href="css/sections/projects.css?v=8">
+  <link rel="stylesheet" href="css/sections/about.css?v=9">
+  <link rel="stylesheet" href="css/sections/skills.css?v=9">
+  <link rel="stylesheet" href="css/sections/projects.css?v=9">
   <link rel="stylesheet" href="css/sections/certificates.css?v=8">
   <link rel="stylesheet" href="css/sections/experience.css?v=8">
-  <link rel="stylesheet" href="css/sections/contact.css?v=8">
+  <link rel="stylesheet" href="css/sections/contact.css?v=9">
   <link rel="stylesheet" href="css/responsive/layout.css?v=8">
   <link rel="stylesheet" href="css/responsive/home.css?v=8">
   <link rel="stylesheet" href="css/responsive/about.css?v=8">
-  <link rel="stylesheet" href="css/responsive/skills.css?v=8">
+  <link rel="stylesheet" href="css/responsive/skills.css?v=9">
   <link rel="stylesheet" href="css/responsive/projects.css?v=8">
   <link rel="stylesheet" href="css/responsive/certificates.css?v=8">
   <link rel="stylesheet" href="css/responsive/experience.css?v=8">
   <link rel="stylesheet" href="css/responsive/contact.css?v=8">
-  <link rel="stylesheet" href="css/responsive-fix.css?v=9">
+  <link rel="stylesheet" href="css/responsive-fix.css?v=12">
 </head>
 <body class="intro-active">
 
@@ -69,6 +69,7 @@
       <div class="boot-overlay__footer">
         <span id="boot-verified" class="boot-overlay__verified">[ AUTHENTICATING... ]</span>
         <span id="boot-welcome" class="boot-overlay__welcome">WELCOME, COMMANDER</span>
+        <span class="boot-overlay__skip" aria-hidden="true">CLICK OR PRESS ESC TO SKIP</span>
       </div>
     </div>
 
@@ -193,6 +194,38 @@
 
   <!-- ═══ BACKDROP ═══ -->
   <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ═══ RIGHT-EDGE TACTICAL SECTION RAIL (PGR 01-07) ═══ -->
+  <nav id="section-rail" class="section-rail" aria-label="Section navigation">
+    <button type="button" class="section-rail__item is-active" data-rail-index="0" aria-label="Go to Home" aria-current="true">
+      <span class="section-rail__label">01 // HOME</span>
+      <span class="section-rail__bar"></span>
+    </button>
+    <button type="button" class="section-rail__item" data-rail-index="1" aria-label="Go to About">
+      <span class="section-rail__label">02 // ABOUT</span>
+      <span class="section-rail__bar"></span>
+    </button>
+    <button type="button" class="section-rail__item" data-rail-index="2" aria-label="Go to Skills">
+      <span class="section-rail__label">03 // SKILLS</span>
+      <span class="section-rail__bar"></span>
+    </button>
+    <button type="button" class="section-rail__item" data-rail-index="3" aria-label="Go to Projects">
+      <span class="section-rail__label">04 // PROJECTS</span>
+      <span class="section-rail__bar"></span>
+    </button>
+    <button type="button" class="section-rail__item" data-rail-index="4" aria-label="Go to Certificates">
+      <span class="section-rail__label">05 // CERTIFICATES</span>
+      <span class="section-rail__bar"></span>
+    </button>
+    <button type="button" class="section-rail__item" data-rail-index="5" aria-label="Go to Experience">
+      <span class="section-rail__label">06 // EXPERIENCE</span>
+      <span class="section-rail__bar"></span>
+    </button>
+    <button type="button" class="section-rail__item" data-rail-index="6" aria-label="Go to Contact">
+      <span class="section-rail__label">07 // CONTACT</span>
+      <span class="section-rail__bar"></span>
+    </button>
+  </nav>
 
   <!-- ═══ SCROLL CONTAINER (PGR fullpage viewport + transform track) ═══ -->
   <div id="scroll-root" class="scroll-root">
@@ -321,12 +354,76 @@
       <div class="about__layout">
         <div class="about__visual">
           <div class="about__frame">
-            <div class="about__photo-placeholder" aria-label="Profile photo" id="about-photo-container">
-              <div class="photo-ph__glow-layer" id="about-photo-glow" aria-hidden="true"></div>
-              <img src="img/operator.png" alt="Operator Portrait" class="about__photo-image" id="about-photo-img" loading="lazy" decoding="async">
-              <div class="photo-ph__fg-layer" id="about-photo-fg" aria-hidden="true"></div>
-              <span class="photo-ph__grid" aria-hidden="true"></span>
-              <span class="photo-ph__label">OPERATOR</span>
+            <div class="about__photo-placeholder pgr-card" aria-label="Profile photo" id="about-photo-container">
+              <div class="pgr-card__stage" id="about-photo-stage">
+                <div class="photo-ph__glow-layer pgr-card__glow" id="about-photo-glow" aria-hidden="true"></div>
+
+                <!-- Outer PGR tactical dashed guide frame, corner anchor dots & crosshair strips -->
+                <div class="pgr-card__outer-guides" aria-hidden="true">
+                  <span class="pgr-card__dot pgr-card__dot--top"></span>
+                  <span class="pgr-card__dot pgr-card__dot--right"></span>
+                  <span class="pgr-card__dot pgr-card__dot--bottom"></span>
+                  <span class="pgr-card__dot pgr-card__dot--left"></span>
+                  <span class="pgr-card__crosses pgr-card__crosses--top">+ + + + +</span>
+                  <span class="pgr-card__crosses pgr-card__crosses--side">+<br>+<br>+<br>+</span>
+                </div>
+
+                <!-- Main dark tactical card surface (background plane) -->
+                <div class="pgr-card__backdrop" aria-hidden="true">
+                  <div class="pgr-card__grid"></div>
+                  <div class="pgr-card__halftone"></div>
+                  <div class="pgr-card__scanlines"></div>
+                  <div class="pgr-card__rimlight"></div>
+                  <div class="pgr-card__glare" id="about-photo-glare"></div>
+                  <div class="pgr-card__top-meta">
+                    <span class="pgr-card__brand">OPERATOR</span>
+                    <span class="pgr-card__code">ID // BF-02</span>
+                  </div>
+                </div>
+
+                <!-- Inner PGR-style luminous geometric frame (mid-depth plane) -->
+                <svg class="pgr-card__inner-frame" viewBox="0 0 300 400" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="pgrFrameGrad" x1="0" y1="0" x2="300" y2="400" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+                      <stop offset="48%" stop-color="#d13239" stop-opacity="0.95"/>
+                      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 28 34 L 114 34 Q 150 24 186 34 L 272 34 Q 282 34 282 48 L 282 158 Q 289 196 282 234 L 282 344 Q 282 356 270 356 L 186 356 Q 150 364 114 356 L 30 356 Q 18 356 18 344 L 18 234 Q 11 196 18 158 L 18 48 Q 18 34 28 34 Z"
+                        stroke="url(#pgrFrameGrad)" stroke-width="1.6"/>
+                  <path d="M 34 40 L 116 40 Q 150 32 184 40 L 266 40 Q 275 40 275 51 L 275 340 Q 275 350 266 350 L 34 350 Q 25 350 25 340 L 25 51 Q 25 40 34 40 Z"
+                        stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/>
+                  <path d="M 20 35 L 22 42 L 29 44 L 22 46 L 20 53 L 18 46 L 11 44 L 18 42 Z" fill="#D13239"/>
+                  <path d="M 280 35 L 282 40 L 287 42 L 282 44 L 280 49 L 278 44 L 273 42 L 278 40 Z" fill="#ffffff" fill-opacity="0.9"/>
+                  <path d="M 16 190 L 18 196 L 24 198 L 18 200 L 16 206 L 14 200 L 8 198 L 14 196 Z" fill="#D13239"/>
+                  <path d="M 284 190 L 286 196 L 292 198 L 286 200 L 284 206 L 282 200 L 276 198 L 282 196 Z" fill="#ffffff" fill-opacity="0.85"/>
+                </svg>
+
+                <!-- Pop-out portrait cutout (elevated foreground plane) -->
+                <div class="pgr-card__subject-wrap" id="about-photo-subject">
+                  <img src="img/operator-cutout.png" alt="Bagus Fajjar Pambudi — Operator Portrait" class="about__photo-image pgr-card__portrait" id="about-photo-img" loading="lazy" decoding="async">
+                </div>
+
+                <!-- Floating foreground tactical HUD brackets & sparks -->
+                <div class="photo-ph__fg-layer pgr-card__fg-hud" id="about-photo-fg" aria-hidden="true"></div>
+
+                <!-- Floating PGR index badge & bottom dossier ribbon -->
+                <div class="pgr-card__index" id="about-photo-index" aria-hidden="true">
+                  <span class="pgr-card__index-num">02</span>
+                  <span class="pgr-card__index-sub">DOSSIER</span>
+                </div>
+                <div class="pgr-card__ribbon" id="about-photo-ribbon">
+                  <span class="pgr-card__ribbon-accent" aria-hidden="true"></span>
+                  <div class="pgr-card__ribbon-main">
+                    <span class="pgr-card__ribbon-title">BAGUS FP</span>
+                    <span class="pgr-card__ribbon-meta">
+                      <span class="pgr-card__ribbon-tag">02</span>
+                      MOBILE DEV // DATA
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="about__status-panel">
               <div class="status-row">
@@ -347,7 +444,7 @@
         <div class="about__content">
           <p class="about__kicker">INFORMATION SYSTEMS STUDENT // DOSSIER</p>
           <h2 class="about__name">Bagus Fajjar Pambudi</h2>
-          <p class="about__bio" style="color:var(--color-accent); font-weight:700; font-size:var(--size-body-large); margin-bottom:var(--space-4);">Mobile Developer • Data Analytics</p>
+          <p class="about__bio" style="color:var(--color-accent); font-weight:700; font-size:var(--size-subtitle); margin-bottom:var(--space-4);">Mobile Developer • Data Analytics</p>
           <p class="about__bio">I am an Information Systems student at UPN "Veteran" Yogyakarta with a strong interest in mobile development with Flutter and data analytics with Python. I enjoy building applications that solve real problems, from a tourism app for the Merapi area and a hospital information system to solar radiation analysis for solar power plant planning in Java.</p>
           <div class="about__divider"></div>
           <div class="about__facts">
@@ -360,7 +457,7 @@
               <span class="fact__label">Certificates</span>
             </div>
             <div class="fact">
-              <span class="fact__num">14</span>
+              <span class="fact__num">18</span>
               <span class="fact__label">Skills</span>
             </div>
           </div>
@@ -370,196 +467,174 @@
 
     <!-- ══════════════════════════════════
          03 — SKILLS
-         Capability Matrix System
+         Dual-Track Tactical Logo Marquee
     ═══════════════════════════════════ -->
     <section id="s3" class="section section--skills" data-section="2" aria-label="Skills">
-      <!-- One-time System Initialization Banner Overlay -->
-      <div id="skills-init-banner" class="skills__init-banner" aria-hidden="true">
-        <div class="skills__init-line"></div>
-        <div class="skills__init-content">
-          <span class="skills__init-code">// CAPABILITY MATRIX DETECTED</span>
-          <span id="skills-init-status" class="skills__init-status">Initializing system modules...</span>
-          <div class="skills__init-modules">
-            <span id="skills-mod-backend" class="skills__init-mod">Mobile &amp; Web . <span class="mod-state">PENDING</span></span>
-            <span id="skills-mod-frontend" class="skills__init-mod">Data ........... <span class="mod-state">PENDING</span></span>
-            <span id="skills-mod-systems" class="skills__init-mod">Tools &amp; Design <span class="mod-state">PENDING</span></span>
-          </div>
-        </div>
-      </div>
-
       <div class="skills__layout">
         <div class="skills__header">
-          <div class="skills__header-kicker-wrap">
-            <span class="section-kicker">CAPABILITY MATRIX</span>
-            <span class="skills__header-telemetry">// SYS_CAP_VERIFY_V3</span>
+          <div class="skills__header-left">
+            <div class="skills__header-kicker-wrap">
+              <span class="section-kicker">CAPABILITY MATRIX</span>
+              <span class="skills__header-telemetry">// 18 TECHNOLOGIES</span>
+            </div>
+            <div class="skills__title-wrap">
+              <div id="skills-title-scan" class="skills__title-scan-line"></div>
+              <h2 id="skills-title" class="section-title">Technical Stack</h2>
+            </div>
           </div>
-          <div class="skills__title-wrap">
-            <div id="skills-title-scan" class="skills__title-scan-line"></div>
-            <h2 id="skills-title" class="section-title">Technical Stack</h2>
-          </div>
+          <span class="skills__header-hint" aria-hidden="true">HOVER TO INSPECT</span>
         </div>
 
-        <div class="skills__grid">
-          <div class="skill-category">
-            <div class="skill-category__header">
-              <h3 class="skill-category__name">MOBILE &amp; WEB</h3>
-              <span class="skill-category__status">MODULE_01 // READY</span>
+        <div class="skills__tracks">
+          <!-- Track 01: Languages & Frameworks (scrolls left) -->
+          <div class="skill-marquee" data-direction="left">
+            <div class="skill-marquee__header">
+              <h3 class="skill-marquee__title">01 // LANGUAGES &amp; FRAMEWORKS</h3>
+              <span class="skill-marquee__meta">8 MODULES</span>
             </div>
-            <div class="skill-list">
-              <div class="skill-item" data-badge="ACTIVE">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">Flutter</span>
-                  <span class="skill-item__badge">ACTIVE</span>
-                </div>
-                <div class="skill-item__level" data-level="85">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="ACTIVE">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">Dart</span>
-                  <span class="skill-item__badge">ACTIVE</span>
-                </div>
-                <div class="skill-item__level" data-level="80">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="VERIFIED">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">PHP</span>
-                  <span class="skill-item__badge">VERIFIED</span>
-                </div>
-                <div class="skill-item__level" data-level="80">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="ONLINE">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">Next.js / TypeScript</span>
-                  <span class="skill-item__badge">ONLINE</span>
-                </div>
-                <div class="skill-item__level" data-level="70">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="OPTIMIZED">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">HTML / CSS / JavaScript</span>
-                  <span class="skill-item__badge">OPTIMIZED</span>
-                </div>
-                <div class="skill-item__level" data-level="85">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="skill-category">
-            <div class="skill-category__header">
-              <h3 class="skill-category__name">DATA</h3>
-              <span class="skill-category__status">MODULE_02 // READY</span>
-            </div>
-            <div class="skill-list">
-              <div class="skill-item" data-badge="ACTIVE">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">Python</span>
-                  <span class="skill-item__badge">ACTIVE</span>
-                </div>
-                <div class="skill-item__level" data-level="80">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="VERIFIED">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">SQL</span>
-                  <span class="skill-item__badge">VERIFIED</span>
-                </div>
-                <div class="skill-item__level" data-level="80">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="SUPPORTED">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">PostgreSQL / MySQL</span>
-                  <span class="skill-item__badge">SUPPORTED</span>
-                </div>
-                <div class="skill-item__level" data-level="75">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="ONLINE">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">Power BI</span>
-                  <span class="skill-item__badge">ONLINE</span>
-                </div>
-                <div class="skill-item__level" data-level="70">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="LEARNING">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">Machine Learning</span>
-                  <span class="skill-item__badge">LEARNING</span>
-                </div>
-                <div class="skill-item__level" data-level="60">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
+            <div class="skill-marquee__viewport">
+              <div class="skill-marquee__track">
+                <div class="skill-marquee__group">
+                  <div class="skill-tile">
+                    <img src="img/skills/flutter.svg" alt="Flutter" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">Flutter</span>
+                      <span class="skill-tile__role">Mobile UI</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/dart.svg" alt="Dart" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">Dart</span>
+                      <span class="skill-tile__role">Language</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/php.svg" alt="PHP" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">PHP</span>
+                      <span class="skill-tile__role">Backend</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/nextjs.svg" alt="Next.js" class="skill-tile__icon skill-tile__icon--ring" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">Next.js</span>
+                      <span class="skill-tile__role">Framework</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/typescript.svg" alt="TypeScript" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">TypeScript</span>
+                      <span class="skill-tile__role">Language</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/javascript.svg" alt="JavaScript" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">JavaScript</span>
+                      <span class="skill-tile__role">Web Core</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/html5.svg" alt="HTML5" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">HTML5</span>
+                      <span class="skill-tile__role">Markup</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/css3.svg" alt="CSS3" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">CSS3</span>
+                      <span class="skill-tile__role">Styling</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="skill-category">
-            <div class="skill-category__header">
-              <h3 class="skill-category__name">TOOLS &amp; DESIGN</h3>
-              <span class="skill-category__status">MODULE_03 // READY</span>
+
+          <!-- Track 02: Data & Tooling (scrolls right) -->
+          <div class="skill-marquee" data-direction="right">
+            <div class="skill-marquee__header">
+              <h3 class="skill-marquee__title">02 // DATA &amp; TOOLING</h3>
+              <span class="skill-marquee__meta">10 MODULES</span>
             </div>
-            <div class="skill-list">
-              <div class="skill-item" data-badge="ACTIVE">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">Figma</span>
-                  <span class="skill-item__badge">ACTIVE</span>
-                </div>
-                <div class="skill-item__level" data-level="80">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="VERIFIED">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">Git / GitHub</span>
-                  <span class="skill-item__badge">VERIFIED</span>
-                </div>
-                <div class="skill-item__level" data-level="85">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="ONLINE">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">Supabase</span>
-                  <span class="skill-item__badge">ONLINE</span>
-                </div>
-                <div class="skill-item__level" data-level="70">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
-                </div>
-              </div>
-              <div class="skill-item" data-badge="READY">
-                <div class="skill-item__header">
-                  <span class="skill-item__name">VS Code</span>
-                  <span class="skill-item__badge">READY</span>
-                </div>
-                <div class="skill-item__level" data-level="90">
-                  <div class="skill-item__bar"></div>
-                  <div class="skill-item__scan"></div>
+            <div class="skill-marquee__viewport">
+              <div class="skill-marquee__track">
+                <div class="skill-marquee__group">
+                  <div class="skill-tile">
+                    <img src="img/skills/python.svg" alt="Python" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">Python</span>
+                      <span class="skill-tile__role">Data &amp; ML</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/postgresql.svg" alt="PostgreSQL" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">PostgreSQL</span>
+                      <span class="skill-tile__role">SQL Database</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/mysql.svg" alt="MySQL" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">MySQL</span>
+                      <span class="skill-tile__role">SQL Database</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/powerbi.svg" alt="Power BI" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">Power BI</span>
+                      <span class="skill-tile__role">BI Analytics</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/scikitlearn.svg" alt="Machine Learning" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">Machine Learning</span>
+                      <span class="skill-tile__role">Scikit-Learn</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/supabase.svg" alt="Supabase" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">Supabase</span>
+                      <span class="skill-tile__role">Backend BaaS</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/figma.svg" alt="Figma" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">Figma</span>
+                      <span class="skill-tile__role">UI / UX Design</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/git.svg" alt="Git" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">Git</span>
+                      <span class="skill-tile__role">Version Control</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/github.svg" alt="GitHub" class="skill-tile__icon skill-tile__icon--invert" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">GitHub</span>
+                      <span class="skill-tile__role">Collaboration</span>
+                    </div>
+                  </div>
+                  <div class="skill-tile">
+                    <img src="img/skills/vscode.svg" alt="VS Code" class="skill-tile__icon" width="32" height="32" loading="lazy" decoding="async">
+                    <div class="skill-tile__info">
+                      <span class="skill-tile__name">VS Code</span>
+                      <span class="skill-tile__role">IDE</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -641,34 +716,42 @@
           </div>
         </div>
 
-        <!-- Project Selector (Footer row) -->
+        <!-- Project Selector (Footer row with PGR prev/next tactical controls) -->
         <div class="projects__selector-bar">
-          <nav class="project-selector-nav" aria-label="Project mission selector">
-            <button class="selector-item selector-item--active" data-project="0">
-              <span class="selector-num">01</span>
-              <span class="selector-name">MYANIMEGW</span>
-            </button>
-            <button class="selector-item" data-project="1">
-              <span class="selector-num">02</span>
-              <span class="selector-name">MYTIFY</span>
-            </button>
-            <button class="selector-item" data-project="2">
-              <span class="selector-num">03</span>
-              <span class="selector-name">MERATRIP</span>
-            </button>
-            <button class="selector-item" data-project="3">
-              <span class="selector-num">04</span>
-              <span class="selector-name">SIMRS</span>
-            </button>
-            <button class="selector-item" data-project="4">
-              <span class="selector-num">05</span>
-              <span class="selector-name">PLTS</span>
-            </button>
-            <button class="selector-item" data-project="5">
-              <span class="selector-num">06</span>
-              <span class="selector-name">WEDPLAN</span>
-            </button>
-          </nav>
+          <div class="projects__selector-row">
+            <nav class="project-selector-nav" aria-label="Project mission selector">
+              <button type="button" class="selector-item selector-item--active" data-project="0">
+                <span class="selector-num">01</span>
+                <span class="selector-name">MYANIMEGW</span>
+              </button>
+              <button type="button" class="selector-item" data-project="1">
+                <span class="selector-num">02</span>
+                <span class="selector-name">MYTIFY</span>
+              </button>
+              <button type="button" class="selector-item" data-project="2">
+                <span class="selector-num">03</span>
+                <span class="selector-name">MERATRIP</span>
+              </button>
+              <button type="button" class="selector-item" data-project="3">
+                <span class="selector-num">04</span>
+                <span class="selector-name">SIMRS</span>
+              </button>
+              <button type="button" class="selector-item" data-project="4">
+                <span class="selector-num">05</span>
+                <span class="selector-name">PLTS</span>
+              </button>
+              <button type="button" class="selector-item" data-project="5">
+                <span class="selector-num">06</span>
+                <span class="selector-name">WEDPLAN</span>
+              </button>
+            </nav>
+
+            <div class="projects__controls" aria-label="Project slide controls">
+              <span id="p-counter" class="projects__counter">01 / 06</span>
+              <button type="button" id="p-prev" class="projects__arrow" aria-label="Previous project">←</button>
+              <button type="button" id="p-next" class="projects__arrow" aria-label="Next project">→</button>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -838,6 +921,10 @@
           <p class="section-kicker">COMMS INTERFACE</p>
           <h2 class="section-title">Get in Touch</h2>
           <p class="section-body">Open to internship opportunities and project collaboration. The fastest way to reach me is through LinkedIn or GitHub.</p>
+          <div class="contact__status-bar">
+            <span class="contact__status-dot" aria-hidden="true"></span>
+            <span class="contact__status-text">OPEN FOR INTERNSHIP // SLEMAN, YOGYAKARTA</span>
+          </div>
         </div>
         <div class="contact__channels">
           <a href="https://github.com/BagusFp" target="_blank" rel="noopener" class="contact-channel">
@@ -852,12 +939,12 @@
             <span class="contact-channel__value">linkedin.com/in/bagus-fajjar-pambudi</span>
             <span class="contact-channel__arrow">↗</span>
           </a>
-          <a href="https://bagusfp.github.io/" class="contact-channel">
+          <button type="button" class="contact-channel contact-channel--copy" data-copy="https://bagusfp.github.io/" aria-label="Copy portfolio URL">
             <span class="contact-channel__id">03</span>
-            <span class="contact-channel__label">LOCATION</span>
-            <span class="contact-channel__value">Sleman, Yogyakarta, Indonesia</span>
-            <span class="contact-channel__arrow">↗</span>
-          </a>
+            <span class="contact-channel__label">SHARE LINK</span>
+            <span class="contact-channel__value">bagusfp.github.io</span>
+            <span class="contact-channel__arrow contact-channel__copy-state">COPY</span>
+          </button>
         </div>
       </div>
     </section>
@@ -876,6 +963,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=8"></script>
+  <script type="module" src="js/main.js?v=14"></script>
 </body>
 </html>
