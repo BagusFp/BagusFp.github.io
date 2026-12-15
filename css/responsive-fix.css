@@ -120,3 +120,10 @@ html, body { overflow-x: hidden; }
 }
 .skill-item__header { display: flex; justify-content: space-between; align-items: baseline; }
 .skill-item__badge { opacity: 0.85; }
+
+/* Drawer must sit above its backdrop (overlay var 40 > sidebar var 30) */
+.sidebar { z-index: 1100; }
+.sidebar-backdrop { z-index: 1000; }
+@media (max-width: 900px) {
+  .sidebar.is-open { box-shadow: 24px 0 60px rgba(0,0,0,0.6); }
+}
