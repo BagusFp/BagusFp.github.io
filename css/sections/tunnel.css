@@ -179,3 +179,16 @@ body.from-tunnel .section-rail.chrome-enter { animation-delay: .55s; }
 @media (prefers-reduced-motion: reduce) {
   body.from-tunnel .section--about.is-active .about__layout { animation: none; }
 }
+
+/* Chrome waits until About has finished emerging from the tunnel. */
+body.from-tunnel .g-header.chrome-enter,
+body.from-tunnel .g-hud.chrome-enter,
+body.from-tunnel .sidebar.chrome-enter,
+body.from-tunnel .nav-toggle.chrome-enter,
+body.from-tunnel .section-rail.chrome-enter {
+  animation-delay: 1.05s;
+  animation-fill-mode: both;
+}
+body.from-tunnel .section--about.is-active .about__layout > * { animation-delay: .7s; }
+body.from-tunnel .section--about.is-active .about__layout > *:nth-child(2) { animation-delay: .82s; }
+body.from-tunnel .section--about.is-active .about__layout > *:nth-child(3) { animation-delay: .94s; }

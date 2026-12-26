@@ -1,4 +1,4 @@
-import { initScroll } from './scroll.js?v=9';
+import { initScroll } from './scroll.js?v=10';
 import { initModal  } from './modal.js?v=3';
 import { initProjects, initCertificates } from './gallery.js?v=8';
 import { initAnimation } from './animation.js?v=5';

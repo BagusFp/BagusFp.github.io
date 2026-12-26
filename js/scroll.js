@@ -93,8 +93,9 @@ export function initScroll() {
     const clamped = Math.max(0, Math.min(sections.length - 1, index));
     if (clamped === current) return false;
 
-    const duration = immediate || prefersReducedMotion ? 0 : TRANSITION_MS;
     const prevSection = current;
+    // Leaving the tunnel: no upward track slide, About emerges from center.
+    const duration = immediate || prefersReducedMotion || (prevSection === 0 && clamped === 1) ? 0 : TRANSITION_MS;
     current = clamped;
     document.body.classList.toggle('from-tunnel', prevSection === 0 && current === 1 && !immediate);
 
