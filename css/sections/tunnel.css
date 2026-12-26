@@ -192,3 +192,9 @@ body.from-tunnel .section-rail.chrome-enter {
 body.from-tunnel .section--about.is-active .about__layout > * { animation-delay: .7s; }
 body.from-tunnel .section--about.is-active .about__layout > *:nth-child(2) { animation-delay: .82s; }
 body.from-tunnel .section--about.is-active .about__layout > *:nth-child(3) { animation-delay: .94s; }
+
+/* Mobile: sidebar is an off-canvas drawer. The chrome entrance animation
+   must not force it open over the content; only the toggle button enters. */
+@media (max-width: 1099px) {
+  .sidebar.chrome-enter { animation: none; }
+}
