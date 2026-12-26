@@ -1,0 +1,129 @@
+/* tunnel.css — WebGL tunnel home + section entrance animation.
+   Only the home section changes; other sections keep their design,
+   they only gain an entrance animation when they become active. */
+
+.section--home { padding: 0; overflow: hidden; background: #030304; }
+.tunnel { position: absolute; inset: 0; background: #030304; }
+.tunnel__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tunnel__fade {
+  position: absolute; inset: 0; background: #000; opacity: 0;
+  pointer-events: none;
+}
+.tunnel__cue {
+  position: absolute; right: 26px; top: 50%;
+  transform: translateY(-50%) rotate(90deg); transform-origin: center;
+  letter-spacing: .42em; font-size: 11px; font-weight: 600;
+  color: rgba(235,232,228,.72); white-space: nowrap; pointer-events: none;
+  transition: opacity .3s ease;
+}
+.tunnel__cue::after {
+  content: ""; display: block; height: 1px; margin-top: 10px;
+  background: rgba(235,232,228,.4);
+  animation: tunnel-cue-pulse 1.8s ease-in-out infinite;
+}
+@keyframes tunnel-cue-pulse { 50% { opacity: .25; } }
+.tunnel__fallback-name {
+  position: absolute; inset: 0; display: none; place-items: center;
+  font-family: "Bodoni Moda", Georgia, serif; font-size: clamp(44px, 11vw, 130px);
+  color: rgba(225,220,215,.5); filter: blur(1.5px); pointer-events: none;
+}
+body.tunnel-fallback .tunnel__fallback-name { display: grid; }
+body.tunnel-fallback .tunnel {
+  background: radial-gradient(ellipse at 50% 46%, rgba(190,30,20,.20), #030304 58%);
+}
+
+/* Chrome (nav toggle, right rail) stays out of the clean first screen and
+   slides in near the end of the tunnel / on later sections. */
+.nav-toggle, .section-rail {
+  transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s ease;
+}
+body:not(.tunnel-done):not(.past-home) .nav-toggle {
+  transform: translateY(-180%); opacity: 0; pointer-events: none;
+}
+body:not(.tunnel-done):not(.past-home) .section-rail {
+  transform: translateX(180%); opacity: 0; pointer-events: none;
+}
+
+/* Section entrance: everything after home enters with animation when the
+   section becomes active. Design/content of those sections is untouched. */
+.section:not(.section--home) .about__layout,
+.section:not(.section--home) .skills__layout,
+.section:not(.section--home) .projects__layout,
+.section:not(.section--home) .certs__layout,
+.section:not(.section--home) .exp__layout,
+.section:not(.section--home) .contact__layout {
+  transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.section:not(.section--home):not(.is-active) .about__layout,
+.section:not(.section--home):not(.is-active) .skills__layout,
+.section:not(.section--home):not(.is-active) .projects__layout,
+.section:not(.section--home):not(.is-active) .certs__layout,
+.section:not(.section--home):not(.is-active) .exp__layout,
+.section:not(.section--home):not(.is-active) .contact__layout {
+  opacity: 0; transform: translateY(56px) scale(.985);
+}
+.section:not(.section--home).is-active .about__layout > *,
+.section:not(.section--home).is-active .skills__layout > *,
+.section:not(.section--home).is-active .projects__layout > *,
+.section:not(.section--home).is-active .certs__layout > *,
+.section:not(.section--home).is-active .exp__layout > *,
+.section:not(.section--home).is-active .contact__layout > * {
+  animation: section-enter .85s cubic-bezier(.2,.8,.2,1) both;
+}
+.section:not(.section--home).is-active .about__layout > *:nth-child(2),
+.section:not(.section--home).is-active .skills__layout > *:nth-child(2),
+.section:not(.section--home).is-active .projects__layout > *:nth-child(2),
+.section:not(.section--home).is-active .certs__layout > *:nth-child(2),
+.section:not(.section--home).is-active .exp__layout > *:nth-child(2),
+.section:not(.section--home).is-active .contact__layout > *:nth-child(2) { animation-delay: .12s; }
+.section:not(.section--home).is-active .about__layout > *:nth-child(3),
+.section:not(.section--home).is-active .skills__layout > *:nth-child(3),
+.section:not(.section--home).is-active .projects__layout > *:nth-child(3),
+.section:not(.section--home).is-active .certs__layout > *:nth-child(3),
+.section:not(.section--home).is-active .exp__layout > *:nth-child(3),
+.section:not(.section--home).is-active .contact__layout > *:nth-child(3) { animation-delay: .24s; }
+@keyframes section-enter {
+  from { opacity: 0; transform: translateY(44px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section:not(.section--home) .about__layout,
+  .section:not(.section--home) .skills__layout,
+  .section:not(.section--home) .projects__layout,
+  .section:not(.section--home) .certs__layout,
+  .section:not(.section--home) .exp__layout,
+  .section:not(.section--home) .contact__layout { transition: none; opacity: 1; transform: none; }
+  .section:not(.section--home).is-active .about__layout > *,
+  .section:not(.section--home).is-active .skills__layout > *,
+  .section:not(.section--home).is-active .projects__layout > *,
+  .section:not(.section--home).is-active .certs__layout > *,
+  .section:not(.section--home).is-active .exp__layout > *,
+  .section:not(.section--home).is-active .contact__layout > * { animation: none; }
+  .tunnel__cue::after { animation: none; }
+}
+@media (max-width: 700px) {
+  .tunnel__cue { right: -30px; font-size: 10px; }
+}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Directional chrome entrance at the end of the tunnel:
+   left navigation from the left, top header from above,
+   bottom HUD from below, right rail from the right. */
+body:not(.tunnel-done):not(.past-home) .nav-toggle {
+  transform: translateX(-220%); opacity: 0; pointer-events: none;
+}
+.g-header, .g-hud {
+  transition: transform .85s cubic-bezier(.2,.8,.2,1), opacity .85s ease;
+}
+body:not(.tunnel-done):not(.past-home) .g-header {
+  transform: translateY(-160%); opacity: 0 !important; pointer-events: none;
+}
+body:not(.tunnel-done):not(.past-home) .g-hud {
+  transform: translateY(160%); opacity: 0 !important; pointer-events: none;
+}
+.sidebar { transition: transform .85s cubic-bezier(.2,.8,.2,1), opacity .85s ease; }
+body:not(.tunnel-done):not(.past-home) .sidebar {
+  transform: translateX(-115%) !important; opacity: 0; pointer-events: none;
+}
+.section--home{height:100dvh!important;min-height:100dvh!important;padding:0!important}
+.tunnel{height:100%}

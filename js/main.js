@@ -1,9 +1,10 @@
-import { initScroll } from './scroll.js?v=6';
+import { initScroll } from './scroll.js?v=7';
 import { initModal  } from './modal.js?v=3';
 import { initProjects, initCertificates } from './gallery.js?v=8';
 import { initAnimation } from './animation.js?v=5';
 import { initCanvasBg } from './canvas.js?v=3';
 import { initSkillsMatrix } from './skills-matrix.js?v=2';
+import { initTunnel } from './tunnel.js?v=1';
 
 document.addEventListener('DOMContentLoaded', () => {
   initCanvasBg();
@@ -13,4 +14,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjects();
   initCertificates();
   initAnimation();
+  initTunnel();
 });

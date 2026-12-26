@@ -1,5 +1,6 @@
 import { onSkillsSectionActivate } from './skills-matrix.js?v=2';
 import { setSkillsCanvasActive, setCanvasSectionIndex } from './canvas.js?v=3';
+import { getTunnelProgress, setTunnelProgress, setTunnelActive } from './tunnel.js?v=1';
 
 const SECTIONS = [
   { id: 's1', event: '',         title: '',           sub: '',            page: '01 / 07', hud: 'HOME' },
@@ -51,6 +52,7 @@ export function initScroll() {
 
   // Anti-multi-skip wheel momentum state
   let wheelGestureLocked = false;
+  let tunnelExitLockUntil = 0;
   let wheelIdleTimer = null;
   let lastWheelTime = 0;
   let lastWheelDelta = 0;
@@ -127,6 +129,9 @@ export function initScroll() {
 
     // Section active class
     sections.forEach((sec, i) => sec.classList.toggle('is-active', i === current));
+    document.body.classList.toggle('past-home', current > 0);
+    setTunnelActive(current === 0);
+    if (current > 0) setTunnelProgress(1);
 
     // Hero video auto-pause off-screen + canvas parallax sync
     syncHomeVideo(current === 0);
@@ -177,6 +182,23 @@ export function initScroll() {
   scrollRoot.addEventListener('wheel', (e) => {
     if (isMobileDrawerOpen() || document.body.classList.contains('booting')) return;
     if (Math.abs(e.deltaY) < 1) return;
+
+    // Home is the tunnel: wheel drives the camera in before About.
+    if (current === 0) {
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? window.innerHeight : 1;
+      const next = getTunnelProgress() + (e.deltaY * unit) / 2400;
+      if (next >= 1) { setTunnelProgress(1); tunnelExitLockUntil = performance.now() + 1700; wheelGestureLocked = true; goToSection(1); }
+      else setTunnelProgress(Math.max(0, next));
+      return;
+    }
+    if (performance.now() < tunnelExitLockUntil) { e.preventDefault(); return; }
+    if (current === 1 && e.deltaY < 0 && getEdgeState(sections[1]).atTop) {
+      e.preventDefault();
+      goToSection(0);
+      setTunnelProgress(0.999);
+      return;
+    }
 
     const dir = e.deltaY > 0 ? 1 : -1;
     const innerList = e.target.closest?.('.certs__list');
@@ -235,11 +257,13 @@ export function initScroll() {
   let startedAtTop = true;
   let startedAtBottom = true;
   let touchLockedForSwipe = false;
+  let touchLastY = 0;
 
   scrollRoot.addEventListener('touchstart', (e) => {
     if (isMobileDrawerOpen() || e.touches.length !== 1) return;
     const t = e.touches[0];
     touchStartY = t.clientY;
+    touchLastY = t.clientY;
     touchStartX = t.clientX;
     touchStartTime = performance.now();
     const edge = getEdgeState(sections[current]);
@@ -254,6 +278,15 @@ export function initScroll() {
     const dy = touchStartY - t.clientY;
     const dx = touchStartX - t.clientX;
     if (Math.abs(dx) > Math.abs(dy)) return; // Let horizontal gestures pass
+    if (current === 0) {
+      e.preventDefault();
+      const step = (touchLastY - t.clientY) / (window.innerHeight * 1.7);
+      touchLastY = t.clientY;
+      const next = getTunnelProgress() + step;
+      if (next >= 1) { setTunnelProgress(1); goToSection(1); }
+      else setTunnelProgress(Math.max(0, next));
+      return;
+    }
 
     const swipingNext = dy > 0 && startedAtBottom;
     const swipingPrev = dy < 0 && startedAtTop;
@@ -273,9 +306,11 @@ export function initScroll() {
     if (Math.abs(dx) > Math.abs(dy)) return;
     if (!touchLockedForSwipe) return;
 
+    if (current === 0) return;
     const dir = dy > 0 ? 1 : -1;
     const canAdvance = (dir > 0 && startedAtBottom) || (dir < 0 && startedAtTop);
     if (!canAdvance) return;
+    if (current === 1 && dir < 0) { goToSection(0); setTunnelProgress(0.999); return; }
 
     // PGR empirical thresholds: quick flick (>=30px in <300ms) OR deliberate drag (>=25% viewport)
     const isQuickFlick = dt < 300 && Math.abs(dy) >= 30;
@@ -289,7 +324,7 @@ export function initScroll() {
   railItems.forEach(btn => {
     btn.addEventListener('click', () => {
       const idx = parseInt(btn.dataset.railIndex, 10);
-      if (!Number.isNaN(idx)) goToSection(idx);
+      if (!Number.isNaN(idx)) { if (idx === 0) setTunnelProgress(0); goToSection(idx); }
     });
   });
 
@@ -299,6 +334,7 @@ export function initScroll() {
       const idx = SECTIONS.findIndex(s => s.id === targetId);
       if (idx === -1) return;
       e.preventDefault();
+      if (idx === 0) setTunnelProgress(0);
       goToSection(idx);
     });
   });
@@ -318,10 +354,15 @@ export function initScroll() {
     if (isAnimating) return;
     if (e.key === 'ArrowDown' || e.key === 'PageDown') {
       e.preventDefault();
-      goToSection(current + 1);
+      if (current === 0) {
+        const next = getTunnelProgress() + 0.18;
+        if (next >= 1) { setTunnelProgress(1); goToSection(1); } else setTunnelProgress(next);
+      } else goToSection(current + 1);
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
       e.preventDefault();
-      goToSection(current - 1);
+      if (current === 0) setTunnelProgress(Math.max(0, getTunnelProgress() - 0.18));
+      else if (current === 1) { goToSection(0); setTunnelProgress(0.999); }
+      else goToSection(current - 1);
     } else if (e.key === 'Home') {
       e.preventDefault();
       goToSection(0);
