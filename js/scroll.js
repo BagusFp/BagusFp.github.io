@@ -1,6 +1,6 @@
 import { onSkillsSectionActivate } from './skills-matrix.js?v=2';
 import { setSkillsCanvasActive, setCanvasSectionIndex } from './canvas.js?v=3';
-import { getTunnelProgress, setTunnelProgress, setTunnelActive } from './tunnel.js?v=1';
+import { getTunnelProgress, setTunnelProgress, setTunnelActive, autoAdvanceTunnel, isAutoAdvancing } from './tunnel.js?v=2';
 
 const SECTIONS = [
   { id: 's1', event: '',         title: '',           sub: '',            page: '01 / 07', hud: 'HOME' },
@@ -130,6 +130,10 @@ export function initScroll() {
     // Section active class
     sections.forEach((sec, i) => sec.classList.toggle('is-active', i === current));
     document.body.classList.toggle('past-home', current > 0);
+    if (current > 0) {
+      document.querySelectorAll('.g-header, .g-hud, .sidebar, .nav-toggle, .section-rail')
+        .forEach(el => { el.classList.remove('chrome-enter'); void el.offsetWidth; el.classList.add('chrome-enter'); });
+    }
     setTunnelActive(current === 0);
     if (current > 0) setTunnelProgress(1);
 
@@ -184,12 +188,24 @@ export function initScroll() {
     if (Math.abs(e.deltaY) < 1) return;
 
     // Home is the tunnel: wheel drives the camera in before About.
+    // A small scroll past the threshold auto-glides to the end.
     if (current === 0) {
       e.preventDefault();
+      if (isAutoAdvancing() && e.deltaY > 0) return; // let it glide
       const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? window.innerHeight : 1;
       const next = getTunnelProgress() + (e.deltaY * unit) / 2400;
       if (next >= 1) { setTunnelProgress(1); tunnelExitLockUntil = performance.now() + 1700; wheelGestureLocked = true; goToSection(1); }
-      else setTunnelProgress(Math.max(0, next));
+      else {
+        setTunnelProgress(Math.max(0, next));
+        if (e.deltaY > 0 && next > 0.14) {
+          autoAdvanceTunnel(() => {
+            if (current !== 0) return;
+            tunnelExitLockUntil = performance.now() + 1700;
+            wheelGestureLocked = true;
+            goToSection(1);
+          });
+        }
+      }
       return;
     }
     if (performance.now() < tunnelExitLockUntil) { e.preventDefault(); return; }
@@ -282,9 +298,15 @@ export function initScroll() {
       e.preventDefault();
       const step = (touchLastY - t.clientY) / (window.innerHeight * 1.7);
       touchLastY = t.clientY;
+      if (isAutoAdvancing() && step > 0) { touchLastY = t.clientY; return; }
       const next = getTunnelProgress() + step;
       if (next >= 1) { setTunnelProgress(1); goToSection(1); }
-      else setTunnelProgress(Math.max(0, next));
+      else {
+        setTunnelProgress(Math.max(0, next));
+        if (step > 0 && next > 0.14) {
+          autoAdvanceTunnel(() => { if (current === 0) goToSection(1); });
+        }
+      }
       return;
     }
 
@@ -355,8 +377,10 @@ export function initScroll() {
     if (e.key === 'ArrowDown' || e.key === 'PageDown') {
       e.preventDefault();
       if (current === 0) {
-        const next = getTunnelProgress() + 0.18;
-        if (next >= 1) { setTunnelProgress(1); goToSection(1); } else setTunnelProgress(next);
+        if (!isAutoAdvancing()) {
+          setTunnelProgress(Math.min(1, getTunnelProgress() + 0.18));
+          autoAdvanceTunnel(() => { if (current === 0) goToSection(1); });
+        }
       } else goToSection(current + 1);
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
       e.preventDefault();

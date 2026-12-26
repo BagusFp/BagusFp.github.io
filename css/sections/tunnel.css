@@ -127,3 +127,23 @@ body:not(.tunnel-done):not(.past-home) .sidebar {
 }
 .section--home{height:100dvh!important;min-height:100dvh!important;padding:0!important}
 .tunnel{height:100%}
+
+/* Directional chrome entrance, replayed on every section after home:
+   top header (section title) slides down from above, bottom HUD
+   (SYS_STATUS line) rises from below, sidebar from the left,
+   right rail from the right. */
+.g-header { transform: translateY(-170%); }
+.g-header.is-visible { transform: translateY(0); }
+.g-header.chrome-enter { animation: chrome-from-top .85s cubic-bezier(.2,.8,.2,1) both; }
+.g-hud.chrome-enter { animation: chrome-from-bottom .85s cubic-bezier(.2,.8,.2,1) both; }
+.sidebar.chrome-enter { animation: chrome-from-left .85s cubic-bezier(.2,.8,.2,1) both; }
+.nav-toggle.chrome-enter { animation: chrome-from-left .85s cubic-bezier(.2,.8,.2,1) both; }
+.section-rail.chrome-enter { animation: chrome-from-right .85s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes chrome-from-top { from { transform: translateY(-170%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes chrome-from-bottom { from { transform: translateY(220%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes chrome-from-left { from { transform: translateX(-115%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes chrome-from-right { from { transform: translateX(220%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .g-header.chrome-enter, .g-hud.chrome-enter, .sidebar.chrome-enter,
+  .nav-toggle.chrome-enter, .section-rail.chrome-enter { animation: none; }
+}

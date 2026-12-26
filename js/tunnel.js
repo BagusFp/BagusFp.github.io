@@ -11,10 +11,12 @@ let titleMesh = null;
 let rafId = null;
 let homeActive = true;
 let failed = false;
+let autoTween = null;
 
 export function getTunnelProgress() { return targetProgress; }
 
 export function setTunnelProgress(p) {
+  autoTween = null;
   targetProgress = Math.max(0, Math.min(1, p));
   document.body.classList.toggle('tunnel-done', targetProgress > 0.82);
   const cue = document.getElementById('tunnel-cue');
@@ -22,6 +24,18 @@ export function setTunnelProgress(p) {
   const fade = document.getElementById('tunnel-fade');
   if (fade) fade.style.opacity = String(Math.max(0, (targetProgress - 0.86) / 0.14));
 }
+
+// Auto-advance: after a small scroll the tunnel glides to its end by
+// itself, so the visitor does not have to keep scrolling. Any manual
+// setTunnelProgress call cancels it (scrolling back up takes control).
+export function autoAdvanceTunnel(onDone) {
+  if (autoTween || targetProgress >= 1) return false;
+  autoTween = { from: targetProgress, start: performance.now(), dur: 2300, onDone };
+  startLoop();
+  return true;
+}
+export function isAutoAdvancing() { return autoTween !== null; }
+export function cancelAutoAdvance() { autoTween = null; }
 
 export function setTunnelActive(active) {
   homeActive = active;
@@ -144,6 +158,18 @@ function resize() {
 function render() {
   rafId = null;
   if (!renderer || failed) return;
+  if (autoTween) {
+    const t = Math.min(1, (performance.now() - autoTween.start) / autoTween.dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const from = autoTween.from;
+    targetProgress = from + (1 - from) * eased;
+    document.body.classList.toggle('tunnel-done', targetProgress > 0.82);
+    const cue = document.getElementById('tunnel-cue');
+    if (cue) cue.style.opacity = String(Math.max(0, 1 - targetProgress * 3));
+    const fade = document.getElementById('tunnel-fade');
+    if (fade) fade.style.opacity = String(Math.max(0, (targetProgress - 0.86) / 0.14));
+    if (t >= 1) { const done = autoTween.onDone; autoTween = null; if (done) done(); }
+  }
   // Ease toward target so wheel steps feel like gliding in.
   progress += (targetProgress - progress) * 0.085;
   if (Math.abs(targetProgress - progress) < 0.0004) progress = targetProgress;
@@ -161,7 +187,7 @@ function render() {
     titleMesh.material.opacity = p > 0.8 ? Math.max(0, 1 - (p - 0.8) / 0.16) : 1;
   }
   renderer.render(scene, camera);
-  if (homeActive && (Math.abs(targetProgress - progress) > 0.0004 || p < 1)) {
+  if (homeActive && (autoTween || Math.abs(targetProgress - progress) > 0.0004 || p < 1)) {
     rafId = requestAnimationFrame(render);
   }
 }
