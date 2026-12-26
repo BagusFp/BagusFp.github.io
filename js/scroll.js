@@ -94,7 +94,9 @@ export function initScroll() {
     if (clamped === current) return false;
 
     const duration = immediate || prefersReducedMotion ? 0 : TRANSITION_MS;
+    const prevSection = current;
     current = clamped;
+    document.body.classList.toggle('from-tunnel', prevSection === 0 && current === 1 && !immediate);
 
     // Reset target section's inner scroll to top so user always enters cleanly at the top
     const targetSec = sections[current];

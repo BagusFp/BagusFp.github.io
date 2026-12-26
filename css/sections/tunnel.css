@@ -147,3 +147,35 @@ body:not(.tunnel-done):not(.past-home) .sidebar {
   .g-header.chrome-enter, .g-hud.chrome-enter, .sidebar.chrome-enter,
   .nav-toggle.chrome-enter, .section-rail.chrome-enter { animation: none; }
 }
+
+/* Emerging from the tunnel end: About grows out of the vanishing point
+   instead of rising from below. Only for the home -> About transition. */
+body.from-tunnel .section--about.is-active .about__layout {
+  animation: about-emerge 1.2s cubic-bezier(.16,.84,.3,1) both;
+  transform-origin: 50% 50%;
+}
+body.from-tunnel .section--about.is-active .about__layout > * {
+  animation-delay: .45s;
+}
+body.from-tunnel .section--about.is-active .about__layout > *:nth-child(2) { animation-delay: .57s; }
+body.from-tunnel .section--about.is-active .about__layout > *:nth-child(3) { animation-delay: .69s; }
+body.from-tunnel .g-header.chrome-enter,
+body.from-tunnel .g-hud.chrome-enter,
+body.from-tunnel .sidebar.chrome-enter,
+body.from-tunnel .nav-toggle.chrome-enter,
+body.from-tunnel .section-rail.chrome-enter { animation-delay: .55s; }
+@keyframes about-emerge {
+  0% { opacity: 0; transform: scale(.4); filter: blur(16px) brightness(.55); }
+  45% { opacity: 1; filter: blur(6px) brightness(.85); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+}
+@media (max-width: 700px) {
+  body.from-tunnel .section--about.is-active .about__layout { animation-name: about-emerge-mobile; }
+  @keyframes about-emerge-mobile {
+    0% { opacity: 0; transform: scale(.55); filter: blur(12px) brightness(.6); }
+    100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.from-tunnel .section--about.is-active .about__layout { animation: none; }
+}
