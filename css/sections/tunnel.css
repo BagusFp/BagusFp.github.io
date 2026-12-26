@@ -37,10 +37,10 @@ body.tunnel-fallback .tunnel {
 .nav-toggle, .section-rail {
   transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s ease;
 }
-body:not(.tunnel-done):not(.past-home) .nav-toggle {
+body:not(.past-home) .nav-toggle {
   transform: translateY(-180%); opacity: 0; pointer-events: none;
 }
-body:not(.tunnel-done):not(.past-home) .section-rail {
+body:not(.past-home) .section-rail {
   transform: translateX(180%); opacity: 0; pointer-events: none;
 }
 
@@ -109,20 +109,20 @@ body:not(.tunnel-done):not(.past-home) .section-rail {
 /* Directional chrome entrance at the end of the tunnel:
    left navigation from the left, top header from above,
    bottom HUD from below, right rail from the right. */
-body:not(.tunnel-done):not(.past-home) .nav-toggle {
+body:not(.past-home) .nav-toggle {
   transform: translateX(-220%); opacity: 0; pointer-events: none;
 }
 .g-header, .g-hud {
   transition: transform .85s cubic-bezier(.2,.8,.2,1), opacity .85s ease;
 }
-body:not(.tunnel-done):not(.past-home) .g-header {
+body:not(.past-home) .g-header {
   transform: translateY(-160%); opacity: 0 !important; pointer-events: none;
 }
-body:not(.tunnel-done):not(.past-home) .g-hud {
+body:not(.past-home) .g-hud {
   transform: translateY(160%); opacity: 0 !important; pointer-events: none;
 }
 .sidebar { transition: transform .85s cubic-bezier(.2,.8,.2,1), opacity .85s ease; }
-body:not(.tunnel-done):not(.past-home) .sidebar {
+body:not(.past-home) .sidebar {
   transform: translateX(-115%) !important; opacity: 0; pointer-events: none;
 }
 .section--home{height:100dvh!important;min-height:100dvh!important;padding:0!important}
